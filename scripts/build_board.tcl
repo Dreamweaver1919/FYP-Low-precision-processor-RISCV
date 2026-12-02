@@ -6,6 +6,7 @@ add_files -norecurse $board_sources
 set_property include_dirs $board_includes [get_filesets sources_1]
 set defs [list SYNTHESIS]
 if {$board_nn} {lappend defs FYP_OVERLAY}
+if {$board_array} {lappend defs FYP_SYSTOLIC}
 set_property verilog_define $defs [get_filesets sources_1]
 add_files -norecurse [list $board_out/imem.hex $board_out/dmem.hex]
 set_property file_type {Memory Initialization Files} [get_files *.hex]
@@ -34,7 +35,7 @@ set_property -dict [list CONFIG.C_NUM_PROBE_IN {7} CONFIG.C_NUM_PROBE_OUT {3} \
     CONFIG.C_PROBE_OUT1_WIDTH {1} CONFIG.C_PROBE_OUT2_WIDTH {9}] [get_ips board_vio]
 generate_target all [get_ips board_vio]
 set_property top fyp_board_top [get_filesets sources_1]
-set_property generic [list COREV_XPULPNN=$board_nn "BUILD_ID=32'h$board_build_id" \
+set_property generic [list COREV_XPULPNN=$board_nn "BUILD_ID=32'h$board_build_id" SIGNATURE_DIGEST_WORDS=$board_digest_words \
     "IMEM_FILE=\"$board_out/imem.hex\"" "DMEM_FILE=\"$board_out/dmem.hex\""] [get_filesets sources_1]
 update_compile_order -fileset sources_1
 launch_runs synth_1 -jobs 4

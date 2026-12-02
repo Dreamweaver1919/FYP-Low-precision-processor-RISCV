@@ -21,6 +21,8 @@ flowchart LR
 
 Each 32-bit packed word has eight Q4 lanes or sixteen Q2 lanes. A quantization instruction converts two signed-16 accumulators through two threshold tables that are 64 bytes apart. Results write back only at the final done handshake, preserving ordinary LSU response ownership.
 
+The `codex/simd-systolic-design` branch adds a memory-mapped 2×2 INT2/INT4 array alongside the existing CPU execution units. The same four PEs support output-stationary systolic tiles and vector broadcast. The [array design and MMIO map](docs/superpowers/specs/2026-12-02-simd-systolic-design.md) describe how to reproduce the Pythia-14M projection comparison.
+
 ## Repository layout
 
 | Path | Contents |
