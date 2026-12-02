@@ -14,6 +14,8 @@ def main():
     p.add_argument('--config',choices=['frozen_ff_pulp1','overlay_nn0','overlay_nn1'],required=True)
     p.add_argument('--test',default='rv32_smoke')
     p.add_argument('--image-dir',type=Path)
+    p.add_argument('--array',action='store_true')
+    p.add_argument('--max-cycles',type=int,default=5000000)
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     meta={'config':a.config,'test':a.test,'scope':'system wrapper simulation','status':'RUNNING'}
@@ -23,9 +25,12 @@ def main():
             meta['image_origin']=str(a.image_dir.resolve())
             for name in ('imem.hex','dmem.hex','expected.json'):
                 shutil.copy2(a.image_dir/name,out/name)
-            if (a.image_dir/'benchmark.json').exists():
-                shutil.copy2(a.image_dir/'benchmark.json',out/'benchmark.json')
-                meta['benchmark_manifest_sha256']=hashlib.sha256((out/'benchmark.json').read_bytes()).hexdigest()
+            for name in ('benchmark', 'projection'):
+                source = a.image_dir/f'{name}.json'
+                if source.exists():
+                    destination = out/source.name
+                    shutil.copy2(source, destination)
+                    meta[f'{name}_manifest_sha256'] = hashlib.sha256(destination.read_bytes()).hexdigest()
         else: build(a.test,'rv32imc',1,out)
         expected=json.loads((out/'expected.json').read_text())['signature']
         digest_words=next((i for i,x in enumerate(expected) if x is None),len(expected))
@@ -35,6 +40,8 @@ def main():
         meta['imem_sha256']=hashlib.sha256((out/'imem.hex').read_bytes()).hexdigest()
         meta['dmem_sha256']=hashlib.sha256((out/'dmem.hex').read_bytes()).hexdigest()
         sources=resolve_sources(a.config,platform='fpga')
+        if a.array:
+            sources += sorted((ROOT/'rtl/platform/fpga').glob('fyp_systolic*.sv'))
         sources += [ROOT/'rtl/platform/fpga/fyp_nn_system.sv',ROOT/'verification/tb/tb_fyp_nn_system.sv']
         meta['sources']=[{'path':str(x),'sha256':hashlib.sha256(x.read_bytes()).hexdigest()} for x in sources if x.exists()]
         (out/'sources.prj').write_text(''.join(f'sv xil_defaultlib "{x.as_posix()}"\n' for x in sources if x.exists())+
@@ -43,8 +50,10 @@ def main():
         args=[VIVADO/'xvlog.bat','--sv','--prj','sources.prj','-i',ROOT/'rtl/core/include',
               '-i',ROOT/'vendor/cv32e40p/rtl/include','-i',ROOT/'vendor/cv32e40p/rtl/vendor/pulp_platform_common_cells/include']
         if cfg['overlay']: args += ['-d','FYP_OVERLAY']
+        if a.array: args += ['-d','FYP_SYSTOLIC']
+        meta['array_enabled']=a.array
         invoke(args,out,'xvlog.stdout.log')
-        (out/'xelab.args').write_text(f'--generic_top "NN_ENABLE={cfg["nn"]}"\n--generic_top "EXPECTED_WORDS={len(expected)}"\n--generic_top "DIGEST_WORDS={digest_words}"\n')
+        (out/'xelab.args').write_text(f'--generic_top "NN_ENABLE={cfg["nn"]}"\n--generic_top "EXPECTED_WORDS={len(expected)}"\n--generic_top "DIGEST_WORDS={digest_words}"\n--generic_top "MAX_CYCLES={a.max_cycles}"\n')
         invoke([VIVADO/'xelab.bat','xil_defaultlib.tb_fyp_nn_system','xil_defaultlib.glbl','-L','unisims_ver',
                 '--file','xelab.args','--mt','2','--snapshot','wrapper'],out,'xelab.stdout.log')
         (out/'run.tcl').write_text('run all\nquit\n')

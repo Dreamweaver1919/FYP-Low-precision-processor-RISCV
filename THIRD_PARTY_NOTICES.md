@@ -10,6 +10,10 @@ The authoritative top-level upstream license is [`vendor/cv32e40p/LICENSE`](vend
 
 Files written specifically for this project, including overlay RTL, verification infrastructure, publication documents and scripts, are released under the root Apache-2.0 license unless an explicit different notice applies. This does not alter any upstream license, copyright header, or vendor component license.
 
+## Pythia-14M projection fixtures
+
+The signed INT4 and INT2 fixtures in `verification/fixtures/pythia14m/` derive from EleutherAI's Pythia-14M weights (Apache-2.0). This project quantized the block-0 attention output projection, captured activations for its own prompt, and included the bias and scales for reproducibility. [Pinned upstream model card](https://huggingface.co/EleutherAI/pythia-14m/blob/cf967c0a9a04383db6f7b1108d86b2962634b4ac/README.md) · [Apache-2.0 license](LICENSE).
+
 ## Paper reference
 
 The project reproduces selected XpulpNN DATE 2020 architectural ideas through a documented local ABI. It does not distribute the paper, the authors' compiler, or an author-supplied binary ABI.

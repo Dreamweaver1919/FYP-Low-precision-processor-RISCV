@@ -17,14 +17,20 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--config', choices=['frozen_ff_pulp1', 'overlay_nn1'], required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--projection-image', type=Path, help='ROM built by build_projection.py')
     p.add_argument('--vivado', default=os.environ.get('VIVADO', 'E:/vivado/2026.1/Vivado/bin/vivado.bat'))
     a = p.parse_args()
     out = a.out.resolve()
-    out.mkdir(parents=True, exist_ok=False)
-    image = ROOT/'artifacts/verification/overlay_nn1/bench/1/20261021-114500-136671'
+    if a.projection_image and a.config != 'overlay_nn1':
+        p.error('--projection-image requires overlay_nn1 for the SIMD comparison')
+    image = (a.projection_image or ROOT/'artifacts/verification/overlay_nn1/bench/1/20261021-114500-136671').resolve()
     sources = resolve_sources(a.config, platform='fpga') + [
         ROOT/'rtl/platform/fpga/fyp_nn_system.sv', ROOT/'rtl/platform/fpga/fyp_board_capture.sv',
         ROOT/'rtl/platform/fpga/fyp_board_top.sv']
+    metadata = 'benchmark.json'
+    if a.projection_image:
+        sources += sorted((ROOT/'rtl/platform/fpga').glob('fyp_systolic*.sv'))
+        metadata = 'projection.json'
     incs = [ROOT/'rtl/core/include' if a.config == 'overlay_nn1' else ROOT/'vendor/cv32e40p/rtl/include',
             ROOT/'vendor/cv32e40p/rtl/include', ROOT/'vendor/cv32e40p/rtl/vendor/pulp_platform_common_cells/include']
     selected = set(sources)
@@ -33,18 +39,21 @@ def main():
     selected.add(ROOT/'scripts/build_board.tcl')
     selected.add(Path(__file__).resolve())
     records = [{'path': x.relative_to(ROOT).as_posix(), 'sha256': sha(x)} for x in sorted(selected)]
-    memory = {name: sha(image/name) for name in ('imem.hex', 'dmem.hex', 'expected.json', 'benchmark.json')}
+    memory = {name: sha(image/name) for name in ('imem.hex', 'dmem.hex', 'expected.json', metadata)}
     identity = json.dumps({'config': a.config, 'sources': records, 'memory': memory}, sort_keys=True).encode()
     build_id = hashlib.sha256(identity).hexdigest()[:8]
+    out.mkdir(parents=True, exist_ok=False)
     for name in memory:
         shutil.copy2(image/name, out/name)
     manifest = {'config': a.config, 'build_id': build_id, 'source_identity_sha256': hashlib.sha256(identity).hexdigest(),
                 'sources': records, 'memory_sha256': memory, 'target_period_ns': 20, 'status': 'BUILDING',
+                'array_enabled': bool(a.projection_image),
                 'base_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()}
     def brace(x): return '{'+str(x).replace('\\', '/')+'}'
     values = {'board_sources': '[list '+' '.join(brace(x) for x in sources)+']',
               'board_includes': '[list '+' '.join(brace(x) for x in dict.fromkeys(incs))+']',
-              'board_nn': str(int(a.config == 'overlay_nn1')), 'board_out': brace(out),
+              'board_nn': str(int(a.config == 'overlay_nn1')), 'board_array': str(int(bool(a.projection_image))),
+              'board_digest_words': '1' if a.projection_image else '356', 'board_out': brace(out),
               'board_build_id': brace(build_id)}
     (out/'inputs.tcl').write_text(''.join(f'set {k} {v}\n' for k,v in values.items()))
     (out/'build.json').write_text(json.dumps(manifest, indent=2)+'\n')

@@ -21,6 +21,8 @@ flowchart LR
 
 Each 32-bit packed word has eight Q4 lanes or sixteen Q2 lanes. A quantization instruction converts two signed-16 accumulators through two threshold tables that are 64 bytes apart. Results write back only at the final done handshake, preserving ordinary LSU response ownership.
 
+The `codex/simd-systolic-design` branch adds a memory-mapped **4×4 INT2/INT4 array** alongside the CPU SIMD unit. Its 16 PEs compute a four-token by four-channel systolic tile, or split a single token's dot products across four rows. The repository includes the quantized Pythia-14M inputs, board firmware and measurements against scalar, XpulpNN SIMD and the earlier 2×2 array. [Architecture and MMIO](docs/superpowers/specs/2026-12-02-simd-systolic-design.md) · [Experiment and reproduction](docs/results/pythia-14m-4x4.md).
+
 ## Repository layout
 
 | Path | Contents |

@@ -2,6 +2,7 @@
 // Apache-2.0.
 module fyp_board_top #(
   parameter integer COREV_XPULPNN = 1,
+  parameter integer SIGNATURE_DIGEST_WORDS = 356,
   parameter logic [31:0] BUILD_ID = 0,
   parameter IMEM_FILE = "imem.hex",
   parameter DMEM_FILE = "dmem.hex"
@@ -32,7 +33,7 @@ module fyp_board_top #(
       if (done) running<=0;
     end
   end
-  fyp_nn_system #(.COREV_XPULPNN(COREV_XPULPNN), .SIGNATURE_DIGEST_WORDS(356),
+  fyp_nn_system #(.COREV_XPULPNN(COREV_XPULPNN), .SIGNATURE_DIGEST_WORDS(SIGNATURE_DIGEST_WORDS),
     .IMEM_FILE(IMEM_FILE), .DMEM_FILE(DMEM_FILE)) system_i (
     .clk_i(clk), .rst_ni(rst_n), .start_i(start), .done_o(done), .pass_o(pass), .signature_o(signature),
     .result_valid_o(result_valid), .result_index_o(result_index), .result_data_o(result_data),
