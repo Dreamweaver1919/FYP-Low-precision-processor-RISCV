@@ -40,6 +40,9 @@ def main():
     a = p.parse_args()
     directory, trial = a.build_dir.resolve(), a.trial.resolve()
     build = preflight(directory)
+    count = len(json.loads((directory/'expected.json').read_text())['signature'])
+    if not 1 <= count <= 512:
+        raise ValueError(f'signature exceeds the board capture capacity: {count}')
     trial.mkdir(parents=True, exist_ok=False)
     manifest = {'config': build['config'], 'build_id': build['build_id'], 'status': 'RUNNING',
                 'fresh_programming': True, 'bitstream_sha256': build['bitstream_sha256'],
@@ -49,7 +52,7 @@ def main():
     try:
         for phase in ('program', 'run'):
             args = [str(directory), build['build_id']]
-            if phase == 'run': args.append(str(trial/'capture.json'))
+            if phase == 'run': args.extend((str(trial/'capture.json'), str(count)))
             command = [a.vivado, '-mode', 'batch', '-notrace', '-source', str(ROOT/f'scripts/{phase}_board.tcl'),
                        '-log', str(trial/f'{phase}.log'), '-journal', str(trial/f'{phase}.jou'), '-tclargs', *args]
             print(f'{phase}: {build["config"]} {build["build_id"]}', flush=True)

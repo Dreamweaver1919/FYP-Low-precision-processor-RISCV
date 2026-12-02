@@ -1,6 +1,6 @@
 # Pythia-14M projection in XSim
 
-This experiment used real weights and 64 captured token activations from Pythia-14M block 0, attention output projection, checkpoint `cf967c0a9a04383db6f7b1108d86b2962634b4ac`. The fixed prompt and exact reproduction commands are in the [architecture specification](../superpowers/specs/2026-12-02-simd-systolic-design.md#reproduction). The hardware model used Vivado XSim 2026.1 and the ROMs used xPack RISC-V GCC 15.2.0 at `-O3`.
+This experiment used real weights and 64 captured token activations from Pythia-14M block 0, attention output projection, checkpoint `cf967c0a9a04383db6f7b1108d86b2962634b4ac`. The fixed prompt and exact reproduction commands are in the [architecture specification](https://github.com/Dreamweaver1919/FYP-Low-precision-processor-RISCV/blob/5b10186977063b28013cbb4bbfbf510ec81adfc1/docs/superpowers/specs/2026-12-02-simd-systolic-design.md#reproduction). The hardware model used Vivado XSim 2026.1 and the ROMs used xPack RISC-V GCC 15.2.0 at `-O3`.
 
 The scalar and XpulpNN kernels wrote INT32 output to CPU memory. The array call included MMIO input writes, control, polling and INT32 readback. A cold call uploaded weights. A resident call retained the weights and used different token activations from the same capture. Firmware checked every output in all four paths against independently computed INT32 sums. The reported units are simulated core cycles.
 

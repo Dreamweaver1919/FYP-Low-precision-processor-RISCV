@@ -46,9 +46,18 @@ set_property BITSTREAM.CONFIG.USR_ACCESS 0x$board_build_id [current_design]
 # Persist the build identifier into implementation through a late XDC.
 set fd [open $board_out/identity.xdc w]
 puts $fd "set_property BITSTREAM.CONFIG.USR_ACCESS 0x$board_build_id \[current_design\]"
+if {$board_array} {
+    # Route for the actual 50 MHz PL clock, including the processor paths.
+    set pl_clock [get_clocks -filter {NAME =~ *clk_pl_0*}]
+    if {[llength $pl_clock] != 1} {error "Expected one PS PL0 clock"}
+    set clock_pin [get_property SOURCE_PINS $pl_clock]
+    if {[llength $clock_pin] != 1} {error "Expected one PL0 clock source pin"}
+    puts $fd "create_clock -name {[get_property NAME $pl_clock]} -period 20.000 \[get_pins {$clock_pin}\]"
+}
 close $fd
 add_files -fileset constrs_1 $board_out/identity.xdc
 set_property used_in_synthesis false [get_files $board_out/identity.xdc]
+set_property PROCESSING_ORDER LATE [get_files $board_out/identity.xdc]
 launch_runs impl_1 -to_step route_design -jobs 4
 wait_on_run impl_1
 if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} {error "implementation failed"}

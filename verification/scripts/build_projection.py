@@ -88,13 +88,14 @@ def build(bits, rows, compact, input_path, out):
     elements = 8 // bits
     groups = k // elements
     for vector in (False, True):
-        row_tiles = rows if vector else (rows+1)//2
-        col_tiles = n // (4 if vector else 2)
+        row_tiles = rows if vector else (rows+3)//4
+        col_tiles = (n+3)//4
+        tile_cycles = (groups+3)//4 + 2 if vector else groups + 11
         for residence in ('cold', 'resident'):
             path = 'vector' if vector else 'systolic'
             counters = {
                 'call_cycles': None,
-                'engine_cycles': row_tiles * col_tiles * (groups + (5 if vector else 7)),
+                'engine_cycles': row_tiles * col_tiles * tile_cycles,
                 'useful_macs': rows*n*k,
                 'activation_bytes': rows*col_tiles*groups,
                 'weight_bytes': n*row_tiles*groups,
@@ -103,7 +104,7 @@ def build(bits, rows, compact, input_path, out):
             signature.extend(counters.values())
     (out/'expected.json').write_text(json.dumps({'signature': signature}, indent=2)+'\n')
     (out/'projection.json').write_text(json.dumps({
-        'm': rows, 'n': n, 'k': k, 'bits': bits, 'metrics': names,
+        'm': rows, 'n': n, 'k': k, 'bits': bits, 'metrics': names, 'array_shape': [4, 4],
         'provenance': provenance,
         'array_cpu_payload_bytes': {'activation': rows*k*bits//8, 'cold_weights': n*k*bits//8,
                                     'output': rows*n*4}

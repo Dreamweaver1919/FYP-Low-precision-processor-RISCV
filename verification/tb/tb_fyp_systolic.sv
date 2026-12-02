@@ -36,13 +36,13 @@ module tb_fyp_systolic;
 
   task automatic check_job(input int m, n, k, q, input bit vector_mode, reuse_weights,
                            input bit try_busy_write = 0);
-    int elems, groups, tile_rows, tile_cols, expected, mode_width;
+    int elems, groups, tile_rows, tile_cols, expected, tile_cycles;
     logic [31:0] packed_word, status;
     elems = 32 / q;
     groups = (k + (8 / q) - 1) / (8 / q);
-    mode_width = vector_mode ? 4 : 2;
-    tile_rows = vector_mode ? m : (m + 1) / 2;
-    tile_cols = (n + mode_width - 1) / mode_width;
+    tile_rows = vector_mode ? m : (m + 3) / 4;
+    tile_cols = (n + 3) / 4;
+    tile_cycles = vector_mode ? (k + elems - 1) / elems + 2 : groups + 11;
     for (int row = 0; row < m; row++) begin
       for (int s = 0; s < k; s++)
         x[row][s] = int'($urandom_range((1 << q) - 1)) - (1 << (q - 1));
@@ -75,7 +75,7 @@ module tb_fyp_systolic;
     if (try_busy_write) put(16'h1000, '0);
     do transact(0, 16'h04, 0, status); while (status[0] === 1'b1);
     if (status !== (try_busy_write ? 32'd6 : 32'd2)) $fatal(1, "job status %h", status);
-    expect_word(16'h18, tile_rows * tile_cols * (groups + (vector_mode ? 5 : 7)));
+    expect_word(16'h18, tile_rows * tile_cols * tile_cycles);
     expect_word(16'h1c, m * n * k);
     expect_word(16'h20, m * tile_cols * groups);
     expect_word(16'h24, n * tile_rows * groups);
@@ -94,6 +94,22 @@ module tb_fyp_systolic;
     expect_word(16'h04, 0);
     put(16'h00, 1);
     expect_word(16'h04, 4);
+    // Interrupt a live wave and verify the first job after reset starts clean.
+    put(16'h0c, 32);
+    put(16'h10, 128);
+    put(16'h14, 144);
+    put(16'h00, 1);
+    expect_word(16'h04, 1);
+    rst_ni = 0;
+    repeat (2) @(negedge clk_i);
+    rst_ni = 1;
+    expect_word(16'h04, 0);
+    expect_word(16'h18, 0);
+    be_i = 4'b0011;
+    put(16'h0c, 5);
+    be_i = 15;
+    expect_word(16'h04, 4);
+    expect_word(16'h0c, 0);
     check_job(3, 5, 9, 4, 0, 0, 1);
     check_job(3, 5, 9, 4, 1, 1);
     check_job(1, 128, 128, 4, 0, 0);
@@ -104,6 +120,10 @@ module tb_fyp_systolic;
     check_job(1, 1, 1, 2, 1, 1);
     check_job(1, 6, 144, 4, 0, 0);
     check_job(3, 6, 142, 2, 1, 0);
+    check_job(7, 11, 35, 2, 0, 0);
+    check_job(7, 11, 35, 2, 1, 1);
+    check_job(9, 13, 31, 4, 0, 0);
+    check_job(9, 13, 31, 4, 1, 1);
     $display("PASS all SIMD/systolic MMIO cases");
     $finish;
   end

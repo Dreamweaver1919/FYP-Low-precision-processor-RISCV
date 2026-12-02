@@ -1,27 +1,27 @@
 # INT2 and INT4 SIMD systolic array
 
-This design adds a 2×2 array to the CV32E40P FPGA system. The existing XpulpNN dot instructions provide an on-core SIMD path. The four array PEs share one precision setting and support systolic and vector execution.
+This design adds a 4×4 array to the CV32E40P FPGA system. The existing XpulpNN dot instructions provide an on-core SIMD path. The sixteen array PEs share one precision setting and support systolic and vector execution.
 
 ```mermaid
 flowchart LR
   CPU[CV32E40P with XpulpNN] --> IF[32-bit OBI and MMIO]
-  IF --> A[Two activation banks]
+  IF --> A[Four activation banks]
   IF --> W[Four weight banks]
   IF --> CTRL[Job and tile controller]
   A --> ROUTE[Skew and forwarding or vector broadcast]
   W --> ROUTE
   CTRL --> ROUTE
-  ROUTE --> PE[Four INT2 or INT4 SIMD PEs]
+  ROUTE --> PE[Sixteen INT2 or INT4 SIMD PEs]
   PE --> C[INT32 result RAM]
   C --> IF
 ```
 
 ## Compute and storage
 
-- Systolic mode maps two token rows and two output channels to each tile. A propagates one column to the right, and W propagates one row down. Row 1 and column 1 enter one cycle later so the matching K groups arrive together. Each PE accumulates one output across K.
-- Vector mode broadcasts the activation byte for one token to all four PEs. Each PE gets one independent weight byte and accumulates a different output channel.
-- A packed byte carries two signed INT4 lanes or four signed INT2 lanes, least-significant bits first. A PE selects the appropriate signed dot product and adds to its 32-bit accumulator. First-version PEs have arithmetic for both precisions and use one accumulator. The controller masks unused lanes in the last byte and suppresses stores outside the output shape.
-- The controller traverses the output in row tiles and then channel tiles. It reads a 32-bit word from each participating bank once per four K groups and slices bytes from the registered read result. A is banked by row modulo two, W by channel modulo four. Both modes use the same host layout. Array inputs and outputs share the clock with the CPU.
+- Systolic mode maps up to four token rows and four output channels to each tile. Row r and column c are delayed by r and c cycles at the edges. Each activation byte propagates one column to the right per cycle and each weight byte propagates one row down. Each PE accumulates one INT32 result across K.
+- Vector mode maps one token onto four output channels. Each PE row receives a different byte of the same 32-bit activation word. Each column receives a 32-bit weight word, with the matching byte routed to each row. A balanced sum of the four partial accumulators produces one result per column. The controller suppresses rows beyond K and masks the final partial byte.
+- Each PE performs two signed INT4 or four signed INT2 multiplies and accumulates the local dot product. The 16 PEs provide peak arithmetic widths of 32 INT4 or 64 INT2 MACs per clock with full tiles.
+- Four activation banks are interleaved by token and four weight banks by output channel. Vector mode reads one activation word and up to four weight words per issue cycle. Systolic mode reads one word from each active bank once per four byte groups. Both use the same MMIO layout. Four result banks retire up to four outputs per clock.
 - A job supports `1 ≤ M ≤ 32`, `1 ≤ N ≤ 128`, and `1 ≤ K ≤ 144`. Both input windows use 128-byte row strides with K contiguous. The result stride is 512 bytes per token. One resident Pythia projection needs 8 KiB of packed INT4 weights or 4 KiB of packed INT2 weights. The weight window reserves 16 KiB of address space for padding and larger K values.
 
 ## MMIO
@@ -41,7 +41,7 @@ The base is `0x30000000`. Build the FPGA wrapper with `FYP_SYSTOLIC` to decode t
 
 A rejected request raises the sticky error bit. A write during a job leaves the current data and configuration intact. Done is set after the final result store. A subsequent job may reuse W and replace A. Software supplies all inputs required by the requested shape before starting.
 
-For each tile, the engine counts K groups plus three pipeline cycles and four serialized result slots in systolic mode, or K groups plus one pipeline cycle and four result slots in vector mode. A and W byte counters measure bytes injected into the array, including the final partial byte, before data is forwarded within it. CPU-to-array payload bytes and array-to-CPU result bytes are recorded separately in the projection manifest. Useful MACs exclude padded lanes. An active PE cycle contributes a single K group, so its count for a completed job is `M*N*ceil(K/lanes_per_group)`. Divide by four times engine cycles for utilization over the measured engine interval.
+Let G be the number of packed K bytes, rounded up. A systolic tile takes G + 11 clocks for byte issue, the registered read, wave drain and four banked row stores. A vector tile takes ceil(G/4) + 2 clocks for word issue, the final registered read and the reduced result store. Useful-MAC and byte counters exclude unused elements and entirely masked bytes. A partial final byte counts as one delivered byte. BRAM reads occur in 32-bit words. CPU transfers are reported separately. Active PE cycles across the job equal M × N × G. Divide this by sixteen times the engine cycles to get arithmetic utilization over the whole job.
 
 ## Reproduction
 
@@ -54,6 +54,6 @@ python verification/scripts/build_projection.py --bits 4 --m 1 --input artifacts
 python verification/scripts/run_system_unit.py --config overlay_nn1 --array --max-cycles 25000000 --image-dir artifacts/verification/p14-int4-m1 --out artifacts/verification/p14-int4-m1-xsim
 ```
 
-The ROM checks every integer result against independent reference sums before reporting pass. It returns 23 words containing the case tag and timing and work counters. Interpret the simulator's `actual.hex` in the order given by `metrics` in the ROM's `projection.json`. The CPU cycle intervals include input loads and INT32 stores. The array call includes uploads where required, configuration, polling and INT32 readback. Floating-point rescale and bias are evaluated on the host as part of the projection error calculation. The [XSim results](../../results/pythia-14m-projection-xsim.md) record the full token-count sweep.
+The ROM checks every integer result against independent reference sums before reporting pass. It returns 23 words containing the case tag and timing and work counters. Interpret the simulator's `actual.hex` in the order given by `metrics` in the ROM's `projection.json`. The CPU cycle intervals include input loads and INT32 stores. The array call includes uploads where required, configuration, polling and INT32 readback. Floating-point rescale and bias are evaluated on the host as part of the projection error calculation. The [4×4 validation report](../../results/pythia-14m-4x4.md) includes the full sweep and comparison with the [historical 2×2 results](../../results/pythia-14m-projection-xsim.md).
 
 The same ROM can be passed to `verification/scripts/build_board.py --config overlay_nn1 --projection-image <ROM_DIR> --out <BUILD_DIR>`. On Windows, a short build output path keeps Vivado IP paths within its limits. Use the 20 ns timing finalization and readback steps in the [KV260 procedure](../../results/kv260-board-validation.md#复现).
