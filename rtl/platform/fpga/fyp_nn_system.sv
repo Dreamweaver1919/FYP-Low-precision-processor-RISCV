@@ -28,8 +28,6 @@ module fyp_nn_system #(
   logic [3:0] data_be;
   logic [31:0] data_addr, data_wdata, data_rdata;
   logic [31:0] rom_data_q, ram_data_q, mmio_data_q;
-  logic [31:0] array_data;
-  logic data_is_array;
   logic [1:0] data_region_q;
   logic [31:0] signature_base_q, signature_words_q, status_q;
   logic [31:0] scan_index_q;
@@ -49,16 +47,6 @@ module fyp_nn_system #(
   assign data_is_rom = data_addr < 32'h00010000;
   assign data_is_ram = data_addr >= 32'h10000000 && data_addr < 32'h10010000;
   assign data_is_mmio = data_addr >= 32'h20000000 && data_addr <= 32'h20000024;
-`ifdef FYP_SYSTOLIC
-  assign data_is_array = data_addr[31:16] == 16'h3000;
-  fyp_systolic array_i (
-    .clk_i, .rst_ni, .access_i(data_gnt && data_is_array), .write_i(data_we),
-    .be_i(data_be), .addr_i(data_addr[15:0]), .wdata_i(data_wdata), .rdata_o(array_data)
-  );
-`else
-  assign data_is_array = 1'b0;
-  assign array_data = 32'b0;
-`endif
   assign scan_address = signature_base_q[15:2] + scan_index_q[13:0];
   // One physical RAM port: choose the scan/CPU address before the registered
   // read. Separate conditional array indices obstruct byte-enable BRAM inference.
@@ -92,7 +80,6 @@ module fyp_nn_system #(
     case (data_region_q)
       2'd0: data_rdata = rom_data_q;
       2'd1: data_rdata = ram_data_q;
-      2'd3: data_rdata = array_data;
       default: data_rdata = mmio_data_q;
     endcase
   end
@@ -119,9 +106,9 @@ module fyp_nn_system #(
       if (instr_gnt && (instr_addr >= 32'h10000 || instr_addr[1:0] != 0))
         protocol_fail_q <= 1;
       if (data_gnt) begin
-        data_region_q <= data_is_rom ? 2'd0 : data_is_ram ? 2'd1 : data_is_array ? 2'd3 : 2'd2;
+        data_region_q <= data_is_rom ? 2'd0 : data_is_ram ? 2'd1 : 2'd2;
         mmio_data_q <= (data_addr == 32'h20000024) ? (COREV_XPULPNN ? 32'd1 : 32'd0) : 32'd0;
-        if ((!data_is_rom && !data_is_ram && !data_is_mmio && !data_is_array) ||
+        if ((!data_is_rom && !data_is_ram && !data_is_mmio) ||
             (data_we && data_is_rom) || (data_we && data_addr == 32'h20000024))
           protocol_fail_q <= 1;
         if (data_we && data_is_mmio) begin
