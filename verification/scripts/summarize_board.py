@@ -3,29 +3,16 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 from pathlib import Path
 from board_results import validate_capture, kernel_metrics
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT/'docs/results/board-2026-10-29'
 IMAGE = ROOT/'artifacts/verification/overlay_nn1/bench/1/20261021-114500-136671'
-PUBLISHED_BOARD_REVISION = 'd663d72da7b21df79beebf61fe7823c6282a11b0'
 
 
 def read(path): return json.loads(path.read_text())
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def check_build_source(item):
-    path = item['path']
-    local = ROOT/path
-    if local.is_file() and sha(local) == item['sha256']:
-        return
-    data = subprocess.run(['git', 'show', f'{PUBLISHED_BOARD_REVISION}:{path}'],
-                          cwd=ROOT, capture_output=True, check=False)
-    if data.returncode or hashlib.sha256(data.stdout).hexdigest() != item['sha256']:
-        raise ValueError('cannot verify published build source: '+path)
 
 
 def summarize(directory=EVIDENCE):
@@ -36,7 +23,7 @@ def summarize(directory=EVIDENCE):
         build = read(directory/label/'build.json')
         if build['config'] != config: raise ValueError('configuration mismatch')
         for item in build['sources'] + [build['finalization_script']]:
-            check_build_source(item)
+            if sha(ROOT/item['path']) != item['sha256']: raise ValueError('changed source: '+item['path'])
         for name, digest in build['memory_sha256'].items():
             if sha(IMAGE/name) != digest: raise ValueError('changed benchmark: '+name)
         identity = json.dumps({'config': config, 'sources': build['sources'],
@@ -58,7 +45,7 @@ def summarize(directory=EVIDENCE):
                 manifest['bitstream_sha256'] != build['bitstream_sha256']):
                 raise ValueError('trial identity/programming failure')
             for script in manifest['scripts']:
-                check_build_source(script)
+                if sha(ROOT/script['path']) != script['sha256']: raise ValueError('changed trial script: '+script['path'])
             metrics = kernel_metrics(capture['words'], benchmark, label=='nn')
             if metrics != read(path/'result.json')['kernel_metrics']: raise ValueError('derived metrics mismatch')
             captures.append(capture)

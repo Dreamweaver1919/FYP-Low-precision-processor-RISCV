@@ -1,12 +1,8 @@
 # Run after fresh programming (initialized RAM is part of the test input).
-# Usage BUILD_DIR BUILD_ID CAPTURE.json [EXPECTED_WORDS]
+# Usage BUILD_DIR BUILD_ID CAPTURE.json
 set directory [file normalize [lindex $argv 0]]
 set expected_id [string tolower [lindex $argv 1]]
 set output [file normalize [lindex $argv 2]]
-set expected_count [expr {[llength $argv] > 3 ? [lindex $argv 3] : 472}]
-if {![string is integer -strict $expected_count] || $expected_count < 1 || $expected_count > 512} {
-    error "invalid expected capture length $expected_count"
-}
 proc probe {vio type port} {
     set result [get_hw_probes -of_objects $vio -filter "TYPE == $type && PROBE_PORT == $port"]
     if {[llength $result] != 1} {error "Ambiguous VIO $type port $port: $result"}
@@ -79,7 +75,7 @@ set status [read_input $vio 0]
 set fold [read_input $vio 1]
 set elapsed [read_input $vio 2]
 set count [read_input $vio 5]
-if {$count != $expected_count} {error "expected $expected_count captured words, got $count"}
+if {$count != 472} {error "expected 472 captured words, got $count"}
 set words {}
 for {set n 0} {$n < $count} {incr n} {
     write_output $vio 2 $n

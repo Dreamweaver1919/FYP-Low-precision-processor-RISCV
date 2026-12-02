@@ -59,15 +59,8 @@ def main():
     metrics=[]
     if not errors:
         try:
-            if build.get('array_enabled'):
-                projection = json.loads((a.build_dir/'projection.json').read_text())
-                counts = dict(zip(projection['metrics'], capture['words'], strict=True))
-                if any(value <= 0 for name, value in counts.items() if name.endswith('_cycles')):
-                    raise ValueError('missing projection cycle counters')
-                metrics = {**projection, 'metrics': counts}
-            else:
-                metrics=kernel_metrics(capture['words'],json.loads((a.build_dir/'benchmark.json').read_text()),
-                                       build['config']=='overlay_nn1')
+            metrics=kernel_metrics(capture['words'],json.loads((a.build_dir/'benchmark.json').read_text()),
+                                   build['config']=='overlay_nn1')
         except (ValueError,IndexError) as error: errors.append(str(error))
     report={'status':'FAIL' if errors else 'PASS', 'errors':errors, 'config':build['config'],
             'build_id':build['build_id'], 'bitstream_sha256':build.get('bitstream_sha256'),
