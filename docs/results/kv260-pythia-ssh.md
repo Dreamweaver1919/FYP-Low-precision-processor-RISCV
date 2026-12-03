@@ -1,5 +1,32 @@
 # KV260 Pythia-14M projection over SSH
 
+The KV260 passed all twelve INT2 and INT4 configurations on 2026-12-03. The hardware returned build ID `c97b8b2e`, and its PL0 heartbeat measured 49.998 MHz. The firmware checked 96,768 INT32 results. The 276 signature and counter words matched the archived 4×4 XSim run exactly. [Raw capture](projection/kv260-ssh/capture.jsonl) · [Deployment manifest](projection/kv260-ssh/experiment.json) · [Audited results](projection/kv260-ssh/summary.json).
+
+## Measured performance
+
+The multi-token cases use systolic mode with resident weights. The cycle counts include activation upload, accelerator configuration, completion polling, and output readback. All six cases meet the 2× target over on-core XpulpNN SIMD.
+
+| Precision | Tokens | Scalar cycles | XpulpNN SIMD cycles | 4×4 systolic cycles | Speedup over scalar | Speedup over SIMD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| INT4 | 8 | 767,094 | 51,928 | 13,482 | 56.90× | 3.85× |
+| INT4 | 16 | 1,549,516 | 104,810 | 26,911 | 57.58× | 3.89× |
+| INT4 | 32 | 3,068,238 | 207,594 | 53,777 | 57.05× | 3.86× |
+| INT2 | 8 | 720,040 | 23,677 | 10,131 | 71.07× | 2.34× |
+| INT2 | 16 | 1,440,047 | 47,326 | 22,427 | 64.21× | 2.11× |
+| INT2 | 32 | 2,880,047 | 94,622 | 44,807 | 64.28× | 2.11× |
+
+For INT4 at 32 tokens, the systolic mode read 65,536 local weight bytes versus 262,144 in vector mode. The 75% reduction in weight traffic coexisted with a 770-cycle advantage for vector mode on this call. Single-token cold calls still favor on-core SIMD because the accelerator uploads the full weight matrix. The 2×2 comparison uses the separately archived XSim reference. [2×2 and 4×4 simulation comparison](pythia-14m-4x4.md).
+
+The successful run used Ubuntu kernel `6.8.0-1036-xilinx`. The DFX Manager had already loaded the image over SSH. After the PL0 recovery described below, the revised runner reused that image and completed the sweep through PS MMIO. This capture verifies the full experiment after clock recovery. A second load from a fresh board boot using the final runner remains untested.
+
+Recheck the archived capture from the repository root.
+
+```powershell
+python verification/scripts/audit_ssh_projection.py --log docs/results/projection/kv260-ssh/capture.jsonl --manifest docs/results/projection/kv260-ssh/experiment.json
+```
+
+## Board design
+
 The SSH build integrates the CV32E40P core, the packed INT2/INT4 instructions, and the complete 4×4 vector and systolic array. The PS uses two AXI GPIO peripherals to reset and start the benchmark, write its initial BRAM contents, and read its capture BRAM. The benchmark verifies all INT32 outputs before reporting success. The 23-word signature records the case tag, CPU cycle counts, and the array cycle and traffic counters.
 
 ## Prepare the board image

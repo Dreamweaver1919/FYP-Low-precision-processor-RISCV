@@ -32,6 +32,11 @@ jobs:
         run: python verification/scripts/summarize_board.py
       - name: Verify projection counters and speedup targets
         run: python verification/scripts/projection_sweep.py
+      - name: Verify the physical KV260 projection capture
+        run: >-
+          python verification/scripts/audit_ssh_projection.py
+          --log docs/results/projection/kv260-ssh/capture.jsonl
+          --manifest docs/results/projection/kv260-ssh/experiment.json
   array-rtl:
     runs-on: ubuntu-latest
     steps:

@@ -1,6 +1,6 @@
 # Scaling the Pythia-14M projection from four to sixteen PEs
 
-On six multi-token cases (M = 8, 16, 32 at INT4 and INT2), the 4×4 implementation delivered **2.11–3.89× over on-core XpulpNN SIMD** and **1.60–1.96× over the fastest 2×2 mode** for complete calls with resident weights. All twelve XSim configurations passed exact INT32 checks on the CV32E40P system. Vivado also produced a routed KV260 bitstream at 50 MHz. The cycle counts below come from full-system RTL simulation.
+On six multi-token cases (M = 8, 16, 32 at INT4 and INT2), the 4×4 implementation delivered **2.11–3.89× over on-core XpulpNN SIMD** and **1.60–1.96× over the fastest 2×2 mode** for complete calls with resident weights. All twelve XSim configurations passed exact INT32 checks on the CV32E40P system. The cycle counts below come from full-system RTL simulation. The subsequent KV260 run with the SSH-controlled image reproduced all twelve 4×4 signatures. [KV260 hardware results](kv260-pythia-ssh.md).
 
 ## Method
 
@@ -39,7 +39,7 @@ At INT4 M=32, systolic and vector each delivered 65,536 activation bytes from th
 | 4×4 array and local memories, out of context | 3,733 | 1,190 | 10 | 0 | +12.612 ns | +0.093 ns |
 | 4×4 integrated KV260 system, routed | 13,237 | 6,300 | 42.5 | 7 | +1.316 ns | +0.016 ns |
 
-The integrated design met the 20 ns constraint with zero DRC errors. The generated image uses the real INT4 M=32 ROM and build ID `4c3863d9`. Hardware Manager reached the local hardware server but enumerated zero JTAG targets on the final check. Physical execution and measured board latency are pending. [Build manifest](projection/kv260-4x4-build.json).
+The integrated design met the 20 ns constraint with zero DRC errors. The generated image uses the real INT4 M=32 ROM and build ID `4c3863d9`. Hardware Manager reached the local hardware server but enumerated zero JTAG targets for this build. The physical sweep used the later SSH-enabled build `c97b8b2e`. [Build manifest](projection/kv260-4x4-build.json) · [KV260 hardware results](kv260-pythia-ssh.md).
 
 ## Reproduction
 
