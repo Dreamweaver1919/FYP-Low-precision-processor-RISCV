@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="455" viewBox="0 0 1080 455" role="img" aria-labelledby="title desc">
+  <title id="title">Two dataflows on the same 4×4 PE grid</title>
+  <desc id="desc">In systolic mode four activation streams move right and four weight streams move down. Each PE holds one output. In vector lane mode the four bytes of one activation word broadcast across the rows, each column uses one weight word split over four rows, and a four-way sum combines each column's accumulators.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#12688e"/>
+    </marker>
+    <marker id="w" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#a35c14"/>
+    </marker>
+    <marker id="c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#237256"/>
+    </marker>
+    <g id="pe">
+      <rect width="57" height="34" rx="6" fill="#e8eef8" stroke="#9aadd1"/>
+      <text x="28.5" y="22" class="cell">PE</text>
+    </g>
+    <g id="row">
+      <use href="#pe" x="0"/>
+      <use href="#pe" x="77"/>
+      <use href="#pe" x="154"/>
+      <use href="#pe" x="231"/>
+    </g>
+    <g id="grid">
+      <use href="#row" y="0"/>
+      <use href="#row" y="50"/>
+      <use href="#row" y="100"/>
+      <use href="#row" y="150"/>
+    </g>
+    <g id="a-row">
+      <path d="M0 0H32" class="activation"/>
+      <path d="M89 0h20" class="activation"/>
+      <path d="M166 0h20" class="activation"/>
+      <path d="M243 0h20" class="activation"/>
+    </g>
+    <g id="w-col">
+      <path d="M0 0V25" class="weight"/>
+      <path d="M0 59v16" class="weight"/>
+      <path d="M0 109v16" class="weight"/>
+      <path d="M0 159v16" class="weight"/>
+    </g>
+    <g id="broadcast">
+      <path d="M0 0H323" class="a-bus"/>
+      <path d="M56 0v12" class="activation"/>
+      <path d="M133 0v12" class="activation"/>
+      <path d="M210 0v12" class="activation"/>
+      <path d="M287 0v12" class="activation"/>
+    </g>
+    <g id="weight-lane">
+      <path d="M0 0v205" class="w-bus"/>
+      <path d="M0 38h10" class="weight"/>
+      <path d="M0 88h10" class="weight"/>
+      <path d="M0 138h10" class="weight"/>
+      <path d="M0 188h10" class="weight"/>
+    </g>
+    <g id="sum-lane">
+      <path d="M0 0H8m-8 50H8m-8 50H8m-8 50H8M8 0V178H-27V180" class="c-bus"/>
+      <circle cx="-27" cy="190" r="10" fill="#e5f4ed" stroke="#83b5a0"/>
+      <text x="-27" y="194" class="cell">Σ</text>
+      <path d="M-27 200v8" class="result"/>
+    </g>
+    <style>
+      text{font-family:system-ui,sans-serif;fill:#17263c}
+      .heading{font-size:19px;font-weight:700}
+      .cell{font-size:12px;font-weight:650;text-anchor:middle}
+      .note{font-size:13px;fill:#475569}
+      .detail{font-size:14px;font-weight:650}
+      .bank{font-size:12px;font-weight:650;text-anchor:middle}
+      .a-text{fill:#12688e}
+      .w-text{fill:#a35c14}
+      .c-text{fill:#237256}
+      .activation,.a-bus{stroke:#12688e}
+      .weight,.w-bus{stroke:#a35c14}
+      .result,.c-bus{stroke:#237256}
+      .activation,.weight,.result,.a-bus,.w-bus,.c-bus{fill:none;stroke-width:1.6}
+      .activation{marker-end:url(#a)}
+      .weight{marker-end:url(#w)}
+      .result{marker-end:url(#c)}
+    </style>
+  </defs>
+  <rect width="1080" height="455" rx="14" fill="#fff"/>
+  <rect x="16" y="16" width="514" height="390" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="550" y="16" width="514" height="390" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <text class="heading" x="38" y="47">Systolic mode</text>
+  <text class="note" x="38" y="70">PE rows represent tokens. Columns represent output channels.</text>
+  <text class="detail w-text" x="187" y="99">4 weight banks</text>
+  <text class="note" x="187" y="117">1 K byte per column, skewed by column</text>
+  <text class="detail a-text" x="37" y="155">4 activation</text>
+  <text class="detail a-text" x="37" y="174">banks</text>
+  <text class="note" x="37" y="198">1 K byte per row</text>
+  <text class="note" x="37" y="216">Skewed by row</text>
+  <use href="#grid" x="187" y="155"/>
+  <use href="#a-row" x="155" y="172"/>
+  <use href="#a-row" x="155" y="222"/>
+  <use href="#a-row" x="155" y="272"/>
+  <use href="#a-row" x="155" y="322"/>
+  <use href="#w-col" x="215.5" y="130"/>
+  <use href="#w-col" x="292.5" y="130"/>
+  <use href="#w-col" x="369.5" y="130"/>
+  <use href="#w-col" x="446.5" y="130"/>
+  <path d="M331 339V375" class="result"/>
+  <rect x="187" y="375" width="288" height="28" rx="6" fill="#e5f4ed" stroke="#83b5a0"/>
+  <text class="bank" x="331" y="393">Select one row of local INT32 sums → C banks</text>
+
+  <text class="heading" x="572" y="47">Vector lane mode</text>
+  <text class="note" x="572" y="70">PE rows represent K bytes of one token. Columns are output lanes.</text>
+  <text class="detail w-text" x="716" y="99">4 weight words</text>
+  <text class="note" x="716" y="117">1 word per column, 1 byte per row</text>
+  <text class="detail a-text" x="573" y="164">1 activation</text>
+  <text class="detail a-text" x="573" y="183">word</text>
+  <text class="note" x="573" y="208">4 K bytes</text>
+  <text class="note" x="573" y="226">1 per row</text>
+  <use href="#grid" x="735" y="155"/>
+  <use href="#broadcast" x="707" y="143"/>
+  <use href="#broadcast" x="707" y="193"/>
+  <use href="#broadcast" x="707" y="243"/>
+  <use href="#broadcast" x="707" y="293"/>
+  <use href="#weight-lane" x="725" y="129"/>
+  <use href="#weight-lane" x="802" y="129"/>
+  <use href="#weight-lane" x="879" y="129"/>
+  <use href="#weight-lane" x="956" y="129"/>
+  <use href="#sum-lane" x="792" y="167"/>
+  <use href="#sum-lane" x="869" y="167"/>
+  <use href="#sum-lane" x="946" y="167"/>
+  <use href="#sum-lane" x="1023" y="167"/>
+  <rect x="735" y="375" width="288" height="28" rx="6" fill="#e5f4ed" stroke="#83b5a0"/>
+  <text class="bank" x="879" y="393">Sum four INT32 partials per channel → C banks</text>
+  <text class="note" x="38" y="435">Both modes use the same 16 PEs. Each PE accumulates two signed INT4 or four signed INT2 products into a local INT32 sum per valid byte pair.</text>
+</svg>

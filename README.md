@@ -6,32 +6,11 @@ This Final Year Project extends a frozen CV32E40P baseline with a local `DATE202
 
 ## Architecture
 
-```mermaid
-flowchart TB
-  HOST["Host PC"]
-  subgraph KV260["Kria KV260"]
-    direction TB
-    PS["Zynq UltraScale+ PS<br/>Ubuntu + DFX Manager"]
-    subgraph PL["Programmable logic"]
-      direction TB
-      BRIDGE["SSH benchmark bridge<br/>SmartConnect + two AXI GPIO blocks"]
-      CORE["CV32E40P core<br/>Scalar + on-core XpulpNN SIMD"]
-      MEM["CPU memories<br/>64 KiB IMEM + 64 KiB DMEM"]
-      ARRAY["4×4 INT2/INT4 array<br/>Systolic or vector lane"]
-      CAP["Signature scanner<br/>+ 512-word capture BRAM"]
-    end
-  end
-  HOST <-->|"SSH"| PS
-  PS <-->|"HPM0 AXI"| BRIDGE
-  BRIDGE -.->|"Reset and start"| CORE
-  BRIDGE -->|"Load while core is in reset"| MEM
-  CORE <-->|"Fetch, loads and stores"| MEM
-  CORE <-->|"OBI data to MMIO 0x30000000"| ARRAY
-  MEM -->|"DMEM signature after execution"| CAP
-  CAP <-->|"Read address and data"| BRIDGE
-```
+![CV32E40P hardware with on-core XpulpNN units, instruction and data memories, and the 4×4 accelerator connected through MMIO](docs/figures/simd-systolic-hardware.svg)
 
-The schematic shows the SSH-enabled KV260 build used for the Pythia-14M hardware sweep. The PS supplies the PL0 clock at nominal 50 MHz and the PL reset. Linux loads the FPGA image through DFX Manager, then uses AXI GPIO at `0xA0000000` for command and write data and at `0xA0010000` for response readback. The CV32E40P firmware controls the array through its own MMIO window. Packed ALU, dot/sdot and quantization instructions execute in the core. The ALU and dot/sdot operations process eight INT4 or sixteen INT2 lanes per 32-bit packed word.
+The CV32E40P executes XpulpNN instructions in its on-core units. The accelerator shares one 4×4 PE grid across two dataflows. Systolic mode reuses weights across token rows. Vector lane mode splits one token’s K dimension across the four PE rows and reduces the partial sums per output channel. The paired view follows the comparison in [SPECTRA, Figure 3](https://arxiv.org/pdf/2609.24847#page=4).
+
+![Systolic and vector lane dataflows on the same 4×4 PE grid](docs/figures/simd-systolic-dataflows.svg)
 
 The `codex/simd-systolic-design` branch adds a memory-mapped **4×4 INT2/INT4 array** alongside the CPU SIMD unit. Its 16 PEs compute a four-token by four-channel systolic tile, or split a single token's dot products across four rows. The KV260 passed all twelve Pythia-14M projection cases with the SSH-controlled design. With resident weights and 8–32 tokens, the array measured 2.11–3.89× speedup over on-core SIMD. [Architecture and MMIO](docs/superpowers/specs/2026-12-02-simd-systolic-design.md) · [KV260 hardware results](docs/results/kv260-pythia-ssh.md) · [2×2 and 4×4 simulation comparison](docs/results/pythia-14m-4x4.md).
 

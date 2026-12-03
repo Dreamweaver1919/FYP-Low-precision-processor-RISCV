@@ -1,37 +1,10 @@
 # INT2 and INT4 SIMD systolic array
 
-This design adds a 4×4 array to the CV32E40P FPGA system. The existing XpulpNN dot instructions provide an on-core SIMD path. The sixteen array PEs share one precision setting and support systolic and vector execution. The [KV260 system schematic](../../../README.md#architecture) shows how the SSH host, PS control interface and CPU benchmark system connect.
+The CV32E40P connects to one 4×4 accelerator through its OBI data port and the wrapper's address decoder. The sixteen packed PEs share one precision setting. See the [hardware overview](../../../README.md#architecture) for the core, on-chip memories, and banked accelerator.
 
-```mermaid
-flowchart TB
-  CPU["CV32E40P LSU"]
-  MMIO["32-bit MMIO slave · 0x30000000"]
-  CPU <-->|"Aligned loads and stores"| MMIO
-  subgraph ARRAY["fyp_systolic"]
-    direction TB
-    CTRL["Job and tile controller<br/>MODE, M/N/K, START, status and counters"]
-    INPUT["4 packed activation banks<br/>4 packed weight banks"]
-    SYST["Systolic input path<br/>Edge skew, A flows right and W flows down"]
-    VEC["Vector lane input path<br/>A byte broadcast across each row<br/>W byte selected per PE"]
-    PE["Same 4×4 PE grid in both modes<br/>Each PE: 2 INT4 or 4 INT2 products per byte pair<br/>One local INT32 accumulator"]
-    SOUT["Systolic output path<br/>Store one token row across four channels"]
-    VOUT["Vector lane output path<br/>Reduce four row sums per output channel"]
-    C["4 INT32 result banks<br/>One bank per output channel modulo four"]
-  end
-  MMIO <-->|"Configuration and status"| CTRL
-  MMIO -->|"Packed activations and weights"| INPUT
-  INPUT --> SYST
-  INPUT --> VEC
-  CTRL -.->|"Tile schedule and mode"| INPUT
-  CTRL -.->|"Precision and accumulator clear"| PE
-  SYST --> PE
-  VEC --> PE
-  PE --> SOUT
-  PE --> VOUT
-  SOUT --> C
-  VOUT --> C
-  C -->|"INT32 result readback"| MMIO
-```
+![Side-by-side view of the activation, weight, and INT32 result paths through the project's 4×4 PE grid](../../figures/simd-systolic-dataflows.svg)
+
+This original diagram follows the side-by-side presentation in SPECTRA and shows this project's 4×4 grid, 8-bit packed operands, and four-way vector reduction. [SPECTRA, Figure 3](https://arxiv.org/pdf/2609.24847#page=4).
 
 Firmware writes `MODE` while the array is idle and launches each job with `START`. The controller uses the chosen input and output paths for the whole job. The systolic path maps PE rows to tokens. The vector lane path maps them to different K bytes of one token.
 

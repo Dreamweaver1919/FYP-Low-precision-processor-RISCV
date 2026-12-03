@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="514" viewBox="0 0 1080 514" role="img" aria-labelledby="title desc">
+  <title id="title">CV32E40P and 4×4 SIMD-systolic hardware</title>
+  <desc id="desc">The CV32E40P instruction port reads IMEM. Its LSU connects through an OBI address decoder to IMEM, DMEM, and one memory-mapped accelerator. The accelerator has a job controller, four activation banks, four weight banks, a shared PE grid, and four result banks.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L8 4L0 8Z" fill="#475569"/>
+    </marker>
+    <style>
+      text{font-family:system-ui,sans-serif;fill:#17263c}
+      .section{font-weight:700;font-size:19px}
+      .label{font-weight:650;font-size:15px;text-anchor:middle}
+      .note{font-size:13px;fill:#475569;text-anchor:middle}
+      .panel{fill:#f8fafc;stroke:#cbd5e1}
+      .core{fill:#e8eef8;stroke:#9aadd1}
+      .a{fill:#e3f3fb;stroke:#7fb6d1}
+      .w{fill:#fdf1df;stroke:#d0a36c}
+      .c{fill:#e5f4ed;stroke:#83b5a0}
+      .block{stroke-width:1.4;rx:8}
+      .wire{fill:none;stroke:#475569;stroke-width:1.6;marker-end:url(#arrow)}
+      .both{marker-start:url(#arrow)}
+      .control{stroke-dasharray:5 4}
+    </style>
+  </defs>
+  <rect width="1080" height="514" rx="14" fill="#fff"/>
+
+  <rect class="panel" x="16" y="16" width="360" height="482" rx="12"/>
+  <rect class="panel" x="438" y="16" width="626" height="482" rx="12"/>
+  <text class="section" x="39" y="47">CV32E40P subsystem</text>
+  <text class="section" x="462" y="47">4×4 INT2/INT4 accelerator</text>
+  <text class="note" x="941" y="46">MMIO base 0x30000000</text>
+
+  <rect class="core block" x="41" y="74" width="310" height="126"/>
+  <text class="label" x="196" y="103">RV32 core and register file</text>
+  <text class="note" x="196" y="127">Fetch · decode · execute · writeback</text>
+  <text class="label" x="196" y="151">On-core XpulpNN execution units</text>
+  <text class="note" x="196" y="175">Packed ALU · DOT4/DOT2 · quantization</text>
+
+  <path class="wire both" d="M108 200V394"/>
+  <text class="note" x="72" y="264">Fetch</text>
+  <rect class="panel block" x="159" y="246" width="175" height="54"/>
+  <text class="label" x="247" y="269">LSU / 32-bit OBI</text>
+  <text class="note" x="247" y="288">Data address decoder</text>
+  <path class="wire both" d="M247 200V246"/>
+  <path class="wire" d="M218 300V346H147V394"/>
+  <path class="wire both" d="M278 300V394"/>
+  <text class="note" x="186" y="367">Constants</text>
+  <rect class="core block" x="39" y="394" width="142" height="70"/>
+  <rect class="core block" x="220" y="394" width="131" height="70"/>
+  <text class="label" x="110" y="423">IMEM</text>
+  <text class="note" x="110" y="446">64 KiB</text>
+  <text class="label" x="286" y="423">DMEM</text>
+  <text class="note" x="286" y="446">64 KiB</text>
+
+  <path class="wire both" d="M334 273H463"/>
+  <rect class="core block" x="463" y="237" width="121" height="72"/>
+  <text class="label" x="524" y="266">MMIO slave</text>
+  <text class="note" x="524" y="289">32-bit accesses</text>
+  <rect class="panel block" x="464" y="73" width="239" height="77"/>
+  <text class="label" x="584" y="102">Job and tile controller</text>
+  <text class="note" x="584" y="125">MODE · M/N/K · START · status</text>
+  <path class="wire both" d="M520 237V150"/>
+  <path class="wire control" d="M703 111H791V285H846"/>
+
+  <rect class="a block" x="620" y="208" width="167" height="56"/>
+  <rect class="w block" x="620" y="282" width="167" height="56"/>
+  <text class="label" x="704" y="242">4 activation banks</text>
+  <text class="label" x="704" y="316">4 weight banks</text>
+  <path class="wire" d="M584 256H597V236H620"/>
+  <path class="wire" d="M584 290H597V310H620"/>
+
+  <rect class="core block" x="846" y="183" width="193" height="126"/>
+  <text class="label" x="942" y="212">Shared 4×4 PE grid</text>
+  <text class="note" x="942" y="235">Systolic / vector lane</text>
+  <text class="note" x="942" y="258">2 INT4 or 4 INT2 MACs</text>
+  <text class="note" x="942" y="279">per PE per valid byte pair</text>
+  <path class="wire" d="M787 235H846"/>
+  <path class="wire" d="M787 310H813V264H846"/>
+  <rect class="c block" x="845" y="348" width="193" height="56"/>
+  <text class="label" x="942" y="373">Mode-selected</text>
+  <text class="label" x="942" y="392">writeback</text>
+  <path class="wire" d="M942 309V348"/>
+  <rect class="c block" x="621" y="348" width="166" height="56"/>
+  <text class="label" x="704" y="382">4 INT32 result banks</text>
+  <path class="wire" d="M845 376H787"/>
+  <path class="wire" d="M621 376H524V309"/>
+  <text class="note" x="565" y="398">Result readback</text>
+
+  <path class="wire control" d="M465 462H519"/>
+  <text class="note" x="569" y="467">Tile control</text>
+</svg>
