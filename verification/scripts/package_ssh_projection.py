@@ -68,6 +68,7 @@ def main():
     bif.unlink()
     shutil.copyfile(ROOT / "scripts/fyp_pythia_ssh.dts", dest / "fyp_pythia_ssh.dts")
     shutil.copyfile(ROOT / "verification/scripts/run_ssh_projection.py", dest / "run_ssh_projection.py")
+    shutil.copyfile(ROOT / "verification/scripts/kv260_mmio.c", dest / "kv260_mmio.c")
     files = {path.relative_to(dest).as_posix(): sha(path)
              for path in sorted(dest.rglob("*")) if path.is_file()}
     (dest / "experiment.json").write_text(json.dumps({

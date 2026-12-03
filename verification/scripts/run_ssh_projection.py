@@ -1,6 +1,7 @@
 """Load and measure the packaged 4×4 design on a KV260 Linux host."""
 import argparse
 from contextlib import ExitStack
+import ctypes
 import hashlib
 import json
 import mmap
@@ -76,33 +77,48 @@ def wait_for_bridge():
     devices = Path("/sys/bus/platform/devices")
     deadline = time.monotonic() + 5
     while time.monotonic() < deadline:
-        if any((path / "driver").resolve().name == "gpio-xilinx"
-               for path in devices.glob("a0010000.*")):
+        for path in devices.glob("a0010000.*"):
+            if (path / "driver").resolve().name != "gpio-xilinx":
+                continue
             manager = Path("/sys/class/fpga_manager/fpga0/state")
             if manager.read_text().strip() == "operating":
-                return
+                power = path / "power"
+                (power / "control").write_text("on\n")
+                if (power / "runtime_status").read_text().strip() == "active":
+                    return
         time.sleep(0.05)
     raise RuntimeError("the Linux GPIO clock driver or FPGA Manager is not ready")
 
 
 class Board:
-    def __init__(self, stack):
+    def __init__(self, stack, bundle):
+        temp = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="fyp-kv260-mmio-")))
+        lib = temp / "mmio.so"
+        command("cc", "-shared", "-fPIC", "-O2", "-o", str(lib), str(bundle / "kv260_mmio.c"))
+        native = ctypes.CDLL(str(lib))
+        native.fyp_write32.argtypes = (ctypes.c_void_p, ctypes.c_uint, ctypes.c_uint32)
+        native.fyp_write32.restype = None
+        native.fyp_read32.argtypes = (ctypes.c_void_p, ctypes.c_uint)
+        native.fyp_read32.restype = ctypes.c_uint32
+        self.native = native
         fd = os.open("/dev/mem", os.O_RDWR | os.O_SYNC)
         try:
-            self.control = stack.enter_context(mmap.mmap(fd, 4096, offset=0xA0000000))
-            self.response = stack.enter_context(mmap.mmap(fd, 4096, offset=0xA0010000))
+            control = stack.enter_context(mmap.mmap(fd, 4096, offset=0xA0000000))
+            response = stack.enter_context(mmap.mmap(fd, 4096, offset=0xA0010000))
+            self.control = ctypes.addressof(ctypes.c_char.from_buffer(control))
+            self.response = ctypes.addressof(ctypes.c_char.from_buffer(response))
         finally:
             os.close(fd)
 
     def write(self, value, register=0):
-        struct.pack_into("<I", self.control, register, value)
+        self.native.fyp_write32(self.control, register, value)
 
     def read(self, register, state=0, index=0):
         self.write(state | (register << 16) | index)
         # Complete the AXI command store before reading the other AXI slave.
         # The signature RAM also needs one PL cycle to apply its new address.
         time.sleep(0.000001)
-        return struct.unpack_from("<I", self.response)[0]
+        return self.native.fyp_read32(self.response, 0)
 
     def identify(self, build_id):
         self.write(RESET)
@@ -144,7 +160,8 @@ class Board:
         cycles = self.read(2)
         count = self.read(5)
         if count != 23:
-            raise RuntimeError(f"expected 23 signature words, received {count}")
+            raise RuntimeError(f"expected 23 signature words, received {count}; "
+                               f"status=0x{status:08x}, elapsed={cycles}, fold=0x{self.read(1):08x}")
         return {"status": status, "elapsed_cycles": cycles, "signature": self.read(1),
                 "words": [self.read(4, index=i) for i in range(count)]}
 
@@ -172,7 +189,7 @@ def main():
     expected_cases = {f"q{q}-m{m}" for q in (2, 4) for m in (1, 2, 4, 8, 16, 32)}
     if set(cases) != expected_cases:
         raise ValueError("the twelve required Pythia configurations are missing")
-    required_files = {"fyp-4x4.bit.bin", "fyp_pythia_ssh.dts", "run_ssh_projection.py"}
+    required_files = {"fyp-4x4.bit.bin", "fyp_pythia_ssh.dts", "run_ssh_projection.py", "kv260_mmio.c"}
     required_files.update(f"{name}/{bank}.bin" for name in cases for bank in ("imem", "dmem"))
     if set(info["files"]) != required_files:
         raise ValueError("bundle manifest does not cover every required file")
@@ -195,7 +212,7 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         load(bundle)
         wait_for_bridge()
-        board = Board(stack)
+        board = Board(stack, bundle)
         stack.callback(board.write, RESET)
         hz = board.identify(info["build_id"])
         emit({"build_id": info["build_id"], "clock_hz_estimate": hz,
