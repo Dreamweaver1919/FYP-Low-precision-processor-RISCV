@@ -15,7 +15,8 @@ import time
 
 CONFIGFS = Path("/sys/kernel/config/device-tree/overlays")
 CURRENT_FIRMWARE = Path("/proc/device-tree/fpga-region/firmware-name")
-FIRMWARE = "xilinx/fyp-pythia/fyp-4x4.bit.bin"
+APP = "fyp-pythia"
+FIRMWARE = "fyp-4x4.bit.bin"
 DEFAULT = "k26-starter-kits.bit.bin"
 RESET, START, TOGGLE, DMEM = (1 << bit for bit in (31, 30, 29, 28))
 
@@ -29,7 +30,7 @@ def digest(path):
 
 
 def firmware_name():
-    return CURRENT_FIRMWARE.read_bytes().rstrip(b"\0").decode() if CURRENT_FIRMWARE.exists() else ""
+    return Path(CURRENT_FIRMWARE.read_bytes().rstrip(b"\0").decode()).name if CURRENT_FIRMWARE.exists() else ""
 
 
 def command(*args):
@@ -37,36 +38,37 @@ def command(*args):
 
 
 def load(bundle):
+    if int(Path("/proc/sys/kernel/tainted").read_text()) & 128:
+        raise RuntimeError("the kernel recorded an Oops; reboot the KV260 before programming")
+    current = firmware_name()
+    if current and current not in (DEFAULT, FIRMWARE):
+        raise RuntimeError(f"unrecognized currently loaded FPGA firmware: {current}")
+    if current == FIRMWARE:
+        if not any(p.joinpath("status").read_text().strip() == "applied"
+                   for p in CONFIGFS.glob(f"{APP}_image_*")):
+            raise RuntimeError("FYP firmware does not have the expected DFX Manager overlay")
+        return
+    if (CONFIGFS / "fyp-pythia-4x4").exists():
+        raise RuntimeError("failed legacy overlay still exists; reboot before programming")
+    destination = Path("/lib/firmware/xilinx") / APP
+    destination.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fyp-kv260-") as temp:
         compiled = Path(temp) / "fyp-pythia.dtbo"
         command("dtc", "-@", "-I", "dts", "-O", "dtb", "-o", str(compiled),
                 str(bundle / "fyp_pythia_ssh.dts"))
-        dtbo = compiled.read_bytes()
-    current = firmware_name()
-    overlay = CONFIGFS / "fyp-pythia-4x4"
-    if current and current not in (DEFAULT, FIRMWARE):
-        raise RuntimeError(f"unrecognized currently loaded FPGA firmware: {current}")
-    if current == FIRMWARE:
-        if overlay.joinpath("status").read_text().strip() != "applied":
-            raise RuntimeError("FYP firmware does not have the expected active overlay")
-        overlay.rmdir()
-    destination = Path("/lib/firmware") / FIRMWARE
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(bundle / "fyp-4x4.bit.bin", destination)
+        shutil.copyfile(bundle / FIRMWARE, destination / FIRMWARE)
+        shutil.copyfile(compiled, destination / "fyp-4x4.dtbo")
+    (destination / "shell.json").write_text(json.dumps({"shell_type": "XRT_FLAT", "num_slots": "1"}))
+    command("dfx-mgr-client", "-listPackage")
     if current == DEFAULT:
-        command("xmutil", "unloadapp")
+        command("dfx-mgr-client", "-remove")
     if firmware_name():
         raise RuntimeError("previous FPGA device-tree overlay is still active")
-    overlay.mkdir()
-    try:
-        overlay.joinpath("dtbo").write_bytes(dtbo)
-        if overlay.joinpath("status").read_text().strip() != "applied" or firmware_name() != FIRMWARE:
-            raise RuntimeError("Linux did not apply the FYP overlay")
-    except BaseException:
-        overlay.rmdir()
-        if current == DEFAULT:
-            command("xmutil", "loadapp", "k26-starter-kits")
-        raise
+    # DFX Manager registers a fresh DMA buffer for every full bitstream.
+    # The legacy configfs-only path can reuse the prior DMA buffer on Ubuntu KV260.
+    command("dfx-mgr-client", "-load", APP)
+    if firmware_name() != FIRMWARE:
+        raise RuntimeError("DFX Manager did not apply the FYP overlay")
 
 
 def wait_for_bridge():

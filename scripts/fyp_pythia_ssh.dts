@@ -5,7 +5,7 @@
     fragment@0 {
         target = <&fpga_full>;
         __overlay__ {
-            firmware-name = "xilinx/fyp-pythia/fyp-4x4.bit.bin";
+            firmware-name = "fyp-4x4.bit.bin";
             resets = <&zynqmp_reset 116>, <&zynqmp_reset 117>,
                      <&zynqmp_reset 118>, <&zynqmp_reset 119>;
         };
