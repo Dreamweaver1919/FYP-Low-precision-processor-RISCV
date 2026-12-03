@@ -15,6 +15,7 @@ def main():
     p.add_argument('--test',default='rv32_smoke')
     p.add_argument('--image-dir',type=Path)
     p.add_argument('--array',action='store_true')
+    p.add_argument('--ssh-loader',action='store_true',help='Replace both memories during reset before executing')
     p.add_argument('--max-cycles',type=int,default=5000000)
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
@@ -51,6 +52,9 @@ def main():
               '-i',ROOT/'vendor/cv32e40p/rtl/include','-i',ROOT/'vendor/cv32e40p/rtl/vendor/pulp_platform_common_cells/include']
         if cfg['overlay']: args += ['-d','FYP_OVERLAY']
         if a.array: args += ['-d','FYP_SYSTOLIC']
+        if a.ssh_loader:
+            (out/'loader_init.hex').write_text('deadbeef\n'*16384)
+            args += ['-d','FYP_SSH']
         meta['array_enabled']=a.array
         invoke(args,out,'xvlog.stdout.log')
         (out/'xelab.args').write_text(f'--generic_top "NN_ENABLE={cfg["nn"]}"\n--generic_top "EXPECTED_WORDS={len(expected)}"\n--generic_top "DIGEST_WORDS={digest_words}"\n--generic_top "MAX_CYCLES={a.max_cycles}"\n')

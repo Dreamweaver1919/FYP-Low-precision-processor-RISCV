@@ -16,11 +16,16 @@ module fyp_nn_system #(
   output logic [13:0] result_index_o,
   output logic [31:0] result_data_o,
   output logic [31:0] result_count_o
+`ifdef FYP_SSH
+  , input logic loader_write_i, loader_dmem_i,
+  input logic [13:0] loader_address_i,
+  input logic [31:0] loader_data_i
+`endif
 );
   typedef enum logic [1:0] {WAIT_START, RUN_CPU, SCAN_READ, SCAN_ACCUM} state_e;
   state_e state_q;
   logic started_q, protocol_fail_q;
-  (* rom_style = "block" *) logic [31:0] imem [0:16383];
+  (* rom_style = "block", ram_style = "block" *) logic [31:0] imem [0:16383];
   (* ram_style = "block" *) logic [31:0] dmem [0:16383];
   logic instr_req, instr_gnt, instr_rvalid;
   logic [31:0] instr_addr, instr_rdata;
@@ -38,7 +43,16 @@ module fyp_nn_system #(
   logic [13:0] scan_address;
   logic [13:0] ram_address;
   logic ram_access, ram_write;
+  logic [3:0] ram_be;
+  logic [31:0] ram_wdata;
   logic signature_range_valid;
+`ifdef FYP_SSH
+  logic loader_ram, loader_rom;
+  logic [13:0] imem_address;
+  assign loader_ram = loader_write_i && loader_dmem_i && !rst_ni;
+  assign loader_rom = loader_write_i && !loader_dmem_i && !rst_ni;
+  assign imem_address = loader_rom ? loader_address_i : instr_addr[15:2];
+`endif
 
   initial begin
     $readmemh(IMEM_FILE, imem);
@@ -62,9 +76,22 @@ module fyp_nn_system #(
   assign scan_address = signature_base_q[15:2] + scan_index_q[13:0];
   // One physical RAM port: choose the scan/CPU address before the registered
   // read. Separate conditional array indices obstruct byte-enable BRAM inference.
-  assign ram_access = (state_q == SCAN_READ && !done_o) || (data_gnt && data_is_ram);
-  assign ram_address = state_q == SCAN_READ ? scan_address : data_addr[15:2];
-  assign ram_write = data_gnt && data_is_ram && data_we;
+  always_comb begin
+    ram_access = (state_q == SCAN_READ && !done_o) || (data_gnt && data_is_ram);
+    ram_address = state_q == SCAN_READ ? scan_address : data_addr[15:2];
+    ram_write = data_gnt && data_is_ram && data_we;
+    ram_be = data_be;
+    ram_wdata = data_wdata;
+`ifdef FYP_SSH
+    if (loader_ram) begin
+      ram_access = 1'b1;
+      ram_address = loader_address_i;
+      ram_write = 1'b1;
+      ram_be = 4'b1111;
+      ram_wdata = loader_data_i;
+    end
+`endif
+  end
   assign folded = {signature_o[26:0], signature_o[31:27]} ^ ram_data_q;
   assign result_valid_o = state_q == SCAN_ACCUM && !done_o;
   assign result_index_o = scan_index_q[13:0];
@@ -78,13 +105,18 @@ module fyp_nn_system #(
   // Synchronous dual-read ROM supports instruction fetch and data constants.
   // BRAM data outputs have no reset; rvalid qualifies their contents.
   always_ff @(posedge clk_i) begin
+`ifdef FYP_SSH
+    if (loader_rom) imem[imem_address] <= loader_data_i;
+    else if (instr_gnt) instr_rdata <= imem[imem_address];
+`else
     if (instr_gnt) instr_rdata <= imem[instr_addr[15:2]];
+`endif
     if (data_gnt && data_is_rom) rom_data_q <= imem[data_addr[15:2]];
     if (ram_access) begin
       ram_data_q <= dmem[ram_address];
       if (ram_write)
         for (integer b = 0; b < 4; b++)
-          if (data_be[b]) dmem[ram_address][8*b +: 8] <= data_wdata[8*b +: 8];
+          if (ram_be[b]) dmem[ram_address][8*b +: 8] <= ram_wdata[8*b +: 8];
     end
   end
 

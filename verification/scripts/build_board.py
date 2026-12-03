@@ -18,11 +18,14 @@ def main():
     p.add_argument('--config', choices=['frozen_ff_pulp1', 'overlay_nn1'], required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--projection-image', type=Path, help='ROM built by build_projection.py')
+    p.add_argument('--ssh-control', action='store_true', help='Expose benchmark controls to the KV260 Linux PS')
     p.add_argument('--vivado', default=os.environ.get('VIVADO', 'E:/vivado/2026.1/Vivado/bin/vivado.bat'))
     a = p.parse_args()
     out = a.out.resolve()
     if a.projection_image and a.config != 'overlay_nn1':
         p.error('--projection-image requires overlay_nn1 for the SIMD comparison')
+    if a.ssh_control and not a.projection_image:
+        p.error('--ssh-control requires a projection image')
     image = (a.projection_image or ROOT/'artifacts/verification/overlay_nn1/bench/1/20261021-114500-136671').resolve()
     sources = resolve_sources(a.config, platform='fpga') + [
         ROOT/'rtl/platform/fpga/fyp_nn_system.sv', ROOT/'rtl/platform/fpga/fyp_board_capture.sv',
@@ -37,6 +40,11 @@ def main():
     for inc in incs:
         selected.update(x for x in inc.rglob('*') if x.is_file())
     selected.add(ROOT/'scripts/build_board.tcl')
+    if a.ssh_control:
+        selected.add(ROOT/'scripts/connect_board_ssh.tcl')
+        port = ROOT/'rtl/platform/fpga/fyp_board_ssh_port.sv'
+        sources.append(port)
+        selected.add(port)
     selected.add(Path(__file__).resolve())
     records = [{'path': x.relative_to(ROOT).as_posix(), 'sha256': sha(x)} for x in sorted(selected)]
     memory = {name: sha(image/name) for name in ('imem.hex', 'dmem.hex', 'expected.json', metadata)}
@@ -48,11 +56,13 @@ def main():
     manifest = {'config': a.config, 'build_id': build_id, 'source_identity_sha256': hashlib.sha256(identity).hexdigest(),
                 'sources': records, 'memory_sha256': memory, 'target_period_ns': 20, 'status': 'BUILDING',
                 'array_enabled': bool(a.projection_image),
+                'ssh_control': a.ssh_control,
                 'base_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()}
     def brace(x): return '{'+str(x).replace('\\', '/')+'}'
     values = {'board_sources': '[list '+' '.join(brace(x) for x in sources)+']',
               'board_includes': '[list '+' '.join(brace(x) for x in dict.fromkeys(incs))+']',
               'board_nn': str(int(a.config == 'overlay_nn1')), 'board_array': str(int(bool(a.projection_image))),
+              'board_ssh': str(int(a.ssh_control)),
               'board_digest_words': '1' if a.projection_image else '356', 'board_out': brace(out),
               'board_build_id': brace(build_id)}
     (out/'inputs.tcl').write_text(''.join(f'set {k} {v}\n' for k,v in values.items()))
@@ -65,7 +75,8 @@ def main():
     manifest['status'] = 'PASS' if code == 0 and (out/'board.bit').exists() else 'FAIL'
     if manifest['status'] == 'PASS':
         manifest['bitstream_sha256'] = sha(out/'board.bit')
-        manifest['probes_sha256'] = sha(out/'board.ltx')
+        if not a.ssh_control:
+            manifest['probes_sha256'] = sha(out/'board.ltx')
         manifest['implementation'] = json.loads((out/'implementation.json').read_text())
     (out/'build.json').write_text(json.dumps(manifest, indent=2)+'\n')
     print(json.dumps({k:v for k,v in manifest.items() if k not in ('sources','memory_sha256')}, indent=2))

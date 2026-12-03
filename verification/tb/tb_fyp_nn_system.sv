@@ -16,7 +16,27 @@ module tb_fyp_nn_system #(
   logic [31:0] expected_mask[0:16383];
   logic [31:0] folded, observed;
   integer fd, cycles;
+`ifdef FYP_SSH
+  logic loader_write_i=0, loader_dmem_i=0;
+  logic [13:0] loader_address_i=0;
+  logic [31:0] loader_data_i=0, loader_image[0:16383];
+  fyp_nn_system #(.COREV_XPULPNN(NN_ENABLE), .SIGNATURE_DIGEST_WORDS(DIGEST_WORDS),
+                  .IMEM_FILE("loader_init.hex"), .DMEM_FILE("loader_init.hex")) dut(.*);
+
+  task automatic load(input string path, input bit dmem);
+    $readmemh(path, loader_image);
+    loader_dmem_i=dmem;
+    loader_write_i=1;
+    for (integer i=0; i<16384; i++) begin
+      loader_address_i=i[13:0];
+      loader_data_i=loader_image[i];
+      @(negedge clk_i);
+    end
+    loader_write_i=0;
+  endtask
+`else
   fyp_nn_system #(.COREV_XPULPNN(NN_ENABLE), .SIGNATURE_DIGEST_WORDS(DIGEST_WORDS)) dut(.*);
+`endif
   always #5 clk_i=~clk_i;
   always @(posedge clk_i) if (rst_ni && result_valid_o) begin
     if (result_index_o !== streamed_words || result_count_o != EXPECTED_WORDS)
@@ -31,6 +51,10 @@ module tb_fyp_nn_system #(
     $readmemh("expected.hex",expected);
     $readmemh("expected_mask.hex",expected_mask);
     repeat(5) @(negedge clk_i);
+`ifdef FYP_SSH
+    load("imem.hex", 0);
+    load("dmem.hex", 1);
+`endif
     rst_ni=1;
     repeat(3) @(negedge clk_i);
     if(done_o) $fatal(1,"wrapper completed before start");
