@@ -7,19 +7,31 @@ This Final Year Project extends a frozen CV32E40P baseline with a local `DATE202
 ## Architecture
 
 ```mermaid
-flowchart LR
-  ID[Decode and forwarding] --> ALU[4/2-bit packed ALU]
-  ID --> DOT[DOT4/DOT2 balanced reduction]
-  ID --> QNT[qnt execution packet]
-  QNT --> DRAIN[Drain normal LSU/writeback]
-  DRAIN --> SEARCH[Two independent threshold searches]
-  SEARCH <--> LSU[Tagged LSU/OBI side port]
-  ALU --> WB[Register writeback]
-  DOT --> WB
-  SEARCH --> WB
+flowchart TB
+  HOST["Host PC"]
+  subgraph KV260["Kria KV260"]
+    direction TB
+    PS["Zynq UltraScale+ PS<br/>Ubuntu + DFX Manager"]
+    subgraph PL["Programmable logic"]
+      direction TB
+      BRIDGE["SSH benchmark bridge<br/>SmartConnect + two AXI GPIO blocks"]
+      CORE["CV32E40P core<br/>Scalar + on-core XpulpNN SIMD"]
+      MEM["CPU memories<br/>64 KiB IMEM + 64 KiB DMEM"]
+      ARRAY["4×4 INT2/INT4 array<br/>Systolic or vector lane"]
+      CAP["Signature scanner<br/>+ 512-word capture BRAM"]
+    end
+  end
+  HOST <-->|"SSH"| PS
+  PS <-->|"HPM0 AXI"| BRIDGE
+  BRIDGE -.->|"Reset and start"| CORE
+  BRIDGE -->|"Load while core is in reset"| MEM
+  CORE <-->|"Fetch, loads and stores"| MEM
+  CORE <-->|"OBI data to MMIO 0x30000000"| ARRAY
+  MEM -->|"DMEM signature after execution"| CAP
+  CAP <-->|"Read address and data"| BRIDGE
 ```
 
-Each 32-bit packed word has eight Q4 lanes or sixteen Q2 lanes. A quantization instruction converts two signed-16 accumulators through two threshold tables that are 64 bytes apart. Results write back only at the final done handshake, preserving ordinary LSU response ownership.
+The schematic shows the SSH-enabled KV260 build used for the Pythia-14M hardware sweep. The PS supplies the PL0 clock at nominal 50 MHz and the PL reset. Linux loads the FPGA image through DFX Manager, then uses AXI GPIO at `0xA0000000` for command and write data and at `0xA0010000` for response readback. The CV32E40P firmware controls the array through its own MMIO window. Packed ALU, dot/sdot and quantization instructions execute in the core. The ALU and dot/sdot operations process eight INT4 or sixteen INT2 lanes per 32-bit packed word.
 
 The `codex/simd-systolic-design` branch adds a memory-mapped **4×4 INT2/INT4 array** alongside the CPU SIMD unit. Its 16 PEs compute a four-token by four-channel systolic tile, or split a single token's dot products across four rows. The KV260 passed all twelve Pythia-14M projection cases with the SSH-controlled design. With resident weights and 8–32 tokens, the array measured 2.11–3.89× speedup over on-core SIMD. [Architecture and MMIO](docs/superpowers/specs/2026-12-02-simd-systolic-design.md) · [KV260 hardware results](docs/results/kv260-pythia-ssh.md) · [2×2 and 4×4 simulation comparison](docs/results/pythia-14m-4x4.md).
 

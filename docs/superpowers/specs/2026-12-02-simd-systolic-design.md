@@ -1,20 +1,39 @@
 # INT2 and INT4 SIMD systolic array
 
-This design adds a 4×4 array to the CV32E40P FPGA system. The existing XpulpNN dot instructions provide an on-core SIMD path. The sixteen array PEs share one precision setting and support systolic and vector execution.
+This design adds a 4×4 array to the CV32E40P FPGA system. The existing XpulpNN dot instructions provide an on-core SIMD path. The sixteen array PEs share one precision setting and support systolic and vector execution. The [KV260 system schematic](../../../README.md#architecture) shows how the SSH host, PS control interface and CPU benchmark system connect.
 
 ```mermaid
-flowchart LR
-  CPU[CV32E40P with XpulpNN] --> IF[32-bit OBI and MMIO]
-  IF --> A[Four activation banks]
-  IF --> W[Four weight banks]
-  IF --> CTRL[Job and tile controller]
-  A --> ROUTE[Skew and forwarding or vector broadcast]
-  W --> ROUTE
-  CTRL --> ROUTE
-  ROUTE --> PE[Sixteen INT2 or INT4 SIMD PEs]
-  PE --> C[INT32 result RAM]
-  C --> IF
+flowchart TB
+  CPU["CV32E40P LSU"]
+  MMIO["32-bit MMIO slave · 0x30000000"]
+  CPU <-->|"Aligned loads and stores"| MMIO
+  subgraph ARRAY["fyp_systolic"]
+    direction TB
+    CTRL["Job and tile controller<br/>MODE, M/N/K, START, status and counters"]
+    INPUT["4 packed activation banks<br/>4 packed weight banks"]
+    SYST["Systolic input path<br/>Edge skew, A flows right and W flows down"]
+    VEC["Vector lane input path<br/>A byte broadcast across each row<br/>W byte selected per PE"]
+    PE["Same 4×4 PE grid in both modes<br/>Each PE: 2 INT4 or 4 INT2 products per byte pair<br/>One local INT32 accumulator"]
+    SOUT["Systolic output path<br/>Store one token row across four channels"]
+    VOUT["Vector lane output path<br/>Reduce four row sums per output channel"]
+    C["4 INT32 result banks<br/>One bank per output channel modulo four"]
+  end
+  MMIO <-->|"Configuration and status"| CTRL
+  MMIO -->|"Packed activations and weights"| INPUT
+  INPUT --> SYST
+  INPUT --> VEC
+  CTRL -.->|"Tile schedule and mode"| INPUT
+  CTRL -.->|"Precision and accumulator clear"| PE
+  SYST --> PE
+  VEC --> PE
+  PE --> SOUT
+  PE --> VOUT
+  SOUT --> C
+  VOUT --> C
+  C -->|"INT32 result readback"| MMIO
 ```
+
+Firmware writes `MODE` while the array is idle and launches each job with `START`. The controller uses the chosen input and output paths for the whole job. The systolic path maps PE rows to tokens. The vector lane path maps them to different K bytes of one token.
 
 ## Compute and storage
 
@@ -56,4 +75,4 @@ python verification/scripts/run_system_unit.py --config overlay_nn1 --array --ma
 
 The ROM checks every integer result against independent reference sums before reporting pass. It returns 23 words containing the case tag and timing and work counters. Interpret the simulator's `actual.hex` in the order given by `metrics` in the ROM's `projection.json`. The CPU cycle intervals include input loads and INT32 stores. The array call includes uploads where required, configuration, polling and INT32 readback. Floating-point rescale and bias are evaluated on the host as part of the projection error calculation. The [4×4 validation report](../../results/pythia-14m-4x4.md) includes the full sweep and comparison with the [historical 2×2 results](../../results/pythia-14m-projection-xsim.md).
 
-The same ROM can be passed to `verification/scripts/build_board.py --config overlay_nn1 --projection-image <ROM_DIR> --out <BUILD_DIR>`. On Windows, a short build output path keeps Vivado IP paths within its limits. Use the 20 ns timing finalization and readback steps in the [KV260 procedure](../../results/kv260-board-validation.md#复现).
+The same ROM can be passed to `verification/scripts/build_board.py --config overlay_nn1 --projection-image <ROM_DIR> --out <BUILD_DIR>`. On Windows, a short build output path keeps Vivado IP paths within its limits. Use `--ssh-control` to reproduce the schematic's host interface and follow the [SSH hardware sweep procedure](../../results/kv260-pythia-ssh.md). The default board build uses the [JTAG/VIO procedure](../../results/kv260-board-validation.md#复现).
