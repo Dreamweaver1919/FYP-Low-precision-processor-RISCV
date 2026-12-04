@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="455" viewBox="0 0 1080 455" role="img" aria-labelledby="title desc">
-  <title id="title">Two dataflows on the same 4×4 PE grid</title>
-  <desc id="desc">In systolic mode four activation streams move right and four weight streams move down. Each PE holds one output. In vector lane mode the four bytes of one activation word broadcast across the rows, each column uses one weight word split over four rows, and a four-way sum combines each column's accumulators.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="836" viewBox="0 0 1080 836" role="img" aria-labelledby="title desc">
+  <title id="title">Two array dataflows and the shared INT2/INT4 processing element</title>
+  <desc id="desc">In systolic mode activations move right, weights move down and each PE holds a local sum. In vector lane mode activation bytes broadcast across rows and the four PE sums in each column are reduced. The PE cutaway shows packed activation and weight inputs, parallel signed INT4 and INT2 multipliers, separate dot reductions, a precision multiplexer, an INT32 accumulator and registered operand forwarding.</desc>
   <defs>
     <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0L8 4L0 8Z" fill="#12688e"/>
@@ -10,6 +10,9 @@
     </marker>
     <marker id="c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0L8 4L0 8Z" fill="#237256"/>
+    </marker>
+    <marker id="wire-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#475569"/>
     </marker>
     <g id="pe">
       <rect width="57" height="34" rx="6" fill="#e8eef8" stroke="#9aadd1"/>
@@ -76,9 +79,15 @@
       .activation{marker-end:url(#a)}
       .weight{marker-end:url(#w)}
       .result{marker-end:url(#c)}
+      .unit{fill:#e8eef8;stroke:#9aadd1}
+      .operand{fill:#fff;stroke:#cbd5e1}
+      .accumulator{fill:#e5f4ed;stroke:#83b5a0}
+      .wire{fill:none;stroke:#475569;stroke-width:1.6;marker-end:url(#wire-arrow)}
+      .control{stroke-dasharray:5 4}
+      .center{text-anchor:middle}
     </style>
   </defs>
-  <rect width="1080" height="455" rx="14" fill="#fff"/>
+  <rect width="1080" height="836" rx="14" fill="#fff"/>
   <rect x="16" y="16" width="514" height="390" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
   <rect x="550" y="16" width="514" height="390" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
 
@@ -127,4 +136,67 @@
   <rect x="735" y="375" width="288" height="28" rx="6" fill="#e5f4ed" stroke="#83b5a0"/>
   <text class="bank" x="879" y="393">Sum four INT32 partials per channel → C banks</text>
   <text class="note" x="38" y="435">Both modes use the same 16 PEs. Each PE accumulates two signed INT4 or four signed INT2 products into a local INT32 sum per valid byte pair.</text>
+
+  <rect x="16" y="452" width="1048" height="368" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="heading" x="38" y="483">Inside one processing element</text>
+  <text class="note" x="38" y="505">The array supplies one packed activation byte and one packed weight byte to each PE.</text>
+
+  <rect x="38" y="554" width="166" height="114" rx="8" class="operand"/>
+  <text class="detail center" x="121" y="578">Packed byte pair</text>
+  <text class="note a-text center" x="121" y="601">A[7:0] + A valid</text>
+  <text class="note w-text center" x="121" y="626">W[7:0] + W valid</text>
+  <text class="note center" x="121" y="650">Same lane pairs Aᵢ × Wᵢ</text>
+  <path d="M204 609H226V560H251" class="wire"/>
+  <path d="M226 609V652H251" class="wire"/>
+
+  <rect x="251" y="529" width="181" height="62" rx="8" class="unit"/>
+  <text class="detail center" x="341.5" y="551">INT4 SIMD</text>
+  <text class="note center" x="341.5" y="571">2 signed 4-bit multipliers</text>
+  <text class="cell" x="341.5" y="585">[7:4] · [3:0]</text>
+  <rect x="251" y="621" width="181" height="62" rx="8" class="unit"/>
+  <text class="detail center" x="341.5" y="643">INT2 SIMD</text>
+  <text class="note center" x="341.5" y="663">4 signed 2-bit multipliers</text>
+  <text class="cell" x="341.5" y="677">[7:6] · [5:4] · [3:2] · [1:0]</text>
+
+  <path d="M432 560H466" class="wire"/>
+  <path d="M432 652H466" class="wire"/>
+  <rect x="466" y="529" width="102" height="62" rx="8" class="unit"/>
+  <text class="detail center" x="517" y="555">Add pair</text>
+  <text class="note center" x="517" y="575">9-bit dot</text>
+  <rect x="466" y="621" width="102" height="62" rx="8" class="unit"/>
+  <text class="detail center" x="517" y="647">Adder tree</text>
+  <text class="note center" x="517" y="667">6-bit dot</text>
+  <path d="M568 560H589V582H608" class="wire"/>
+  <path d="M568 652H589V628H608" class="wire"/>
+
+  <text class="note center" x="660" y="535">int2_i</text>
+  <path d="M660 542V567" class="wire control"/>
+  <rect x="608" y="567" width="104" height="74" rx="8" class="unit"/>
+  <text class="detail center" x="660" y="589">Dot select</text>
+  <text class="note center" x="660" y="609">INT2 / INT4</text>
+  <text class="note center" x="660" y="629">Sign-extend</text>
+  <path d="M712 604H741" class="wire"/>
+  <circle cx="758" cy="604" r="17" class="accumulator"/>
+  <text class="heading center c-text" x="758" y="611">+</text>
+  <path d="M775 604H812" class="result"/>
+  <rect x="812" y="567" width="146" height="74" rx="8" class="accumulator"/>
+  <text class="detail center" x="885" y="597">INT32 accumulator</text>
+  <text class="note center" x="885" y="617">Registered local sum</text>
+  <path d="M958 604H1037" class="result"/>
+  <text class="note c-text center" x="997" y="591">sum_o</text>
+  <path d="M885 641V681H758V621" class="result"/>
+  <text class="note c-text" x="785" y="672">Previous sum</text>
+  <text class="note" x="608" y="704">Both valids enable the sum update. Reset or tile clear zeros it.</text>
+
+  <path d="M121 668V762H251" class="wire"/>
+  <text class="note" x="137" y="751">Bytes + valids</text>
+  <rect x="251" y="727" width="226" height="70" rx="8" class="operand"/>
+  <text class="detail center" x="364" y="749">A/W forwarding registers</text>
+  <text class="note center" x="364" y="769">One clock of latency</text>
+  <text class="note center" x="364" y="788">Tile clear masks both valids</text>
+  <path d="M477 749H548" class="activation"/>
+  <text class="detail a-text" x="559" y="754">A out + valid → right neighbor</text>
+  <path d="M477 775H548" class="weight"/>
+  <text class="detail w-text" x="559" y="780">W out + valid → lower neighbor</text>
+  <text class="note" x="841" y="768">Systolic links</text>
 </svg>

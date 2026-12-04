@@ -2,7 +2,7 @@
 
 The CV32E40P connects to one 4×4 accelerator through its OBI data port and the wrapper's address decoder. The sixteen packed PEs share one precision setting. See the [hardware overview](../../../README.md#architecture) for the core, on-chip memories, and banked accelerator.
 
-![Side-by-side view of the activation, weight, and INT32 result paths through the project's 4×4 PE grid](../../figures/simd-systolic-dataflows.svg)
+![Side-by-side array dataflows and PE cutaway showing signed SIMD products, reduction, precision selection, accumulation, and forwarding](../../figures/simd-systolic-dataflows.svg)
 
 This original diagram follows the side-by-side presentation in SPECTRA and shows this project's 4×4 grid, 8-bit packed operands, and four-way vector reduction. [SPECTRA, Figure 3](https://arxiv.org/pdf/2609.24847#page=4).
 
@@ -13,6 +13,7 @@ Firmware writes `MODE` while the array is idle and launches each job with `START
 - Systolic mode maps up to four token rows and four output channels to each tile. Row r and column c are delayed by r and c cycles at the edges. Each activation byte propagates one column to the right per cycle and each weight byte propagates one row down. Each PE accumulates one INT32 result across K.
 - Vector mode maps one token onto four output channels. Each PE row receives a different byte of the same 32-bit activation word. Each column receives a 32-bit weight word, with the matching byte routed to each row. A balanced sum of the four partial accumulators produces one result per column. The controller suppresses rows beyond K and masks the final partial byte.
 - Each PE performs two signed INT4 or four signed INT2 multiplies and accumulates the local dot product. The 16 PEs provide peak arithmetic widths of 32 INT4 or 64 INT2 MACs per clock with full tiles.
+- The PE reduces INT4 lane products to a signed 9-bit dot and INT2 lane products to a signed 6-bit dot. The precision select feeds the sign-extended dot into the INT32 accumulator. Accumulation requires both input valid signals. The forwarding registers carry unchanged bytes to adjacent PEs in systolic mode, and clearing a tile also masks their outgoing valid signals. [PE RTL](../../../rtl/platform/fpga/fyp_systolic_pe.sv).
 - Four activation banks are interleaved by token and four weight banks by output channel. Vector mode reads one activation word and up to four weight words per issue cycle. Systolic mode reads one word from each active bank once per four byte groups. Both use the same MMIO layout. Four result banks retire up to four outputs per clock.
 - A job supports `1 ≤ M ≤ 32`, `1 ≤ N ≤ 128`, and `1 ≤ K ≤ 144`. Both input windows use 128-byte row strides with K contiguous. The result stride is 512 bytes per token. One resident Pythia projection needs 8 KiB of packed INT4 weights or 4 KiB of packed INT2 weights. The weight window reserves 16 KiB of address space for padding and larger K values.
 

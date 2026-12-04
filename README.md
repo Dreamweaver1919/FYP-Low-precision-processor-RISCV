@@ -10,7 +10,7 @@ This Final Year Project extends a frozen CV32E40P baseline with a local `DATE202
 
 The CV32E40P executes XpulpNN instructions in its on-core units. The accelerator shares one 4×4 PE grid across two dataflows. Systolic mode reuses weights across token rows. Vector lane mode splits one token’s K dimension across the four PE rows and reduces the partial sums per output channel. The paired view follows the comparison in [SPECTRA, Figure 3](https://arxiv.org/pdf/2609.24847#page=4).
 
-![Systolic and vector lane dataflows on the same 4×4 PE grid](docs/figures/simd-systolic-dataflows.svg)
+![Systolic and vector lane dataflows with a cutaway of one shared INT2/INT4 SIMD processing element](docs/figures/simd-systolic-dataflows.svg)
 
 The `codex/simd-systolic-design` branch adds a memory-mapped **4×4 INT2/INT4 array** alongside the CPU SIMD unit. Its 16 PEs compute a four-token by four-channel systolic tile, or split a single token's dot products across four rows. The KV260 passed all twelve Pythia-14M projection cases with the SSH-controlled design. With resident weights and 8–32 tokens, the array measured 2.11–3.89× speedup over on-core SIMD. [Architecture and MMIO](docs/superpowers/specs/2026-12-02-simd-systolic-design.md) · [KV260 hardware results](docs/results/kv260-pythia-ssh.md) · [2×2 and 4×4 simulation comparison](docs/results/pythia-14m-4x4.md).
 
