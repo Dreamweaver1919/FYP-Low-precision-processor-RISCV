@@ -12,7 +12,7 @@ The CV32E40P executes XpulpNN instructions in its on-core units. The accelerator
 
 ![Systolic and vector lane dataflows with a cutaway of one shared INT2/INT4 SIMD processing element](docs/figures/simd-systolic-dataflows.svg)
 
-The `codex/simd-systolic-design` branch adds a memory-mapped **4×4 INT2/INT4 array** alongside the CPU SIMD unit. Its 16 PEs compute a four-token by four-channel systolic tile, or split a single token's dot products across four rows. The KV260 passed all twelve Pythia-14M projection cases with the SSH-controlled design. With resident weights and 8–32 tokens, the array measured 2.11–3.89× speedup over on-core SIMD. [Architecture and MMIO](docs/superpowers/specs/2026-12-02-simd-systolic-design.md) · [KV260 hardware results](docs/results/kv260-pythia-ssh.md) · [2×2 and 4×4 simulation comparison](docs/results/pythia-14m-4x4.md).
+The `codex/simd-systolic-design` branch adds a memory-mapped **4×4 INT2/INT4 array** alongside the CPU SIMD unit. Its 16 PEs compute a four-token by four-channel systolic tile, or split a single token's dot products across four rows. The KV260 passed all twelve Pythia-14M projection cases. With resident weights and 8–32 tokens, the systolic array achieved **56.90–71.07× speedup over CPU Scalar** across INT4 and INT2. [Architecture and MMIO](docs/superpowers/specs/2026-12-02-simd-systolic-design.md) · [Scalar-baseline experiments](docs/results/README.md) · [2×2 and 4×4 simulation comparison](docs/results/pythia-14m-4x4.md).
 
 ## Repository layout
 
@@ -53,18 +53,29 @@ Adjust the local tool paths in the scripts for another machine. The shared FPGA-
 
 ## Results
 
+Both [performance experiments](docs/results/README.md) use **CPU Scalar = 1.00×** at each precision and matrix shape. The tables give CPU SIMD and full array call cycles, with separate measurements for uploading and reusing weights.
+
+| Experiment | Workload | Evidence |
+|---|---|---|
+| [01 · Pure matrix multiplication](docs/results/01-matmul/README.md) | Synthetic M × 32 by 32 × 8, INT32 output | [XSim cycles](docs/results/01-matmul/cycles.csv) |
+| [02 · Pythia-14M attention output projection](docs/results/02-pythia-14m/README.md) | Layer 0, M × 128 by 128 × 128, INT32 output | [KV260 cycles](docs/results/02-pythia-14m/cycles.csv) |
+
+Run `python verification/scripts/scalar_results.py` to verify the published tables against their counters.
+
+### Earlier validation and operator benchmarks
+
 **KV260 hardware validation, 2026-10-29: PASS.** Both frozen baseline and XPulpNN images passed two fresh JTAG programming trials at register-derived nominal 50 MHz. Each trial captured 472 words, including 356 matching deterministic outputs. Native kernels took 9.025–23.718× fewer cycles than this project's scalar kernels; for the main MatMul/Conv workloads, preparation plus kernel speedup was 2.039–2.282×. The full NN board design meets 20 ns with WNS +0.338 ns and WHS +0.012 ns. See the [physical board report and reproduction steps](docs/results/kv260-board-validation.md) and [raw evidence](docs/results/board-2026-10-29).
 
 The following OOC and functional figures are the historical 2026-10-21 release snapshot:
 
 Functional release evidence reports PASS for 19 top-level groups and 42 leaf tests; three OBI stress seeds have current RTL/testbench hashes. The full expanded system OOC implementation meets 20 ns (50 MHz): 8,745 LUT, 2,863 FF, 7 DSP, 32 BRAM tiles, WNS +0.594 ns and WHS +0.025 ns. The NN-enabled 10 ns OOC implementation does not meet timing and remains recorded as a failure.
 
-The main benchmark comparison is the project’s portable legacy XPULP dot8 path against the native low-precision path. It includes the legacy path's required unpack/sign-extension and software quantization. It is not the paper authors' optimized baseline, and whole-program cycles are not used as speedup.
+The historical wait-state study used the portable XPULP dot8 implementation as its reference. The two experiments above use the CPU scalar implementation and report speedup per operator call.
 
 - [Final validation report](docs/results/xpulpnn-route-a-validation.md)
 - [KV260 physical validation report](docs/results/kv260-board-validation.md)
 - [Verification evidence index](docs/results/verification-index.md)
-- [Benchmark comparison](docs/results/benchmark-comparison.md)
+- [Historical dot8 and memory wait-state comparison](docs/results/benchmark-comparison.md)
 - [Independent RTL review](docs/results/independent-review.md)
 - [Approved local ABI specification](docs/superpowers/specs/2026-10-20-xpulpnn-cv32e40p-design.md)
 
