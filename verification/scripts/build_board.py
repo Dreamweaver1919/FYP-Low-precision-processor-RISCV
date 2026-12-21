@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 from run_tests import ROOT, resolve_sources
+from board_results import build_identity
 
 
 def sha(path):
@@ -17,7 +18,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--config', choices=['frozen_ff_pulp1', 'overlay_nn1'], required=True)
     p.add_argument('--out', type=Path, required=True)
-    p.add_argument('--projection-image', type=Path, help='ROM built by build_projection.py')
+    p.add_argument('--projection-image', type=Path, help='Projection ROM or projection_pack_q2/q4 image')
+    p.add_argument('--narrow', action='store_true', help=argparse.SUPPRESS)  # legacy CLI
     p.add_argument('--ssh-control', action='store_true', help='Expose benchmark controls to the KV260 Linux PS')
     p.add_argument('--vivado', default=os.environ.get('VIVADO', 'E:/vivado/2026.1/Vivado/bin/vivado.bat'))
     a = p.parse_args()
@@ -26,6 +28,9 @@ def main():
         p.error('--projection-image requires overlay_nn1 for the SIMD comparison')
     if a.ssh_control and not a.projection_image:
         p.error('--ssh-control requires a projection image')
+    if a.narrow and a.config != 'overlay_nn1':
+        p.error('--narrow requires overlay_nn1')
+    packing_enabled = a.config == 'overlay_nn1'
     image = (a.projection_image or ROOT/'artifacts/verification/overlay_nn1/bench/1/20261021-114500-136671').resolve()
     sources = resolve_sources(a.config, platform='fpga') + [
         ROOT/'rtl/platform/fpga/fyp_nn_system.sv', ROOT/'rtl/platform/fpga/fyp_board_capture.sv',
@@ -34,6 +39,11 @@ def main():
     if a.projection_image:
         sources += sorted((ROOT/'rtl/platform/fpga').glob('fyp_systolic*.sv'))
         metadata = 'projection.json'
+        if (image/'packing.json').is_file():
+            test = json.loads((image/'packing.json').read_text())['test']
+            if test not in ('projection_pack_q2', 'projection_pack_q4'):
+                p.error('packing requires a projection_pack_q2/q4 image')
+            metadata = 'packing.json'
     incs = [ROOT/'rtl/core/include' if a.config == 'overlay_nn1' else ROOT/'vendor/cv32e40p/rtl/include',
             ROOT/'vendor/cv32e40p/rtl/include', ROOT/'vendor/cv32e40p/rtl/vendor/pulp_platform_common_cells/include']
     selected = set(sources)
@@ -48,14 +58,14 @@ def main():
     selected.add(Path(__file__).resolve())
     records = [{'path': x.relative_to(ROOT).as_posix(), 'sha256': sha(x)} for x in sorted(selected)]
     memory = {name: sha(image/name) for name in ('imem.hex', 'dmem.hex', 'expected.json', metadata)}
-    identity = json.dumps({'config': a.config, 'sources': records, 'memory': memory}, sort_keys=True).encode()
+    identity = build_identity(a.config, records, memory, packing_enabled)
     build_id = hashlib.sha256(identity).hexdigest()[:8]
     out.mkdir(parents=True, exist_ok=False)
     for name in memory:
         shutil.copy2(image/name, out/name)
     manifest = {'config': a.config, 'build_id': build_id, 'source_identity_sha256': hashlib.sha256(identity).hexdigest(),
                 'sources': records, 'memory_sha256': memory, 'target_period_ns': 20, 'status': 'BUILDING',
-                'array_enabled': bool(a.projection_image),
+                'array_enabled': bool(a.projection_image), 'narrow': packing_enabled,
                 'ssh_control': a.ssh_control,
                 'base_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()}
     def brace(x): return '{'+str(x).replace('\\', '/')+'}'

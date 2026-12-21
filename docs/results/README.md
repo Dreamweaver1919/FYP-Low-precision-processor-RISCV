@@ -14,6 +14,12 @@
 - 输入在计时前已量化并打包。测试数据生成、离线打包、正确性检查和主机传输不计入周期。两张表分别来自仿真和实板，只在同一行内计算加速比。
 - 两组沿用相同的[模式选择规则](../../verification/scripts/projection_sweep.py)。M 为 1 或 2 时用 vector lane，M 为 4、8、16 或 32 时用 systolic。CSV 同时保留两种模式的全部计数。
 
+## Packed ALU 数据准备实验
+
+[KV260 实测报告](kv260-packing.md) · [逐次实测周期](projection/kv260-packing.csv) · [原始读回与仿真对照](projection/kv260-packing.json) · [打包指令和仿真方法](hardware-packing.md) · [XSim 周期表](projection/packing-cycles.csv)
+
+这组实验以**软件打包**为基线，单独测量硬件打包的收益。输入为已量化、按字节存放的整数。小矩阵使用 CPU 点积，Pythia-14M 使用原有的 4 × 4 阵列。算子周期包含准备、计算及结果写回，投影还计入 MMIO 传输和轮询。正确性检查单列。这里的加速比与上面两组 Scalar 基线的加速比不能直接相乘。
+
 ## 历史实验与原始记录
 
 | 资料 | 用途 |

@@ -1,5 +1,6 @@
-# Vivado: program one verified build, leave VIO reset asserted, enumerate probes.
-# Usage: BUILD_DIR BUILD_ID
+# Vivado: program one verified build, leaving the CPU in reset.
+# Usage: BUILD_DIR BUILD_ID [gpio]
+set gpio [expr {[lindex $argv 2] eq "gpio"}]
 set directory [file normalize [lindex $argv 0]]
 set expected_id [string tolower [lindex $argv 1]]
 open_hw_manager
@@ -11,13 +12,13 @@ open_hw_target
 set device [get_hw_devices xck26_0]
 current_hw_device $device
 set_property PROGRAM.FILE $directory/board.bit $device
-set_property PROBES.FILE $directory/board.ltx $device
+if {!$gpio} {set_property PROBES.FILE $directory/board.ltx $device}
 program_hw_devices $device
 refresh_hw_device $device
 set actual_id [string tolower [string range [get_property REGISTER.USR_ACCESS $device] 2 end]]
 if {$actual_id ne $expected_id} {error "USR_ACCESS mismatch $actual_id != $expected_id"}
 puts "BOARD_PROGRAMMED id=$actual_id"
-foreach vio [get_hw_vios -of_objects $device] {
+foreach vio [get_hw_vios -quiet -of_objects $device] {
     puts "BOARD_VIO=$vio"
     foreach probe [get_hw_probes -of_objects $vio] {
         puts "BOARD_PROBE=$probe"

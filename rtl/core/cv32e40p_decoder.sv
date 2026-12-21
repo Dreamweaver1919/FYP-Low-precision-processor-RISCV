@@ -2163,6 +2163,28 @@ module cv32e40p_decoder
 
           // now decode the instruction
           unique case (instr_rdata_i[31:26])
+            // custom-3, funct7=0x7e: two GPRs -> packed NN ALU -> one GPR.
+            // funct3[1] selects zip, funct3[0] selects INT2 instead of INT4.
+            6'h3f: begin
+              alu_en = 1'b0;
+              regfile_alu_we = 1'b0;
+              rega_used_o = 1'b0;
+              regb_used_o = 1'b0;
+              scalar_replication_o = 1'b0;
+              alu_vec_o = 1'b0;
+              alu_vec_mode_o = VEC_MODE32;
+              if (COREV_XPULPNN && !instr_rdata_i[25] && !instr_rdata_i[14]) begin
+                alu_en = 1'b1;
+                regfile_alu_we = 1'b1;
+                rega_used_o = 1'b1;
+                regb_used_o = 1'b1;
+                alu_vec_o = 1'b1;
+                alu_vec_mode_o = instr_rdata_i[12] ? VEC_MODE2 : VEC_MODE4;
+                alu_operator_o = instr_rdata_i[13] ? ALU_PCKHI : ALU_PCKLO;
+              end else begin
+                illegal_insn_o = 1'b1;
+              end
+            end
             // FYP local ABI v1: dual-channel threshold quantization.
             6'h3d: begin
               alu_en = 1'b0;

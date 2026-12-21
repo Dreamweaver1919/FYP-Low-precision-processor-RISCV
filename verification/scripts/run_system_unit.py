@@ -7,6 +7,7 @@ import subprocess
 import sys
 from run_tests import ROOT,VIVADO,config,resolve_sources,invoke
 from build_sw import build
+import packing
 
 
 def main():
@@ -15,24 +16,39 @@ def main():
     p.add_argument('--test',default='rv32_smoke')
     p.add_argument('--image-dir',type=Path)
     p.add_argument('--array',action='store_true')
+    p.add_argument('--narrow',action='store_true',help=argparse.SUPPRESS)  # legacy CLI
     p.add_argument('--ssh-loader',action='store_true',help='Replace both memories during reset before executing')
     p.add_argument('--max-cycles',type=int,default=5000000)
     p.add_argument('--out',type=Path,required=True)
-    a=p.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
-    meta={'config':a.config,'test':a.test,'scope':'system wrapper simulation','status':'RUNNING'}
+    a=p.parse_args()
+    a.out.mkdir(parents=True,exist_ok=True)
+    out=a.out.resolve()
+    if a.image_dir and (a.image_dir/'packing.json').is_file():
+        image_test=json.loads((a.image_dir/'packing.json').read_text())['test']
+        if image_test not in packing.TESTS or a.test not in ('rv32_smoke', image_test):
+            p.error('packing image and requested test do not match')
+        a.test=image_test
+    if a.narrow and a.config != 'overlay_nn1':
+        p.error('--narrow requires overlay_nn1')
+    cfg=config(a.config)
+    if a.test in packing.TESTS and not cfg['nn']:
+        p.error('packing benchmarks require overlay_nn1')
+    if a.test in packing.TESTS and a.test.startswith('projection') and not a.array:
+        p.error('projection packing requires --array')
+    meta={'config':a.config,'test':a.test,'narrow':bool(cfg['nn']),'scope':'system wrapper simulation','status':'RUNNING'}
     try:
         if a.image_dir:
             import shutil
             meta['image_origin']=str(a.image_dir.resolve())
             for name in ('imem.hex','dmem.hex','expected.json'):
                 shutil.copy2(a.image_dir/name,out/name)
-            for name in ('benchmark', 'projection'):
+            for name in ('benchmark', 'projection', 'packing'):
                 source = a.image_dir/f'{name}.json'
                 if source.exists():
                     destination = out/source.name
                     shutil.copy2(source, destination)
                     meta[f'{name}_manifest_sha256'] = hashlib.sha256(destination.read_bytes()).hexdigest()
-        else: build(a.test,'rv32imc',1,out)
+        else: build(a.test,'xpulpnn' if a.test in packing.TESTS else 'rv32imc',1,out)
         expected=json.loads((out/'expected.json').read_text())['signature']
         digest_words=next((i for i,x in enumerate(expected) if x is None),len(expected))
         (out/'expected.hex').write_text(''.join(f'{x or 0:08x}\n' for x in expected+[0]*(16384-len(expected))))
@@ -47,7 +63,6 @@ def main():
         meta['sources']=[{'path':str(x),'sha256':hashlib.sha256(x.read_bytes()).hexdigest()} for x in sources if x.exists()]
         (out/'sources.prj').write_text(''.join(f'sv xil_defaultlib "{x.as_posix()}"\n' for x in sources if x.exists())+
             'verilog xil_defaultlib "E:/vivado/2026.1/Vivado/data/verilog/src/glbl.v"\n')
-        cfg=config(a.config)
         args=[VIVADO/'xvlog.bat','--sv','--prj','sources.prj','-i',ROOT/'rtl/core/include',
               '-i',ROOT/'vendor/cv32e40p/rtl/include','-i',ROOT/'vendor/cv32e40p/rtl/vendor/pulp_platform_common_cells/include']
         if cfg['overlay']: args += ['-d','FYP_OVERLAY']
@@ -65,6 +80,8 @@ def main():
         invoke([VIVADO/'xsim.bat','wrapper','--tclbatch','run.tcl'],out,'xsim.stdout.log')
         result=json.loads((out/'result_sv.json').read_text())
         if result['status']!='PASS': raise ValueError('wrapper did not pass')
+        if a.test in packing.TESTS:
+            result['packing_cycles']=packing.summarize(out)
         meta.update(result)
         print(json.dumps({'artifact':str(out),**result},indent=2))
         return 0

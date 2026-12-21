@@ -27,9 +27,9 @@ def generate(test, out, seed=1):
         lines.extend([f'  sw x{reg},0(s0)','  addi s0,s0,4'])
         expected.append(value & 0xffffffff)
     if test=='disabled_isa':
-        # All 72 otherwise legal forms must trap when the feature is disabled.
+        # All NN forms, including the four packing instructions, must trap.
         # Preserve rd and verify exact fault PC, rather than accepting any trap.
-        legal=forms()
+        legal=forms(include_packing=True)
         lines.extend(['  la s1,trap_records','  la s2,expected_pcs',
                       '  li t0,0x12345678','  la t1,tables'])
         data.extend(['expected_pcs:']+[f'.word fault_{n}' for n in range(len(legal))])
@@ -45,7 +45,7 @@ def generate(test, out, seed=1):
                       '.section .signature,"aw",@nobits',f'.space {len(legal)*4}',
                       'trap_records:',f'.space {len(legal)*8}', '.section .data,"aw"']+data)
         expected += [v for _ in legal for v in (2,0)]
-        (out/'extra_expected.json').write_text(json.dumps({'data_requests':72*4+3})+'\n')
+        (out/'extra_expected.json').write_text(json.dumps({'data_requests':len(legal)*4+3})+'\n')
         source=out/(test+'.S');source.write_text('\n'.join(lines)+'\n')
         return source,expected
     if test=='dependencies':
@@ -69,6 +69,15 @@ def generate(test, out, seed=1):
                           word('add',bits,rd=5,ra=5,rb=5),
                           '  lw t1,4(t3)',word('sdotusp',bits,rd=6,ra=5,rb=6)])
             save(dot(bits,1,alu('add',bits,a,a),b,b),reg=6)
+        # Two narrowing stages followed immediately by a signed dot product.
+        # Exercise both read-after-write forwarding and in-place destination aliases.
+        for op in ('narrow','zip'):
+            a,b=0xff00fe01,0x01feff00
+            lines.extend([f'  li t0,0x{a:08x}',f'  li t1,0x{b:08x}',
+                          word(op,4,rd=5,ra=5,rb=6), word(op,2,rd=6,ra=5,rb=6),
+                          word('dotsp',2,rd=7,ra=6,rb=6)])
+            packed=alu(op,2,alu(op,4,a,b),b)
+            save(dot(2,3,packed,packed))
         # Back-to-back qnt with alternating precision, including rd=rs1, rd=rs2.
         thresholds=list(range(-7,8))
         data.extend(['.balign 64','tables:']+

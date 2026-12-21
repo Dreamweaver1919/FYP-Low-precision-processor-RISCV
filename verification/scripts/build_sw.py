@@ -11,6 +11,7 @@ from model.isa import forms, encode
 from model.packed import alu, dot
 from model.quant import quantize_pair
 from model.kernels import datasets, pack_row, reference
+import packing
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BIN = pathlib.Path('D:/fyp-xpulpnn/tools/xpack-riscv-none-elf-gcc-15.2.0-1/bin')
@@ -48,7 +49,7 @@ def arithmetic_source(out, seed, legacy=False):
     legacy_fn={'add':0,'sub':2,'avg':4,'avgu':6,'min':8,'minu':10,'max':12,'maxu':14,
                'srl':16,'sra':18,'sll':20,'abs':28,'dotup':32,'dotusp':34,'dotsp':36,
                'sdotup':38,'sdotusp':40,'sdotsp':42}
-    for f in forms():
+    for f in forms(include_packing=not legacy):
         if f['op']=='qnt': continue
         width = (16 if f['width']==4 else 8) if legacy else f['width']
         for index in range(8):
@@ -216,6 +217,9 @@ def build(test, isa, seed, out):
     if test in ('nn_arithmetic','legacy_xpulp'): source,expected=arithmetic_source(out,seed,test=='legacy_xpulp')
     elif test=='nn_quant': source,expected=quant_source(out,seed)
     elif test=='nn_quant_bad_base': source,expected=bad_base_source(out)
+    elif test in packing.TESTS:
+        source=ROOT/'verification/sw/bench'/('projection_pack.c' if test.startswith('projection') else 'pack.c')
+        expected=packing.generate(test,out,seed)
     elif test=='bench_common':
         source=ROOT/'verification/sw/bench/conv.c'
         expected=benchmark_header(out,seed)

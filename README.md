@@ -2,7 +2,7 @@
 
 > 中文摘要：本项目基于 OpenHW CV32E40P 实现 DATE 2020 XpulpNN 范围内的 4/2-bit packed ALU、dot/sdot 与双通道阈值量化，并提供独立模型、整核仿真、FPGA 实现及 KV260 实板运行证据。
 
-This Final Year Project extends a frozen CV32E40P baseline with a local `DATE2020-local-v1` low-precision ABI. It implements 72 instruction forms: packed 4-bit and 2-bit arithmetic, dot/sdot operations, and two quantization forms. It does not claim binary compatibility with the paper authors' compiler or include later MAC&LOAD, NN-RF, or unequal-width dot-product extensions.
+This Final Year Project extends a frozen CV32E40P baseline with a local `DATE2020-local-v1` low-precision ABI. The NN-enabled CPU supports **76 instruction forms**. The original 72 cover packed 4-bit and 2-bit arithmetic, dot/sdot operations and two quantization forms. Four local instructions add narrowing and interleaving to the packed ALU. The project does not claim binary compatibility with the paper authors' compiler or include later MAC&LOAD, NN-RF, or unequal-width dot-product extensions.
 
 ## Architecture
 
@@ -13,6 +13,12 @@ The CV32E40P executes XpulpNN instructions in its on-core units. The accelerator
 ![Systolic and vector lane dataflows with a cutaway of one shared INT2/INT4 SIMD processing element](docs/figures/simd-systolic-dataflows.svg)
 
 The `codex/simd-systolic-design` branch adds a memory-mapped **4×4 INT2/INT4 array** alongside the CPU SIMD unit. Its 16 PEs compute a four-token by four-channel systolic tile, or split a single token's dot products across four rows. The KV260 passed all twelve Pythia-14M projection cases. With resident weights and 8–32 tokens, the systolic array achieved **56.90–71.07× speedup over CPU Scalar** across INT4 and INT2. [Architecture and MMIO](docs/superpowers/specs/2026-12-02-simd-systolic-design.md) · [Scalar-baseline experiments](docs/results/README.md) · [2×2 and 4×4 simulation comparison](docs/results/pythia-14m-4x4.md).
+
+### Hardware packing in the CPU packed ALU
+
+The `overlay_nn1` configuration includes `fyp_narrow4`, `fyp_narrow2`, `fyp_zip4` and `fyp_zip2` by default. Each reads two 32-bit registers and writes one packed word. A CPU dot product can use the result directly. An ordinary store can also send it to the existing MMIO buffer. Packing works with the array omitted. See the [C intrinsics](verification/sw/common/fyp_pack.h), [packing instructions and verification](docs/results/hardware-packing.md) and [per-call XSim results](docs/results/projection/packing-cycles.csv).
+
+The [KV260 packing report](docs/results/kv260-packing.md) compares software packing with these instructions in CPU GEMM and Pythia-14M projection. The [physical cycle table](docs/results/projection/kv260-packing.csv) includes first calls and calls with resident weights. This comparison holds the compute kernel fixed and uses software packing as its baseline.
 
 ## Repository layout
 

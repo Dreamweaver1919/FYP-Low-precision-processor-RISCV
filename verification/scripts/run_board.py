@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from board_results import build_identity
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -13,19 +14,28 @@ ROOT = Path(__file__).resolve().parents[2]
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def preflight(directory):
+def preflight(directory, *, gpio=False):
     build = json.loads((directory/'build.json').read_text())
     if build['status'] != 'PASS': raise ValueError('build failed')
     timing = build['implementation']
-    if timing.get('period_ns') != 20 or min(timing['wns_ns'], timing['whs_ns']) < 0 or timing['drc_errors']:
+    if bool(build.get('ssh_control')) != gpio:
+        raise ValueError('wrong board control interface')
+    period = build['target_period_ns'] if gpio else timing.get('period_ns')
+    if period != 20 or min(timing['wns_ns'], timing['whs_ns']) < 0 or timing['drc_errors']:
         raise ValueError('final 50 MHz implementation required')
-    for name, digest in {**build['memory_sha256'], 'board.bit': build['bitstream_sha256'],
-                         'board.ltx': build['probes_sha256']}.items():
+    artifacts = {**build['memory_sha256'], 'board.bit': build['bitstream_sha256']}
+    sources = list(build['sources'])
+    if gpio:
+        if timing['build_id'] != build['build_id'] or not build['array_enabled']:
+            raise ValueError('wrong GPIO implementation')
+    else:
+        artifacts['board.ltx'] = build['probes_sha256']
+        sources.append(build['finalization_script'])
+    for name, digest in artifacts.items():
         if sha(directory/name) != digest: raise ValueError('build artifact changed: '+name)
-    for item in build['sources'] + [build['finalization_script']]:
+    for item in sources:
         if sha(ROOT/item['path']) != item['sha256']: raise ValueError('source changed: '+item['path'])
-    identity = json.dumps({'config': build['config'], 'sources': build['sources'],
-                           'memory': build['memory_sha256']}, sort_keys=True).encode()
+    identity = build_identity(build['config'], build['sources'], build['memory_sha256'], build.get('narrow', False))
     digest = hashlib.sha256(identity).hexdigest()
     if digest != build['source_identity_sha256'] or digest[:8] != build['build_id']:
         raise ValueError('build identity inconsistent')

@@ -5,7 +5,7 @@ import json
 import re
 import subprocess
 from pathlib import Path
-from board_results import validate_capture, kernel_metrics
+from board_results import build_identity, validate_capture, kernel_metrics
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT/'docs/results/board-2026-10-29'
@@ -39,8 +39,7 @@ def summarize(directory=EVIDENCE):
             check_build_source(item)
         for name, digest in build['memory_sha256'].items():
             if sha(IMAGE/name) != digest: raise ValueError('changed benchmark: '+name)
-        identity = json.dumps({'config': config, 'sources': build['sources'],
-                               'memory': build['memory_sha256']}, sort_keys=True).encode()
+        identity = build_identity(config, build['sources'], build['memory_sha256'], build.get('narrow', False))
         digest = hashlib.sha256(identity).hexdigest()
         if digest != build['source_identity_sha256'] or digest[:8] != build['build_id']:
             raise ValueError('inconsistent build identity')

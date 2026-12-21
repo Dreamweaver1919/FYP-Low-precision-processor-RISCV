@@ -29,6 +29,11 @@ module tb_nn_alu;
     end
     enable = 0; #1;
     if (r4 !== 0 || r2 !== 0) $fatal(1, "Disabled ALU must isolate inputs/output");
+    a = '1; b = '1;
+    op = ALU_PCKLO; #1;
+    if (r4 !== 0 || r2 !== 0) $fatal(1, "Disabled narrow must return zero");
+    op = ALU_PCKHI; #1;
+    if (r4 !== 0 || r2 !== 0) $fatal(1, "Disabled zip must return zero");
     if (!count) $fatal(1, "No vectors executed");
     $display("NN_ALU_PASS count=%0d", count);
     $fclose(fd); $finish;

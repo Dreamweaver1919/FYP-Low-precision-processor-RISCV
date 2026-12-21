@@ -18,6 +18,8 @@ def brace(value):
 
 
 def validate_checkpoint_inputs(previous, current):
+    if previous.get('narrow',False) != current.get('narrow',False):
+        raise ValueError('checkpoint packing extension mismatch')
     for key in ('config', 'stage'):
         if previous[key] != current[key]:
             raise ValueError('checkpoint configuration/stage mismatch')
@@ -35,16 +37,19 @@ def main():
     p.add_argument('--config', choices=['frozen_ff_pulp1','overlay_nn0','overlay_nn1'], required=True)
     p.add_argument('--stage', choices=['core_ooc','system_ooc'], default='core_ooc')
     p.add_argument('--clock-ns', type=float, default=10)
+    p.add_argument('--narrow', action='store_true', help=argparse.SUPPRESS)  # legacy project location
     p.add_argument('--timeout', type=int, default=1800)
     p.add_argument('--image-dir', type=Path)
     p.add_argument('--reuse-synth', type=Path, help='Use a previously synthesized checkpoint with identical sources/configuration; re-place and route at this period')
     p.add_argument('--out', type=Path)
     a = p.parse_args()
+    if a.narrow and a.config != 'overlay_nn1':
+        p.error('--narrow requires overlay_nn1')
     run_id = datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
     out = (a.out or ROOT/f'artifacts/fpga/{a.config}/{a.stage}/{a.clock_ns:g}ns/{run_id}').resolve()
     out.mkdir(parents=True, exist_ok=True)
     cfg = config(a.config)
-    meta = {'config':a.config,'stage':a.stage,'clock_period_ns':a.clock_ns,
+    meta = {'config':a.config,'stage':a.stage,'clock_period_ns':a.clock_ns,'narrow':bool(cfg['nn']),
             'part':'xck26-sfvc784-2LV-c','scope':'out_of_context; no board pins/bitstream',
             'status':'RUNNING','sources':[],'started':datetime.datetime.now().isoformat()}
     result_path = out/'run.json'
@@ -85,7 +90,8 @@ def main():
                                  'scope':'same synthesized netlist; new placement and routing at requested clock period'}
         (out/'clock.xdc').write_text(f'create_clock -name fyp_clk -period {a.clock_ns:g} [get_ports clk_i]\n')
         project_name = 'FYP_xpulpnn' if cfg['overlay'] else 'FYP_baseline_ff'
-        project_dir = ROOT/'artifacts/vivado'/project_name
+        if a.narrow: project_name += '_narrow'
+        project_dir = out/'project' if a.narrow else ROOT/'artifacts/vivado'/project_name
         generics = ['COREV_PULP=1','COREV_CLUSTER=0','FPU=0','ZFINX=0']
         if cfg['overlay']: generics.append('COREV_XPULPNN='+str(cfg['nn']))
         if a.stage == 'system_ooc':

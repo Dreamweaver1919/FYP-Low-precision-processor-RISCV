@@ -6,6 +6,7 @@ module tb_nn_decoder;
   logic [31:0] instr;
   logic deassert = 0;
   integer tests = 0, legal_count = 0;
+  localparam integer PACK_FORMS = 4;
   logic d_qnt_dec_o, d_qnt_q4_o, d_qnt_en_o;
   logic z_qnt_dec_o, z_qnt_q4_o, z_qnt_en_o;
   logic no_pulp_illegal;
@@ -590,6 +591,7 @@ module tb_nn_decoder;
             expected_legal=is_new(f) && b25==0 && (form==0 || form==1 || form==4 || form==5);
             if(f==49) expected_legal=expected_legal && form<2 && rs2==0;
             if(f==61) expected_legal=expected_legal && form<2;
+            if(f==63) expected_legal=b25==0 && form<PACK_FORMS;
             if(no_pulp_illegal !== 1) $fatal(1,"PULP disabled accepted custom3 %h",instr);
             if(z_qnt_dec_o !== 0 || z_qnt_en_o !== 0) $fatal(1,"Disabled qnt class/enable %h",instr);
             if(d_qnt_dec_o !== (f==61 && expected_legal) || d_qnt_en_o !== (f==61 && expected_legal)) $fatal(1,"qnt classification/enable mismatch %h",instr);
@@ -607,7 +609,11 @@ module tb_nn_decoder;
                 if(d_scalar_replication_o !== (form>=4)) $fatal(1,"Broadcast mismatch word=%h",instr);
                 if(d_rega_used_o !== 1 || d_regfile_alu_we_o !== 1) $fatal(1,"Operand/write enable mismatch word=%h",instr);
                 if(d_regb_used_o !== (f!=49)) $fatal(1,"B dependency mismatch word=%h",instr);
-                if(f>=51) begin
+                if(f==63) begin
+                  if(d_alu_en_o !== 1 || d_alu_vec_o !== 1 || d_mult_dot_en_o !== 0 || d_regc_used_o !== 0 ||
+                     d_data_req_o !== 0 || d_alu_operator_o !== (form>=2 ? ALU_PCKHI : ALU_PCKLO))
+                    $fatal(1,"Narrow control mismatch %h",instr);
+                end else if(f>=51) begin
                   if(d_alu_en_o !== 0 || d_mult_dot_en_o !== 1) $fatal(1,"DOT enable mismatch %h",instr);
                   if(d_mult_operator_o !== (form%2 ? mul_opcode_e'(8) : mul_opcode_e'(7))) $fatal(1,"DOT precision mismatch %h",instr);
                   if(d_mult_dot_signed_o !== ((f==51 || f==57) ? 2'b00 : (f==53 || f==58) ? 2'b01 : 2'b11)) $fatal(1,"DOT signedness mismatch %h",instr);
@@ -628,7 +634,7 @@ module tb_nn_decoder;
         end
       end
     end
-    if(tests!=32768 || legal_count!=2242) $fatal(1,"Incomplete coverage tests=%0d legal=%0d",tests,legal_count);
+    if(tests!=32768 || legal_count!=2242+32*PACK_FORMS) $fatal(1,"Incomplete coverage tests=%0d legal=%0d",tests,legal_count);
     // Explicit stalled decode checks the existing deasserted side effect enables.
     deassert=1; instr=32'he400007b; #1;
     if(d_alu_en_o || d_mult_dot_en_o || d_regfile_alu_we_o || d_data_req_o) $fatal(1,"Stall side effects");
@@ -640,7 +646,12 @@ module tb_nn_decoder;
     end
     instr=32'hf600007b; #1;
     if(d_qnt_dec_o || d_qnt_en_o) $fatal(1,"Malformed stalled qnt classified legal");
-    $display("NN_DECODER_PASS count=%0d legal_selector_classes=%0d named_forms=72 legacy_compare=44",tests,legal_count);
+    for(integer pform=0; pform<PACK_FORMS; pform++) begin
+      instr=32'hfc00007b | (pform<<12); #1;
+      if(d_illegal_insn_o || d_alu_en_o || d_mult_dot_en_o || d_regfile_alu_we_o || d_data_req_o)
+        $fatal(1,"Stalled narrow control mismatch %h",instr);
+    end
+    $display("NN_DECODER_PASS count=%0d legal_selector_classes=%0d named_forms=%0d legacy_compare=44",tests,legal_count,72+PACK_FORMS);
 `endif
     $finish;
   end

@@ -7,7 +7,22 @@ def signed(value, bits):
     return value - (1 << bits) if value & (1 << (bits - 1)) else value
 
 
+def narrow(width, a, b, interleave):
+    """Keep the low half of every input lane, in register or interleaved order."""
+    if width not in (2, 4):
+        raise ValueError('invalid packing width')
+    step = width*2
+    mask = (1 << width)-1
+    x, y = [[(word >> i) & mask for i in range(0, 32, step)] for word in (a, b)]
+    lanes = [v for pair in zip(x, y) for v in pair] if interleave else x+y
+    return sum(v << (i*width) for i, v in enumerate(lanes))
+
+
 def alu(op, width, a, b=0, scalar=False):
+    if op in ('narrow', 'zip'):
+        if scalar:
+            raise ValueError('packing has no scalar broadcast form')
+        return narrow(width, a, b, op == 'zip')
     if width not in (2, 4, 8, 16):
         raise ValueError('unsupported packed width')
     mask = (1 << width) - 1

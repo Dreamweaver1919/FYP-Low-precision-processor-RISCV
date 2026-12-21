@@ -4,6 +4,13 @@ import json
 from pathlib import Path
 
 
+def build_identity(config, sources, memory, narrow=False):
+    fields = dict(config=config, sources=sources, memory=memory)
+    if narrow:
+        fields['narrow'] = True
+    return json.dumps(fields, sort_keys=True).encode()
+
+
 def validate_capture(build, expected, capture):
     errors = []
     if build.get('status') != 'PASS': errors.append('build did not pass')
@@ -59,7 +66,11 @@ def main():
     metrics=[]
     if not errors:
         try:
-            if build.get('array_enabled'):
+            if 'packing.json' in build.get('memory_sha256', {}):
+                from packing import decode_cycles
+                packing = json.loads((a.build_dir/'packing.json').read_text())
+                metrics = dict(**packing, cycles=decode_cycles(packing, capture['words']))
+            elif build.get('array_enabled'):
                 projection = json.loads((a.build_dir/'projection.json').read_text())
                 counts = dict(zip(projection['metrics'], capture['words'], strict=True))
                 if any(value <= 0 for name, value in counts.items() if name.endswith('_cycles')):

@@ -9,13 +9,22 @@ from model.isa import forms, encode
 
 class Models(unittest.TestCase):
     def test_abi_has_72_disjoint_forms(self):
-        fs = forms()
-        self.assertEqual(len(fs), 72)
+        self.assertEqual(len(forms()), 72)
+        fs = forms(include_packing=True)
+        self.assertEqual(len(fs), 76)
         for i, a in enumerate(fs):
             self.assertEqual(encode(a['op'], a['width'], a['scalar'], 0, 0, 0), a['value'])
             for b in fs[i+1:]:
                 self.assertNotEqual((a['value'] ^ b['value']) & (a['mask'] & b['mask']), 0)
         self.assertEqual(encode('add', 4, False, 7, 5, 6), 0x786283fb)
+
+    def test_packing_uses_two_sources_and_no_scalar_broadcast(self):
+        for i, (op, width) in enumerate([('narrow',4), ('narrow',2), ('zip',4), ('zip',2)]):
+            self.assertEqual(encode(op,width,False,7,5,6), 0xfc6283fb | (i << 12))
+            with self.assertRaises(ValueError):
+                encode(op,width,True,7,5,6)
+            with self.assertRaises(ValueError):
+                alu(op,width,0,0,scalar=True)
 
     def test_lane_wrap_and_average(self):
         self.assertEqual(alu('add', 4, 0xffffffff, 0x11111111), 0)

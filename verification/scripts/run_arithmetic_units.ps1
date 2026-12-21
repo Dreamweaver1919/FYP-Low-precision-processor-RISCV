@@ -2,7 +2,8 @@ param(
     [ValidateSet('alu','dotp','decoder')][string]$Unit='alu',
     [string]$Vectors='',
     [string]$Out='',
-    [switch]$BaselineRed
+    [switch]$BaselineRed,
+    [switch]$Narrow  # Accepted for older commands. Packing follows the NN ALU.
 )
 $ErrorActionPreference='Stop'
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
@@ -25,7 +26,7 @@ if($Unit -eq 'decoder') {
 $sources += Join-Path $root ('verification/tb/tb_nn_' + $Unit + '.sv')
 $sources | ForEach-Object { 'sv xil_defaultlib "' + $_.Replace('\','/') + '"' } | Set-Content -LiteralPath (Join-Path $out 'sources.prj') -Encoding ascii
 $started = [DateTime]::UtcNow
-$meta = [ordered]@{unit=$Unit; baseline_red=[bool]$BaselineRed; started_utc=$started.ToString('o'); sources=@()}
+$meta = [ordered]@{unit=$Unit; baseline_red=[bool]$BaselineRed; narrow=(!$BaselineRed -and $Unit -ne 'dotp'); started_utc=$started.ToString('o'); sources=@()}
 foreach($source in $sources){
     $meta.sources += @{path=$source; sha256=$(if(Test-Path -LiteralPath $source){(Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLower()}else{$null})}
 }
@@ -54,7 +55,10 @@ try {
     if(!$marker.Success -or $simulation -match '(?m)^(Fatal:|Error:|ERROR:)'){throw "Missing PASS marker or simulation failure for $Unit"}
     $result.status='PASS'
     $result.count=[int]$marker.Groups[1].Value
-    if($Unit -eq 'decoder'){$result.named_forms=72; $result.legacy_funct6=44; $result.legacy_output_controls=72}
+    if($Unit -eq 'decoder'){
+        if($simulation -notmatch 'named_forms=(\d+)' -or [int]$Matches[1] -ne 76){throw "Incomplete NN decoder coverage"}
+        $result.named_forms=[int]$Matches[1]; $result.legacy_funct6=44; $result.legacy_output_controls=72
+    }
 } catch {
     $result.status=if($phase -in @('simulate','verify')){'FAIL'}else{'UNRUNNABLE'}
     $result.error=$_.Exception.Message

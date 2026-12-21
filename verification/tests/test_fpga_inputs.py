@@ -21,6 +21,14 @@ class CheckpointInputs(unittest.TestCase):
         newer.update(clock_period_ns=20, output='new-directory')
         validate_checkpoint_inputs(self.run, newer)
 
+    def test_packing_extension_requires_new_netlist(self):
+        newer = dict(self.run, narrow=True)
+        with self.assertRaisesRegex(ValueError, 'packing extension'):
+            validate_checkpoint_inputs(self.run, newer)
+        with self.assertRaisesRegex(ValueError, 'packing extension'):
+            validate_checkpoint_inputs(newer, self.run)
+        validate_checkpoint_inputs(self.run, dict(self.run, narrow=False))
+
     def test_cached_netlist_rejects_changed_rom_data_digest_or_header(self):
         for key in ('imem.hex_sha256', 'dmem.hex_sha256', 'signature_digest_words'):
             newer = copy.deepcopy(self.run)
