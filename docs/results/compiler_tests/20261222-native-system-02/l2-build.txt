@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "L2 Clang objects, GNU startup/linker, full FPGA memory image",
+  "optimization": 2,
+  "build_sha256": "2517a2254c2646479b3e253ca3ef5bfc1cb129aa06ca9e2f88baac00cfeb1a11",
+  "clang_sha256": "96f50b0a48e3ce6e6774ac622ab07ca198827f35a466183911f6cacfeb965436",
+  "elf_sha256": "6b484212ee12d3a3b549526153c052d2cb28a8f2204db74345d4a8afa76ca0c4",
+  "imem_sha256": "ce39e85e149a7b8b12859b46eb4966166c3d533a79deb55188c13dc362721504",
+  "dmem_sha256": "26d6c7ae00fefc89dffc9ff03d1d4b7f724cedf883b5c27b8112bc9d9ca29e91",
+  "signature_words": 1903,
+  "physical_board": "NOT_RUN"
+}

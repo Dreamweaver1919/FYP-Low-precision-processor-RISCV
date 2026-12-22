@@ -1,0 +1,1 @@
+# RUN: llvm-mc -triple=riscv32 -mattr=+xfypnn -show-encoding "%overlay/xfypnn-valid.s" | FileCheck "%overlay/xfypnn-valid.s" --check-prefix=ENC

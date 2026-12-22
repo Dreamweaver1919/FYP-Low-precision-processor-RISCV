@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "csr_reconciled": true,
+  "reset_replay_equal": true,
+  "raw_sha256": "534745a1941f0080d90840aaf3c9f36a6ed3c15fed2af61d63574622f47b1696",
+  "rounds": [
+    {
+      "cycles": 29401,
+      "instructions": 22159
+    }
+  ]
+}

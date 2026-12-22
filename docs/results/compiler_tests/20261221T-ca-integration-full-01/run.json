@@ -1,0 +1,701 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "run_id": "20261221T-ca-integration-full-01",
+  "tier": "full",
+  "hardware_base": "85f4df5a1740428f7df8a353874be9041c0e518e",
+  "imported_from": "f6471b1740064b2d18dc35f35b2eb87615e53249",
+  "started_utc": "2026-12-21T08:53:33.273720+00:00",
+  "steps": [
+    {
+      "name": "unit-hardware",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "verification/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "log": "logs/unit-hardware-1.txt",
+      "returncode": 0,
+      "elapsed_seconds": 4.406,
+      "log_sha256": "400a72ebe8b238459cd9e32c7a2b204258937ab8fcb7b29cf7241da9dfc1ec8d"
+    },
+    {
+      "name": "unit-l1",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "compiler_adaptation/compiler/l1",
+        "-p",
+        "test_l1.py",
+        "-v"
+      ],
+      "log": "logs/unit-l1-1.txt",
+      "returncode": 0,
+      "elapsed_seconds": 0.203,
+      "log_sha256": "6e7e069cc22f4802cbbbef4fe8842da60a986706f4162555b423a18cae432c7b"
+    },
+    {
+      "name": "unit-l2",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "compiler_adaptation/compiler/l2",
+        "-p",
+        "test_l2.py",
+        "-v"
+      ],
+      "log": "logs/unit-l2-1.txt",
+      "returncode": 0,
+      "elapsed_seconds": 0.219,
+      "log_sha256": "bf4014b16db0ff9c60791315c2b8fb80023eebbb660d7ea79a592d8f8887eb00"
+    },
+    {
+      "name": "unit-platform",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "compiler_adaptation/fpga_eval/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "log": "logs/unit-platform-1.txt",
+      "returncode": 0,
+      "elapsed_seconds": 0.625,
+      "log_sha256": "3ee5b1130d6b40c3d669bb3dda575009d2449b3370f4c2040f4cdf2315655cc7"
+    },
+    {
+      "name": "unit-preparation",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "compiler_adaptation/fpga_opt/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "log": "logs/unit-preparation-1.txt",
+      "returncode": 0,
+      "elapsed_seconds": 1.656,
+      "log_sha256": "f195388420d3a0715215b5a16ed1e3d91eb450b454b7420db2b4c51fbb8931fd"
+    },
+    {
+      "name": "unit-trace",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "compiler_adaptation/fpga_trace/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "log": "logs/unit-trace-1.txt",
+      "returncode": 0,
+      "elapsed_seconds": 0.203,
+      "log_sha256": "0c458235268f195ed6006556f7b542dece2ba36a0620b629717e78c1b40fc96b"
+    },
+    {
+      "name": "unit-int2",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "compiler_adaptation/int2_opt/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "log": "logs/unit-int2-1.txt",
+      "returncode": 0,
+      "elapsed_seconds": 1.328,
+      "log_sha256": "475e52c8aa00ed8c125a54f3430592328ec967cff2f4727d76ac1d8a0edfeeb4"
+    },
+    {
+      "name": "unit-quant8",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "compiler_adaptation/quant8_eval/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "log": "logs/unit-quant8-1.txt",
+      "returncode": 0,
+      "elapsed_seconds": 0.781,
+      "log_sha256": "9295ddf1dbb487342766cb9feaf45bd5d32fb15645440764d9d442718d37a542"
+    },
+    {
+      "name": "unit-layout",
+      "attempt": 1,
+      "status": "FAIL",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "compiler_adaptation/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "log": "logs/unit-layout-1.txt",
+      "returncode": 1,
+      "elapsed_seconds": 0.156,
+      "log_sha256": "938978e17864d53676f2412808fc7419bb243ec41b11563701cce8a12811f9c5"
+    },
+    {
+      "name": "unit-layout",
+      "attempt": 2,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "compiler_adaptation/tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "log": "logs/unit-layout-2.txt",
+      "source_snapshot": "4bd1e1ed2fb0b9ef8ffb03aececb775c4d5312c39b0e29de87a2166212ecfc56",
+      "returncode": 0,
+      "elapsed_seconds": 0.156,
+      "log_sha256": "0f79bc6f929efa4f7acb74495d2fd06262cef86e676c57fb4db31c04a8be262b"
+    },
+    {
+      "name": "l2-host",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\run_host.py",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l2-host"
+      ],
+      "log": "logs/l2-host-1.txt",
+      "source_snapshot": "4bd1e1ed2fb0b9ef8ffb03aececb775c4d5312c39b0e29de87a2166212ecfc56",
+      "returncode": 0,
+      "elapsed_seconds": 2.203,
+      "log_sha256": "858a9d8edc272d8e28cf5119b9044b711074d5d534e5e384ad31a95178d494b2"
+    },
+    {
+      "name": "int2_opt-host-build",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\int2_opt\\build.py",
+        "--host",
+        "--out",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\int2_opt\\host-firmware"
+      ],
+      "log": "logs/int2_opt-host-build-1.txt",
+      "source_snapshot": "4bd1e1ed2fb0b9ef8ffb03aececb775c4d5312c39b0e29de87a2166212ecfc56",
+      "returncode": 0,
+      "elapsed_seconds": 2.75,
+      "log_sha256": "c2058ae6202f09ebc1b4ee8c37fe183825919911d2df7114fabd392f42c07859"
+    },
+    {
+      "name": "int2_opt-host",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\int2_opt\\run_host.py",
+        "--firmware",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\int2_opt\\host-firmware",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\int2_opt\\host"
+      ],
+      "log": "logs/int2_opt-host-1.txt",
+      "source_snapshot": "4bd1e1ed2fb0b9ef8ffb03aececb775c4d5312c39b0e29de87a2166212ecfc56",
+      "returncode": 0,
+      "elapsed_seconds": 17.5,
+      "log_sha256": "6830532abde82f77f82eb777583fae8e88e14dc6ee31dd439caeba955f7878fe"
+    },
+    {
+      "name": "quant8_eval-host-build",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\quant8_eval\\build.py",
+        "--host",
+        "--out",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\quant8_eval\\host-firmware"
+      ],
+      "log": "logs/quant8_eval-host-build-1.txt",
+      "source_snapshot": "4bd1e1ed2fb0b9ef8ffb03aececb775c4d5312c39b0e29de87a2166212ecfc56",
+      "returncode": 0,
+      "elapsed_seconds": 1.906,
+      "log_sha256": "ee653e717699e0a29b4baa30f5308303c404ca95157ff8b3f664046f8df0bead"
+    },
+    {
+      "name": "quant8_eval-host",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\quant8_eval\\run_host.py",
+        "--firmware",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\quant8_eval\\host-firmware",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\quant8_eval\\host"
+      ],
+      "log": "logs/quant8_eval-host-1.txt",
+      "source_snapshot": "4bd1e1ed2fb0b9ef8ffb03aececb775c4d5312c39b0e29de87a2166212ecfc56",
+      "returncode": 0,
+      "elapsed_seconds": 1.625,
+      "log_sha256": "e50fb396f05cf63f58f7776df6e4380ab93f14850f782680f086ad30ab6a018c"
+    },
+    {
+      "name": "l1-mc",
+      "attempt": 1,
+      "status": "FAIL",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l1\\run_tests.py",
+        "--work",
+        "D:\\project_in_process\\llvm-l1",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc"
+      ],
+      "log": "logs/l1-mc-1.txt",
+      "source_snapshot": "4bd1e1ed2fb0b9ef8ffb03aececb775c4d5312c39b0e29de87a2166212ecfc56",
+      "returncode": 1,
+      "elapsed_seconds": 5.078,
+      "log_sha256": "6143c7d0570808c112531d63c15153fc23c472a1918c608dfa67201abdbe7a07"
+    },
+    {
+      "name": "l1-mc",
+      "attempt": 2,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l1\\run_tests.py",
+        "--work",
+        "D:\\project_in_process\\llvm-l1",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc"
+      ],
+      "log": "logs/l1-mc-2.txt",
+      "source_snapshot": "e841286c58f5d06cb322a73e30baf0e7b915f5cfc8dc130ccc9225f0a469063d",
+      "returncode": 0,
+      "elapsed_seconds": 2.453,
+      "log_sha256": "07423202d5cb6704306b4638fae14a0c476e781d360055278e4397894aee1dd8"
+    },
+    {
+      "name": "l1-smoke-build",
+      "attempt": 1,
+      "status": "FAIL",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l1\\build_smoke.py",
+        "--work",
+        "D:\\project_in_process\\llvm-l1",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-smoke"
+      ],
+      "log": "logs/l1-smoke-build-1.txt",
+      "source_snapshot": "e841286c58f5d06cb322a73e30baf0e7b915f5cfc8dc130ccc9225f0a469063d",
+      "returncode": 1,
+      "elapsed_seconds": 0.172,
+      "log_sha256": "80d666bb6eacd3530812625102a856da3d3be2cce509b7b43fa8a25afe3db692"
+    },
+    {
+      "name": "l1-smoke-build",
+      "attempt": 2,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l1\\build_smoke.py",
+        "--work",
+        "D:\\project_in_process\\llvm-l1",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-smoke"
+      ],
+      "log": "logs/l1-smoke-build-2.txt",
+      "source_snapshot": "6c04ceeddb23f621f7e83b6c5568a7404d1ba35585fce8255625dab8e679e4c0",
+      "returncode": 0,
+      "elapsed_seconds": 1.109,
+      "log_sha256": "c5c58bf4c2c54eaadf04413da5f0b4d2b605a44b297f41e29e82fb281d3fd1c3"
+    },
+    {
+      "name": "l2-codegen",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\run_tests.py",
+        "--work",
+        "D:\\project_in_process\\llvm-l2",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l2-codegen"
+      ],
+      "log": "logs/l2-codegen-1.txt",
+      "source_snapshot": "6c04ceeddb23f621f7e83b6c5568a7404d1ba35585fce8255625dab8e679e4c0",
+      "returncode": 0,
+      "elapsed_seconds": 36.828,
+      "log_sha256": "185c6dab6a24457c6b033c706e8f06059242efa1310d28952dc09dc167d6ecc1"
+    },
+    {
+      "name": "l2-target-build",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\build_target.py",
+        "--work",
+        "D:\\project_in_process\\llvm-l2",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l2-target"
+      ],
+      "log": "logs/l2-target-build-1.txt",
+      "source_snapshot": "6c04ceeddb23f621f7e83b6c5568a7404d1ba35585fce8255625dab8e679e4c0",
+      "returncode": 0,
+      "elapsed_seconds": 2.797,
+      "log_sha256": "b387bf8b7100b82b522fbdd5bc94e7f15ee2763127e14fe8485bc8a791f47990"
+    },
+    {
+      "name": "hardware-array",
+      "attempt": 1,
+      "status": "FAIL",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\rtl_check.py",
+        "--kind",
+        "array",
+        "--out",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\array",
+        "--report",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\hardware\\array"
+      ],
+      "log": "logs/hardware-array-1.txt",
+      "source_snapshot": "6c04ceeddb23f621f7e83b6c5568a7404d1ba35585fce8255625dab8e679e4c0",
+      "returncode": 1,
+      "elapsed_seconds": 0.078,
+      "log_sha256": "b77a47f1058b8b6fdc779f37d7f0239bdb7ceb1023008de3a2b54ba4a26e11a8"
+    },
+    {
+      "name": "hardware-array",
+      "attempt": 2,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\rtl_check.py",
+        "--kind",
+        "array",
+        "--out",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\array",
+        "--report",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\hardware\\array"
+      ],
+      "log": "logs/hardware-array-2.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 25.0,
+      "log_sha256": "7568ea480379610a8cba37f6b5f951e903a0e2d5eae0b32bf77e36d093f6c6c8"
+    },
+    {
+      "name": "l1-actual-system",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\rtl_check.py",
+        "--kind",
+        "system",
+        "--image",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-smoke",
+        "--out",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\l1-system",
+        "--report",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\hardware\\l1-system"
+      ],
+      "log": "logs/l1-actual-system-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 11.062,
+      "log_sha256": "2805223ad08b5d8a3e39031e68a45fa6b8c63b84dc50649fefb1630f926ea74f"
+    },
+    {
+      "name": "l2-actual-system",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\rtl_check.py",
+        "--kind",
+        "system",
+        "--image",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l2-target",
+        "--out",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\l2-system",
+        "--report",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\hardware\\l2-system"
+      ],
+      "log": "logs/l2-actual-system-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 286.266,
+      "log_sha256": "2805223ad08b5d8a3e39031e68a45fa6b8c63b84dc50649fefb1630f926ea74f"
+    },
+    {
+      "name": "int2_opt-target-build",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\int2_opt\\build.py",
+        "--out",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\int2_opt\\firmware"
+      ],
+      "log": "logs/int2_opt-target-build-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 2.172,
+      "log_sha256": "9a010d786fa14f99e1c98525c13be23df13c56f35f363f93232aec86974097af"
+    },
+    {
+      "name": "int2_opt-rtl",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\int2_opt\\campaign.py",
+        "--firmware",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\int2_opt\\firmware",
+        "--out",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\int2_opt\\rtl"
+      ],
+      "log": "logs/int2_opt-rtl-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 695.547,
+      "log_sha256": "d47789d379fa4ba43800c6387035fe441b31c3eca1d704ca3cc168b376183f84"
+    },
+    {
+      "name": "int2_opt-publish",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\int2_opt\\publish.py",
+        "--firmware",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\int2_opt\\firmware",
+        "--host-build",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\int2_opt\\host-firmware",
+        "--host-results",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\int2_opt\\host",
+        "--campaign",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\int2_opt\\rtl",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\int2_opt\\packet"
+      ],
+      "log": "logs/int2_opt-publish-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 90.734,
+      "log_sha256": "e809075635f80b14c5c794b8394e292e13c6858d3ec014cfdc1d4398025c5d2a"
+    },
+    {
+      "name": "int2_opt-figures",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "D:\\feval\\plot-env\\Scripts\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\int2_opt\\plot.py",
+        "--packet",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\int2_opt\\packet"
+      ],
+      "log": "logs/int2_opt-figures-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 11.781,
+      "log_sha256": "587bfc48c668b0d8054c29eade8e7ad05bd018ded392fff2d814698c89c98ad3"
+    },
+    {
+      "name": "int2_opt-seal",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\int2_opt\\seal.py",
+        "--packet",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\int2_opt\\packet"
+      ],
+      "log": "logs/int2_opt-seal-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 9.484,
+      "log_sha256": "8fab1528c79020787f5491bb85b2f37f10e20e333b4f1d63e5403f2fc96771e5"
+    },
+    {
+      "name": "int2_opt-audit",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\int2_opt\\audit.py"
+      ],
+      "log": "logs/int2_opt-audit-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 48.36,
+      "log_sha256": "17c9c3a3c152e98dafd394bb4980023633336373bfac2a9b56e7313d77eecddd"
+    },
+    {
+      "name": "quant8_eval-target-build",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\quant8_eval\\build.py",
+        "--out",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\quant8_eval\\firmware"
+      ],
+      "log": "logs/quant8_eval-target-build-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 1.766,
+      "log_sha256": "ec599708a53020efa26da4aa9aa594b9e6e8e0d69554beb0a882f1610aa0be84"
+    },
+    {
+      "name": "quant8_eval-rtl",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\quant8_eval\\campaign.py",
+        "--firmware",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\quant8_eval\\firmware",
+        "--out",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\quant8_eval\\rtl"
+      ],
+      "log": "logs/quant8_eval-rtl-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 511.796,
+      "log_sha256": "0161c5d6e867761894a37207a121231109e84d9ea965b88e6f08c48fa272228c"
+    },
+    {
+      "name": "quant8_eval-publish",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\quant8_eval\\publish.py",
+        "--firmware",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\quant8_eval\\firmware",
+        "--host-build",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\quant8_eval\\host-firmware",
+        "--host-results",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\quant8_eval\\host",
+        "--campaign",
+        "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work\\quant8_eval\\rtl",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\quant8_eval\\packet"
+      ],
+      "log": "logs/quant8_eval-publish-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 119.328,
+      "log_sha256": "6e5d928a8a68d788c111711e39c6a77451a77d6cef816ffe70fc142027b7e901"
+    },
+    {
+      "name": "quant8_eval-figures",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "D:\\feval\\plot-env\\Scripts\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\quant8_eval\\plot.py",
+        "--packet",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\quant8_eval\\packet"
+      ],
+      "log": "logs/quant8_eval-figures-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 27.016,
+      "log_sha256": "cc6df51c1e17648c618242e9c7e7cf1145104e51207e7dcbff81c6a9fae5bd92"
+    },
+    {
+      "name": "quant8_eval-seal",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\quant8_eval\\seal.py"
+      ],
+      "log": "logs/quant8_eval-seal-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 1.797,
+      "log_sha256": "2ee0d1c5d611a827d27e7b60dd74df75f024cf84da66d4fbb202723bcec3323c"
+    },
+    {
+      "name": "quant8_eval-audit",
+      "attempt": 1,
+      "status": "PASS",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\quant8_eval\\audit.py"
+      ],
+      "log": "logs/quant8_eval-audit-1.txt",
+      "source_snapshot": "a9a2145b0bdeabea837195b2c68bdc09f040a6fc5b8460166f636e9aa4d76739",
+      "returncode": 0,
+      "elapsed_seconds": 69.156,
+      "log_sha256": "97db0cfd036c7324011eb15074c9d13a420ee3ac095dad58f192d30d128c4e53"
+    }
+  ],
+  "physical": "NOT_RUN",
+  "power": "NOT_RUN",
+  "work_alias": "D:\\ca_runs\\20261221T-ca-integration-full-01\\_work",
+  "error": "hardware-array failed; D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\logs\\hardware-array-1.txt",
+  "finished_utc": "2026-12-21T09:32:30.222938+00:00"
+}

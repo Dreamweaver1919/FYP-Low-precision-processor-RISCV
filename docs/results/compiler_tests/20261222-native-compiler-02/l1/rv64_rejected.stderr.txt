@@ -1,0 +1,222 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:1:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.add.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:2:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.add.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:3:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.add.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:4:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.add.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:5:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sub.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:6:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sub.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:7:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sub.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:8:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sub.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:9:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.avg.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:10:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.avg.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:11:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.avg.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:12:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.avg.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:13:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.avgu.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:14:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.avgu.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:15:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.avgu.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:16:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.avgu.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:17:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.min.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:18:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.min.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:19:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.min.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:20:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.min.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:21:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.minu.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:22:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.minu.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:23:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.minu.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:24:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.minu.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:25:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.max.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:26:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.max.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:27:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.max.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:28:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.max.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:29:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.maxu.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:30:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.maxu.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:31:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.maxu.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:32:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.maxu.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:33:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.srl.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:34:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.srl.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:35:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.srl.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:36:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.srl.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:37:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sra.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:38:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sra.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:39:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sra.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:40:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sra.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:41:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sll.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:42:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sll.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:43:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sll.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:44:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sll.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:45:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.abs.n a0, a1
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:46:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.abs.c a0, a1
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:47:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotup.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:48:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotup.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:49:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotup.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:50:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotup.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:51:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotusp.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:52:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotusp.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:53:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotusp.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:54:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotusp.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:55:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotsp.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:56:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotsp.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:57:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotsp.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:58:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotsp.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:59:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotup.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:60:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotup.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:61:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotup.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:62:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotup.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:63:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotusp.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:64:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotusp.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:65:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotusp.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:66:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotusp.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:67:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotsp.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:68:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotsp.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:69:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotsp.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:70:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotsp.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:71:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.qnt.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:72:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.qnt.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:73:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.dotsp.b a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\rv64_rejected.s:74:1: error: instruction requires the following: RV32I Base Instruction Set
+xpulpnn.sdotsp.b a0, a1, a2
+^

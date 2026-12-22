@@ -1,0 +1,42 @@
+{
+  "status": "FAIL",
+  "hardware_base": "7c75c86bce7bf73606dce3cd04f879b07517d89c",
+  "groups": [
+    {
+      "id": 0,
+      "name": "B0",
+      "isa": 0,
+      "array": 0,
+      "quantization": "software binary search",
+      "mac": "original INT8 SIMD"
+    },
+    {
+      "id": 1,
+      "name": "E1",
+      "isa": 1,
+      "array": 0,
+      "quantization": "CPU qnt",
+      "mac": "native INT4/INT2 SIMD"
+    },
+    {
+      "id": 2,
+      "name": "E2",
+      "isa": 0,
+      "array": 1,
+      "quantization": "software binary search",
+      "mac": "MMIO 4x4 systolic"
+    },
+    {
+      "id": 3,
+      "name": "E3",
+      "isa": 1,
+      "array": 1,
+      "quantization": "CPU qnt",
+      "mac": "MMIO 4x4 systolic"
+    }
+  ],
+  "physical": "NOT_RUN",
+  "power": "NOT_RUN",
+  "results": [],
+  "error": "link failed; inspect D:\\project_in_process\\nus_fyp\\ca_runs\\20261222-operator-four-groups-05\\_work\\firmware-0\\link.txt"
+}

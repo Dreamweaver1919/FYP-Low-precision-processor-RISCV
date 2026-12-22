@@ -1,0 +1,14 @@
+test_counter_mismatch_fails (test_trace.Attribution.test_counter_mismatch_fails) ... ok
+test_only_contiguous_intervals_merge (test_trace.Attribution.test_only_contiguous_intervals_merge) ... ok
+test_preparation_mul_and_checksum_are_blue (test_trace.Attribution.test_preparation_mul_and_checksum_are_blue) ... ok
+test_support_and_wait_inside_owner (test_trace.Attribution.test_support_and_wait_inside_owner) ... ok
+test_faults_cannot_hide_in_last_round (test_trace.Correctness.test_faults_cannot_hide_in_last_round) ... ok
+test_gold_every_output_every_case (test_trace.Correctness.test_gold_every_output_every_case) ... ok
+test_old_cancel_is_detected_per_element (test_trace.Correctness.test_old_cancel_is_detected_per_element) ... ok
+test_predefined_selection_and_fair_pairs (test_trace.Correctness.test_predefined_selection_and_fair_pairs) ... ok
+test_round_position_are_in_checksum (test_trace.Correctness.test_round_position_are_in_checksum) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.063s
+
+OK

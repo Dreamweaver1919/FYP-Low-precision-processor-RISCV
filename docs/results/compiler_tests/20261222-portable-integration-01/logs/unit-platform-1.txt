@@ -1,0 +1,25 @@
+test_changed_raw_file_rejected (test_audit.PacketTests.test_changed_raw_file_rejected) ... ok
+test_missing_or_unlisted_file_rejected (test_audit.PacketTests.test_missing_or_unlisted_file_rejected) ... ok
+test_resume_skips_completed_job_and_rejects_corruption (test_campaign.CampaignTests.test_resume_skips_completed_job_and_rejects_corruption) ... ok
+test_all_tcl_scripts_are_complete (test_platform.PlatformTests.test_all_tcl_scripts_are_complete) ... ok
+test_campaign_frequency_is_an_executed_axis (test_platform.PlatformTests.test_campaign_frequency_is_an_executed_axis) ... ok
+test_capture_json_preserves_unsigned_words (test_platform.PlatformTests.test_capture_json_preserves_unsigned_words) ... ok
+test_clock_memory_and_scope_cannot_be_cross_paired (test_platform.PlatformTests.test_clock_memory_and_scope_cannot_be_cross_paired) ... ok
+test_common_elf_is_required (test_platform.PlatformTests.test_common_elf_is_required) ... ok
+test_energy_integration_and_bandwidth_rejection (test_platform.PlatformTests.test_energy_integration_and_bandwidth_rejection) ... ok
+test_failed_native_cannot_be_hidden_by_later_scalar (test_platform.PlatformTests.test_failed_native_cannot_be_hidden_by_later_scalar) ... ok
+test_full_matrix_bounds_and_coverage (test_platform.PlatformTests.test_full_matrix_bounds_and_coverage) ... ok
+test_invalid_requests_fail_before_execution (test_platform.PlatformTests.test_invalid_requests_fail_before_execution) ... ok
+test_preparation_does_not_claim_macs (test_platform.PlatformTests.test_preparation_does_not_claim_macs) ... ok
+test_raw_validation_and_high_counter_words (test_platform.PlatformTests.test_raw_validation_and_high_counter_words) ... ok
+test_stale_nonce_rejected (test_platform.PlatformTests.test_stale_nonce_rejected) ... ok
+test_tcl_unsigned_split_bus_and_incomplete_bus (test_platform.PlatformTests.test_tcl_unsigned_split_bus_and_incomplete_bus) ... ok
+test_unsupported_path_has_no_measurement (test_platform.PlatformTests.test_unsupported_path_has_no_measurement) ... ok
+test_valid_ratio_is_recomputed (test_platform.PlatformTests.test_valid_ratio_is_recomputed) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.452s
+
+OK
+PARTIAL 1 / 6
+PARTIAL 1 / 6

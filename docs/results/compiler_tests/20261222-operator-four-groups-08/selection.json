@@ -1,0 +1,10 @@
+{
+  "seed": 3112027,
+  "case_ids": [
+    0,
+    4,
+    8,
+    14
+  ],
+  "policy": "seeded selection stratified by packed INT4, packed INT2, byte input and a reuse=4 case, before inspecting speedups"
+}

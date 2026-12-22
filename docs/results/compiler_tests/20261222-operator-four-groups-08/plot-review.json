@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "source_sha256": "71a47aa7be74e83dd7e79a9091ca265feea886370c0d3049a42fe9b7a7b7cd64",
+  "inputs_sha256": {
+    "rtl/0-0/intervals.csv.gz": "79b3de27560ff9ae5cd38b020ae577e3ec49ecf5f9f3192681cb57144607dedb",
+    "rtl/1-0/intervals.csv.gz": "9de800831ca36fc4d2533d7f3a483896eab5772fbeba3b46bf509df19360f48d",
+    "rtl/2-0/intervals.csv.gz": "b66d6e25ee3bf3406676f1742b351901f4349b4b18a3e6a9c780f0f2abba25a0",
+    "rtl/3-0/intervals.csv.gz": "7aa4a3f10f47b4ee5f013a4a943ff09de3ebd65398e1d6d772810ba2f1daa2f0",
+    "rtl/0-4/intervals.csv.gz": "3cadab4a7c6449113548d42c1716fc1752b9e26ccf68f945f710d7ad2bbbbe60",
+    "rtl/1-4/intervals.csv.gz": "dcf0c99baa56108f6f44c3ef6287cc518467f66a10947ebe4669a159f7df050e",
+    "rtl/2-4/intervals.csv.gz": "8a64a4cd3fa46f2da4c9ebda8b626c452346e60c1980350f4ffa6f7936d5372a",
+    "rtl/3-4/intervals.csv.gz": "39c3ffd59ce738860dd3a65699ffb3cf45d79cca62906d7a9393ba5ae4e363a8",
+    "rtl/0-8/intervals.csv.gz": "5328134a1d90c3e5f7d6c514eff6a84dac51725a2959e7727663a640eb744865",
+    "rtl/1-8/intervals.csv.gz": "eae4a58bfa51a613d1ce60ad595518be300d71a932bd9a8f2205c080d324fac7",
+    "rtl/2-8/intervals.csv.gz": "da18cffe18221054cacca6ac3ac0dc2bf7c4054b62f13e50c7b585cf90ea3302",
+    "rtl/3-8/intervals.csv.gz": "daa7609d865dc6bac88121a3e778e5e8606d51ac24258a31c8d910107df318fc",
+    "rtl/0-14/intervals.csv.gz": "8413b42c9207b326332b73d305fb09d37c32033aeb4595e797e999b967199175",
+    "rtl/1-14/intervals.csv.gz": "86afb466456316dc226ccfefcf47aa71441cd2e1b306e4a1ddb9cecad7209168",
+    "rtl/2-14/intervals.csv.gz": "ee26c0a77c5fc41f913778be1cff706cdaeb940f2b79bbeebb5c33f5aebb49af",
+    "rtl/3-14/intervals.csv.gz": "b292c025f3081e38b9fa68a2988bedd9e0bd89b38d81f9782a964892bcb61561"
+  },
+  "figures": [
+    "figures/case-0-overview-reviewed.png",
+    "figures/case-0-overview-reviewed.svg",
+    "figures/case-0-expanded-reviewed.png",
+    "figures/case-0-expanded-reviewed.svg",
+    "figures/case-4-overview-reviewed.png",
+    "figures/case-4-overview-reviewed.svg",
+    "figures/case-4-expanded-reviewed.png",
+    "figures/case-4-expanded-reviewed.svg",
+    "figures/case-8-overview-reviewed.png",
+    "figures/case-8-overview-reviewed.svg",
+    "figures/case-8-expanded-reviewed.png",
+    "figures/case-8-expanded-reviewed.svg",
+    "figures/case-14-overview-reviewed.png",
+    "figures/case-14-overview-reviewed.svg",
+    "figures/case-14-expanded-reviewed.png",
+    "figures/case-14-expanded-reviewed.svg"
+  ],
+  "note": "Compact stage codes replace colliding long labels; expanded figures add exact instruction, transaction and no-issue counts. Capture and measurements unchanged."
+}

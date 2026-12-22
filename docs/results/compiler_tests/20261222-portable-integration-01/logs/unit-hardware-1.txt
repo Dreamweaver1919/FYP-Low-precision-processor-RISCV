@@ -1,0 +1,54 @@
+test_kernel_counters_preserve_high_words_and_reject_baseline_native (test_board_results.BoardResults.test_kernel_counters_preserve_high_words_and_reject_baseline_native) ... ok
+test_published_board_evidence_recomputes_from_raw_captures (test_board_results.BoardResults.test_published_board_evidence_recomputes_from_raw_captures) ... ok
+test_rejects_stale_identity_bad_output_and_failed_completion (test_board_results.BoardResults.test_rejects_stale_identity_bad_output_and_failed_completion) ... ok
+test_byte_addresses_and_little_endian (test_build_and_results.ImageAndResults.test_byte_addresses_and_little_endian) ... ok
+test_expected_negative_watchdog_is_not_reported_as_program_success (test_build_and_results.ImageAndResults.test_expected_negative_watchdog_is_not_reported_as_program_success) ... ok
+test_nonzero_xsim_exit_is_a_dut_failure (test_build_and_results.ImageAndResults.test_nonzero_xsim_exit_is_a_dut_failure) ... ok
+test_qnt_bad_base_has_immediate_load_to_qnt_and_alu_forward_cases (test_build_and_results.ImageAndResults.test_qnt_bad_base_has_immediate_load_to_qnt_and_alu_forward_cases) ... ok
+test_success_status_cannot_hide_mismatch (test_build_and_results.ImageAndResults.test_success_status_cannot_hide_mismatch) ... ok
+test_unknown_or_overlapping_address_fails (test_build_and_results.ImageAndResults.test_unknown_or_overlapping_address_fails) ... ok
+test_cached_netlist_rejects_changed_rom_data_digest_or_header (test_fpga_inputs.CheckpointInputs.test_cached_netlist_rejects_changed_rom_data_digest_or_header) ... ok
+test_identical_images_allow_new_period_and_paths (test_fpga_inputs.CheckpointInputs.test_identical_images_allow_new_period_and_paths) ... ok
+test_packing_extension_requires_new_netlist (test_fpga_inputs.CheckpointInputs.test_packing_extension_requires_new_netlist) ... ok
+test_shapes_and_full_output_count (test_kernels.Kernels.test_shapes_and_full_output_count) ... ok
+test_two_bit_tail_is_bounded_and_zero (test_kernels.Kernels.test_two_bit_tail_is_bounded_and_zero) ... ok
+test_abi_has_72_disjoint_forms (test_models.Models.test_abi_has_72_disjoint_forms) ... ok
+test_dot_accumulator_is_not_product_width (test_models.Models.test_dot_accumulator_is_not_product_width) ... ok
+test_lane_wrap_and_average (test_models.Models.test_lane_wrap_and_average) ... ok
+test_packing_uses_two_sources_and_no_scalar_broadcast (test_models.Models.test_packing_uses_two_sources_and_no_scalar_broadcast) ... ok
+test_quant_examples_and_equality (test_models.Models.test_quant_examples_and_equality) ... ok
+test_board_identity_keeps_original_builds_distinct (test_packing.Packing.test_board_identity_keeps_original_builds_distinct) ... ok
+test_byte_rows_have_poisoned_tails_and_separate_alignment (test_packing.Packing.test_byte_rows_have_poisoned_tails_and_separate_alignment) ... ok
+test_compact_gemm_exports_counters_and_embeds_reference_words (test_packing.Packing.test_compact_gemm_exports_counters_and_embeds_reference_words) ... ok
+test_narrowing_lane_order_and_discarded_bits (test_packing.Packing.test_narrowing_lane_order_and_discarded_bits) ... ok
+test_odd_k_zero_padding_and_full_reference (test_packing.Packing.test_odd_k_zero_padding_and_full_reference) ... ok
+test_preparation_charged_once_for_weights (test_packing.Packing.test_preparation_charged_once_for_weights) ... ok
+test_projection_rejects_bad_counters_and_mismatches (test_packing.Packing.test_projection_rejects_bad_counters_and_mismatches) ... ok
+test_published_board_counters_and_cycle_table (test_packing.Packing.test_published_board_counters_and_cycle_table) ... ok
+test_checker_accepts_required_publishable_paths (test_public_repository.PublicRepositoryBoundary.test_checker_accepts_required_publishable_paths)
+A publish boundary must preserve RTL, licenses, summaries and fixed ROM. ... ok
+test_checker_rejects_generated_and_run_specific_paths (test_public_repository.PublicRepositoryBoundary.test_checker_rejects_generated_and_run_specific_paths)
+A tracked tool artifact would make the public repository non-reproducible. ... ok
+test_current_index_meets_complete_publication_contract (test_public_repository.PublicRepositoryBoundary.test_current_index_meets_complete_publication_contract)
+A clone must contain every document and evidence file the README needs. ... ok
+test_delivery_manifest_uses_no_machine_absolute_path (test_public_repository.PublicRepositoryBoundary.test_delivery_manifest_uses_no_machine_absolute_path)
+A public integrity manifest must be portable across contributors' machines. ... ok
+test_normalize_preserves_dot_prefixed_repository_paths (test_public_repository.PublicRepositoryBoundary.test_normalize_preserves_dot_prefixed_repository_paths)
+Stripping a relative prefix must not turn .gitignore into gitignore. ... ok
+test_published_validation_report_links_resolve_in_index (test_public_repository.PublicRepositoryBoundary.test_published_validation_report_links_resolve_in_index)
+Every relative evidence link in the public validation report survives cloning. ... ok
+test_release_evidence_uses_only_tracked_portable_references (test_public_repository.PublicRepositoryBoundary.test_release_evidence_uses_only_tracked_portable_references)
+Published evidence must not point a fresh clone to a local FPGA run directory. ... ok
+test_original_project_unchanged (test_sources_and_images.FrozenSources.test_original_project_unchanged) ... ok
+test_snapshot_is_complete_and_immutable (test_sources_and_images.FrozenSources.test_snapshot_is_complete_and_immutable) ... ok
+test_public_helpers_emit_all_72_forms_and_quant_memory_barriers (test_xpulpnn_helpers.Helpers.test_public_helpers_emit_all_72_forms_and_quant_memory_barriers) ... ok
+test_resolver_prefers_explicit_prefix (test_xpulpnn_helpers.Helpers.test_resolver_prefers_explicit_prefix) ... ok
+test_resolver_requires_compiler_and_objdump (test_xpulpnn_helpers.Helpers.test_resolver_requires_compiler_and_objdump) ... ok
+test_resolver_returns_none_without_a_cross_toolchain (test_xpulpnn_helpers.Helpers.test_resolver_returns_none_without_a_cross_toolchain) ... ok
+test_resolver_uses_legacy_windows_local_install_as_last_resort (test_xpulpnn_helpers.Helpers.test_resolver_uses_legacy_windows_local_install_as_last_resort) ... ok
+test_resolver_uses_riscv64_path_toolchain (test_xpulpnn_helpers.Helpers.test_resolver_uses_riscv64_path_toolchain) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 4.867s
+
+OK

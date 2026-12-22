@@ -1,0 +1,58 @@
+PASS RTL trace baseline 0 0 0 0
+PROGRESS 1/29 baseline-c0-b0-m0-f0
+PASS RTL trace baseline 0 1 0 0
+PROGRESS 2/29 baseline-c0-b1-m0-f0
+PASS RTL trace baseline 0 2 0 0
+PROGRESS 3/29 baseline-c0-b2-m0-f0
+PASS RTL trace baseline 0 3 0 0
+PROGRESS 4/29 baseline-c0-b3-m0-f0
+PASS RTL trace nn 0 0 0 0
+PROGRESS 5/29 nn-c0-b0-m0-f0
+PASS RTL trace nn 0 1 0 0
+PROGRESS 6/29 nn-c0-b1-m0-f0
+PASS RTL trace nn 0 2 0 0
+PROGRESS 7/29 nn-c0-b2-m0-f0
+PASS RTL trace nn 0 3 0 0
+PROGRESS 8/29 nn-c0-b3-m0-f0
+PASS RTL trace baseline 7 0 0 0
+PROGRESS 9/29 baseline-c7-b0-m0-f0
+PASS RTL trace baseline 7 1 0 0
+PROGRESS 10/29 baseline-c7-b1-m0-f0
+PASS RTL trace baseline 7 2 0 0
+PROGRESS 11/29 baseline-c7-b2-m0-f0
+PASS RTL trace baseline 7 3 0 0
+PROGRESS 12/29 baseline-c7-b3-m0-f0
+PASS RTL trace nn 7 0 0 0
+PROGRESS 13/29 nn-c7-b0-m0-f0
+PASS RTL trace nn 7 1 0 0
+PROGRESS 14/29 nn-c7-b1-m0-f0
+PASS RTL trace nn 7 2 0 0
+PROGRESS 15/29 nn-c7-b2-m0-f0
+PASS RTL trace nn 7 3 0 0
+PROGRESS 16/29 nn-c7-b3-m0-f0
+PASS RTL trace baseline 5 0 0 0
+PROGRESS 17/29 baseline-c5-b0-m0-f0
+PASS RTL trace baseline 5 1 0 0
+PROGRESS 18/29 baseline-c5-b1-m0-f0
+PASS RTL trace baseline 5 2 0 0
+PROGRESS 19/29 baseline-c5-b2-m0-f0
+PASS RTL trace baseline 5 3 0 0
+PROGRESS 20/29 baseline-c5-b3-m0-f0
+PASS RTL trace nn 5 0 0 0
+PROGRESS 21/29 nn-c5-b0-m0-f0
+PASS RTL trace nn 5 1 0 0
+PROGRESS 22/29 nn-c5-b1-m0-f0
+PASS RTL trace nn 5 2 0 0
+PROGRESS 23/29 nn-c5-b2-m0-f0
+PASS RTL trace nn 5 3 0 0
+PROGRESS 24/29 nn-c5-b3-m0-f0
+PASS RTL trace baseline 0 3 768 0
+PROGRESS 25/29 baseline-c0-b3-m768-f0
+PASS RTL trace nn 0 3 768 0
+PROGRESS 26/29 nn-c0-b3-m768-f0
+PASS RTL trace nn 0 3 0 1
+PROGRESS 27/29 nn-c0-b3-m0-f1
+PASS RTL trace nn 0 3 0 2
+PROGRESS 28/29 nn-c0-b3-m0-f2
+PASS RTL trace nn 0 3 0 3
+PROGRESS 29/29 nn-c0-b3-m0-f3

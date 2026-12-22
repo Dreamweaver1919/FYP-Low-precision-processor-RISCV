@@ -1,0 +1,645 @@
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\O2.o:	file format elf32-littleriscv
+
+Disassembly of section .text:
+
+00000000 <wrap_add_n>:
+       0: 78b5057b     	xpulpnn.add.n	a0, a0, a1
+       4: 8082         	ret
+
+00000006 <wrap_add_sc_n>:
+       6: 78b5457b     	xpulpnn.add.sc.n	a0, a0, a1
+       a: 8082         	ret
+
+0000000c <wrap_add_c>:
+       c: 78b5157b     	xpulpnn.add.c	a0, a0, a1
+      10: 8082         	ret
+
+00000012 <wrap_add_sc_c>:
+      12: 78b5557b     	xpulpnn.add.sc.c	a0, a0, a1
+      16: 8082         	ret
+
+00000018 <wrap_sub_n>:
+      18: 7cb5057b     	xpulpnn.sub.n	a0, a0, a1
+      1c: 8082         	ret
+
+0000001e <wrap_sub_sc_n>:
+      1e: 7cb5457b     	xpulpnn.sub.sc.n	a0, a0, a1
+      22: 8082         	ret
+
+00000024 <wrap_sub_c>:
+      24: 7cb5157b     	xpulpnn.sub.c	a0, a0, a1
+      28: 8082         	ret
+
+0000002a <wrap_sub_sc_c>:
+      2a: 7cb5557b     	xpulpnn.sub.sc.c	a0, a0, a1
+      2e: 8082         	ret
+
+00000030 <wrap_avg_n>:
+      30: 84b5057b     	xpulpnn.avg.n	a0, a0, a1
+      34: 8082         	ret
+
+00000036 <wrap_avg_sc_n>:
+      36: 84b5457b     	xpulpnn.avg.sc.n	a0, a0, a1
+      3a: 8082         	ret
+
+0000003c <wrap_avg_c>:
+      3c: 84b5157b     	xpulpnn.avg.c	a0, a0, a1
+      40: 8082         	ret
+
+00000042 <wrap_avg_sc_c>:
+      42: 84b5557b     	xpulpnn.avg.sc.c	a0, a0, a1
+      46: 8082         	ret
+
+00000048 <wrap_avgu_n>:
+      48: 8cb5057b     	xpulpnn.avgu.n	a0, a0, a1
+      4c: 8082         	ret
+
+0000004e <wrap_avgu_sc_n>:
+      4e: 8cb5457b     	xpulpnn.avgu.sc.n	a0, a0, a1
+      52: 8082         	ret
+
+00000054 <wrap_avgu_c>:
+      54: 8cb5157b     	xpulpnn.avgu.c	a0, a0, a1
+      58: 8082         	ret
+
+0000005a <wrap_avgu_sc_c>:
+      5a: 8cb5557b     	xpulpnn.avgu.sc.c	a0, a0, a1
+      5e: 8082         	ret
+
+00000060 <wrap_min_n>:
+      60: 94b5057b     	xpulpnn.min.n	a0, a0, a1
+      64: 8082         	ret
+
+00000066 <wrap_min_sc_n>:
+      66: 94b5457b     	xpulpnn.min.sc.n	a0, a0, a1
+      6a: 8082         	ret
+
+0000006c <wrap_min_c>:
+      6c: 94b5157b     	xpulpnn.min.c	a0, a0, a1
+      70: 8082         	ret
+
+00000072 <wrap_min_sc_c>:
+      72: 94b5557b     	xpulpnn.min.sc.c	a0, a0, a1
+      76: 8082         	ret
+
+00000078 <wrap_minu_n>:
+      78: 9cb5057b     	xpulpnn.minu.n	a0, a0, a1
+      7c: 8082         	ret
+
+0000007e <wrap_minu_sc_n>:
+      7e: 9cb5457b     	xpulpnn.minu.sc.n	a0, a0, a1
+      82: 8082         	ret
+
+00000084 <wrap_minu_c>:
+      84: 9cb5157b     	xpulpnn.minu.c	a0, a0, a1
+      88: 8082         	ret
+
+0000008a <wrap_minu_sc_c>:
+      8a: 9cb5557b     	xpulpnn.minu.sc.c	a0, a0, a1
+      8e: 8082         	ret
+
+00000090 <wrap_max_n>:
+      90: a4b5057b     	xpulpnn.max.n	a0, a0, a1
+      94: 8082         	ret
+
+00000096 <wrap_max_sc_n>:
+      96: a4b5457b     	xpulpnn.max.sc.n	a0, a0, a1
+      9a: 8082         	ret
+
+0000009c <wrap_max_c>:
+      9c: a4b5157b     	xpulpnn.max.c	a0, a0, a1
+      a0: 8082         	ret
+
+000000a2 <wrap_max_sc_c>:
+      a2: a4b5557b     	xpulpnn.max.sc.c	a0, a0, a1
+      a6: 8082         	ret
+
+000000a8 <wrap_maxu_n>:
+      a8: acb5057b     	xpulpnn.maxu.n	a0, a0, a1
+      ac: 8082         	ret
+
+000000ae <wrap_maxu_sc_n>:
+      ae: acb5457b     	xpulpnn.maxu.sc.n	a0, a0, a1
+      b2: 8082         	ret
+
+000000b4 <wrap_maxu_c>:
+      b4: acb5157b     	xpulpnn.maxu.c	a0, a0, a1
+      b8: 8082         	ret
+
+000000ba <wrap_maxu_sc_c>:
+      ba: acb5557b     	xpulpnn.maxu.sc.c	a0, a0, a1
+      be: 8082         	ret
+
+000000c0 <wrap_srl_n>:
+      c0: b0b5057b     	xpulpnn.srl.n	a0, a0, a1
+      c4: 8082         	ret
+
+000000c6 <wrap_srl_sc_n>:
+      c6: b0b5457b     	xpulpnn.srl.sc.n	a0, a0, a1
+      ca: 8082         	ret
+
+000000cc <wrap_srl_c>:
+      cc: b0b5157b     	xpulpnn.srl.c	a0, a0, a1
+      d0: 8082         	ret
+
+000000d2 <wrap_srl_sc_c>:
+      d2: b0b5557b     	xpulpnn.srl.sc.c	a0, a0, a1
+      d6: 8082         	ret
+
+000000d8 <wrap_sra_n>:
+      d8: b4b5057b     	xpulpnn.sra.n	a0, a0, a1
+      dc: 8082         	ret
+
+000000de <wrap_sra_sc_n>:
+      de: b4b5457b     	xpulpnn.sra.sc.n	a0, a0, a1
+      e2: 8082         	ret
+
+000000e4 <wrap_sra_c>:
+      e4: b4b5157b     	xpulpnn.sra.c	a0, a0, a1
+      e8: 8082         	ret
+
+000000ea <wrap_sra_sc_c>:
+      ea: b4b5557b     	xpulpnn.sra.sc.c	a0, a0, a1
+      ee: 8082         	ret
+
+000000f0 <wrap_sll_n>:
+      f0: bcb5057b     	xpulpnn.sll.n	a0, a0, a1
+      f4: 8082         	ret
+
+000000f6 <wrap_sll_sc_n>:
+      f6: bcb5457b     	xpulpnn.sll.sc.n	a0, a0, a1
+      fa: 8082         	ret
+
+000000fc <wrap_sll_c>:
+      fc: bcb5157b     	xpulpnn.sll.c	a0, a0, a1
+     100: 8082         	ret
+
+00000102 <wrap_sll_sc_c>:
+     102: bcb5557b     	xpulpnn.sll.sc.c	a0, a0, a1
+     106: 8082         	ret
+
+00000108 <wrap_abs_n>:
+     108: c405057b     	xpulpnn.abs.n	a0, a0
+     10c: 8082         	ret
+
+0000010e <wrap_abs_c>:
+     10e: c405157b     	xpulpnn.abs.c	a0, a0
+     112: 8082         	ret
+
+00000114 <wrap_dotup_n>:
+     114: ccb5057b     	xpulpnn.dotup.n	a0, a0, a1
+     118: 8082         	ret
+
+0000011a <wrap_dotup_sc_n>:
+     11a: ccb5457b     	xpulpnn.dotup.sc.n	a0, a0, a1
+     11e: 8082         	ret
+
+00000120 <wrap_dotup_c>:
+     120: ccb5157b     	xpulpnn.dotup.c	a0, a0, a1
+     124: 8082         	ret
+
+00000126 <wrap_dotup_sc_c>:
+     126: ccb5557b     	xpulpnn.dotup.sc.c	a0, a0, a1
+     12a: 8082         	ret
+
+0000012c <wrap_dotusp_n>:
+     12c: d4b5057b     	xpulpnn.dotusp.n	a0, a0, a1
+     130: 8082         	ret
+
+00000132 <wrap_dotusp_sc_n>:
+     132: d4b5457b     	xpulpnn.dotusp.sc.n	a0, a0, a1
+     136: 8082         	ret
+
+00000138 <wrap_dotusp_c>:
+     138: d4b5157b     	xpulpnn.dotusp.c	a0, a0, a1
+     13c: 8082         	ret
+
+0000013e <wrap_dotusp_sc_c>:
+     13e: d4b5557b     	xpulpnn.dotusp.sc.c	a0, a0, a1
+     142: 8082         	ret
+
+00000144 <wrap_dotsp_n>:
+     144: dcb5057b     	xpulpnn.dotsp.n	a0, a0, a1
+     148: 8082         	ret
+
+0000014a <wrap_dotsp_sc_n>:
+     14a: dcb5457b     	xpulpnn.dotsp.sc.n	a0, a0, a1
+     14e: 8082         	ret
+
+00000150 <wrap_dotsp_c>:
+     150: dcb5157b     	xpulpnn.dotsp.c	a0, a0, a1
+     154: 8082         	ret
+
+00000156 <wrap_dotsp_sc_c>:
+     156: dcb5557b     	xpulpnn.dotsp.sc.c	a0, a0, a1
+     15a: 8082         	ret
+
+0000015c <wrap_sdotup_n>:
+     15c: e4b5067b     	xpulpnn.sdotup.n	a2, a0, a1
+     160: 8532         	mv	a0, a2
+     162: 8082         	ret
+
+00000164 <wrap_sdotup_sc_n>:
+     164: e4b5467b     	xpulpnn.sdotup.sc.n	a2, a0, a1
+     168: 8532         	mv	a0, a2
+     16a: 8082         	ret
+
+0000016c <wrap_sdotup_c>:
+     16c: e4b5167b     	xpulpnn.sdotup.c	a2, a0, a1
+     170: 8532         	mv	a0, a2
+     172: 8082         	ret
+
+00000174 <wrap_sdotup_sc_c>:
+     174: e4b5567b     	xpulpnn.sdotup.sc.c	a2, a0, a1
+     178: 8532         	mv	a0, a2
+     17a: 8082         	ret
+
+0000017c <wrap_sdotusp_n>:
+     17c: e8b5067b     	xpulpnn.sdotusp.n	a2, a0, a1
+     180: 8532         	mv	a0, a2
+     182: 8082         	ret
+
+00000184 <wrap_sdotusp_sc_n>:
+     184: e8b5467b     	xpulpnn.sdotusp.sc.n	a2, a0, a1
+     188: 8532         	mv	a0, a2
+     18a: 8082         	ret
+
+0000018c <wrap_sdotusp_c>:
+     18c: e8b5167b     	xpulpnn.sdotusp.c	a2, a0, a1
+     190: 8532         	mv	a0, a2
+     192: 8082         	ret
+
+00000194 <wrap_sdotusp_sc_c>:
+     194: e8b5567b     	xpulpnn.sdotusp.sc.c	a2, a0, a1
+     198: 8532         	mv	a0, a2
+     19a: 8082         	ret
+
+0000019c <wrap_sdotsp_n>:
+     19c: ecb5067b     	xpulpnn.sdotsp.n	a2, a0, a1
+     1a0: 8532         	mv	a0, a2
+     1a2: 8082         	ret
+
+000001a4 <wrap_sdotsp_sc_n>:
+     1a4: ecb5467b     	xpulpnn.sdotsp.sc.n	a2, a0, a1
+     1a8: 8532         	mv	a0, a2
+     1aa: 8082         	ret
+
+000001ac <wrap_sdotsp_c>:
+     1ac: ecb5167b     	xpulpnn.sdotsp.c	a2, a0, a1
+     1b0: 8532         	mv	a0, a2
+     1b2: 8082         	ret
+
+000001b4 <wrap_sdotsp_sc_c>:
+     1b4: ecb5567b     	xpulpnn.sdotsp.sc.c	a2, a0, a1
+     1b8: 8532         	mv	a0, a2
+     1ba: 8082         	ret
+
+000001bc <wrap_qnt_n>:
+     1bc: f4d5057b     	xpulpnn.qnt.n	a0, a0, a3
+     1c0: 8082         	ret
+
+000001c2 <wrap_qnt_c>:
+     1c2: f4d5157b     	xpulpnn.qnt.c	a0, a0, a3
+     1c6: 8082         	ret
+
+000001c8 <wrap_dotsp_b>:
+     1c8: 90b5157b     	xpulpnn.dotsp.b	a0, a0, a1
+     1cc: 8082         	ret
+
+000001ce <wrap_sdotsp_b>:
+     1ce: a8b5167b     	xpulpnn.sdotsp.b	a2, a0, a1
+     1d2: 8532         	mv	a0, a2
+     1d4: 8082         	ret
+
+000001d6 <l2_execute>:
+     1d6: 04900793     	li	a5, 0x49
+     1da: 38a7e463     	bltu	a5, a0, 0x562 <l2_execute+0x38c>
+     1de: 050a         	slli	a0, a0, 0x2
+     1e0: 000007b7     	lui	a5, 0x0
+     1e4: 00078793     	mv	a5, a5
+     1e8: 953e         	add	a0, a0, a5
+     1ea: 4108         	lw	a0, 0x0(a0)
+     1ec: 8502         	jr	a0
+     1ee: 852e         	mv	a0, a1
+     1f0: 85b2         	mv	a1, a2
+     1f2: 00000317     	auipc	t1, 0x0
+     1f6: 00030067     	jr	t1 <l2_execute+0x1c>
+     1fa: 852e         	mv	a0, a1
+     1fc: 86ba         	mv	a3, a4
+     1fe: 00000317     	auipc	t1, 0x0
+     202: 00030067     	jr	t1 <l2_execute+0x28>
+     206: 852e         	mv	a0, a1
+     208: 85b2         	mv	a1, a2
+     20a: 00000317     	auipc	t1, 0x0
+     20e: 00030067     	jr	t1 <l2_execute+0x34>
+     212: 852e         	mv	a0, a1
+     214: 85b2         	mv	a1, a2
+     216: 00000317     	auipc	t1, 0x0
+     21a: 00030067     	jr	t1 <l2_execute+0x40>
+     21e: 852e         	mv	a0, a1
+     220: 85b2         	mv	a1, a2
+     222: 8636         	mv	a2, a3
+     224: 00000317     	auipc	t1, 0x0
+     228: 00030067     	jr	t1 <l2_execute+0x4e>
+     22c: 852e         	mv	a0, a1
+     22e: 86ba         	mv	a3, a4
+     230: 00000317     	auipc	t1, 0x0
+     234: 00030067     	jr	t1 <l2_execute+0x5a>
+     238: 852e         	mv	a0, a1
+     23a: 85b2         	mv	a1, a2
+     23c: 00000317     	auipc	t1, 0x0
+     240: 00030067     	jr	t1 <l2_execute+0x66>
+     244: 852e         	mv	a0, a1
+     246: 85b2         	mv	a1, a2
+     248: 00000317     	auipc	t1, 0x0
+     24c: 00030067     	jr	t1 <l2_execute+0x72>
+     250: 852e         	mv	a0, a1
+     252: 85b2         	mv	a1, a2
+     254: 00000317     	auipc	t1, 0x0
+     258: 00030067     	jr	t1 <l2_execute+0x7e>
+     25c: 852e         	mv	a0, a1
+     25e: 85b2         	mv	a1, a2
+     260: 00000317     	auipc	t1, 0x0
+     264: 00030067     	jr	t1 <l2_execute+0x8a>
+     268: 852e         	mv	a0, a1
+     26a: 85b2         	mv	a1, a2
+     26c: 00000317     	auipc	t1, 0x0
+     270: 00030067     	jr	t1 <l2_execute+0x96>
+     274: 852e         	mv	a0, a1
+     276: 85b2         	mv	a1, a2
+     278: 00000317     	auipc	t1, 0x0
+     27c: 00030067     	jr	t1 <l2_execute+0xa2>
+     280: 852e         	mv	a0, a1
+     282: 85b2         	mv	a1, a2
+     284: 8636         	mv	a2, a3
+     286: 00000317     	auipc	t1, 0x0
+     28a: 00030067     	jr	t1 <l2_execute+0xb0>
+     28e: 852e         	mv	a0, a1
+     290: 85b2         	mv	a1, a2
+     292: 00000317     	auipc	t1, 0x0
+     296: 00030067     	jr	t1 <l2_execute+0xbc>
+     29a: 852e         	mv	a0, a1
+     29c: 85b2         	mv	a1, a2
+     29e: 00000317     	auipc	t1, 0x0
+     2a2: 00030067     	jr	t1 <l2_execute+0xc8>
+     2a6: 852e         	mv	a0, a1
+     2a8: 85b2         	mv	a1, a2
+     2aa: 00000317     	auipc	t1, 0x0
+     2ae: 00030067     	jr	t1 <l2_execute+0xd4>
+     2b2: 852e         	mv	a0, a1
+     2b4: 85b2         	mv	a1, a2
+     2b6: 8636         	mv	a2, a3
+     2b8: 00000317     	auipc	t1, 0x0
+     2bc: 00030067     	jr	t1 <l2_execute+0xe2>
+     2c0: 852e         	mv	a0, a1
+     2c2: 00000317     	auipc	t1, 0x0
+     2c6: 00030067     	jr	t1 <l2_execute+0xec>
+     2ca: 852e         	mv	a0, a1
+     2cc: 85b2         	mv	a1, a2
+     2ce: 00000317     	auipc	t1, 0x0
+     2d2: 00030067     	jr	t1 <l2_execute+0xf8>
+     2d6: 852e         	mv	a0, a1
+     2d8: 85b2         	mv	a1, a2
+     2da: 00000317     	auipc	t1, 0x0
+     2de: 00030067     	jr	t1 <l2_execute+0x104>
+     2e2: 852e         	mv	a0, a1
+     2e4: 85b2         	mv	a1, a2
+     2e6: 00000317     	auipc	t1, 0x0
+     2ea: 00030067     	jr	t1 <l2_execute+0x110>
+     2ee: 852e         	mv	a0, a1
+     2f0: 85b2         	mv	a1, a2
+     2f2: 8636         	mv	a2, a3
+     2f4: 00000317     	auipc	t1, 0x0
+     2f8: 00030067     	jr	t1 <l2_execute+0x11e>
+     2fc: 852e         	mv	a0, a1
+     2fe: 85b2         	mv	a1, a2
+     300: 00000317     	auipc	t1, 0x0
+     304: 00030067     	jr	t1 <l2_execute+0x12a>
+     308: 852e         	mv	a0, a1
+     30a: 85b2         	mv	a1, a2
+     30c: 00000317     	auipc	t1, 0x0
+     310: 00030067     	jr	t1 <l2_execute+0x136>
+     314: 852e         	mv	a0, a1
+     316: 85b2         	mv	a1, a2
+     318: 00000317     	auipc	t1, 0x0
+     31c: 00030067     	jr	t1 <l2_execute+0x142>
+     320: 852e         	mv	a0, a1
+     322: 85b2         	mv	a1, a2
+     324: 00000317     	auipc	t1, 0x0
+     328: 00030067     	jr	t1 <l2_execute+0x14e>
+     32c: 852e         	mv	a0, a1
+     32e: 85b2         	mv	a1, a2
+     330: 8636         	mv	a2, a3
+     332: 00000317     	auipc	t1, 0x0
+     336: 00030067     	jr	t1 <l2_execute+0x15c>
+     33a: 852e         	mv	a0, a1
+     33c: 85b2         	mv	a1, a2
+     33e: 8636         	mv	a2, a3
+     340: 00000317     	auipc	t1, 0x0
+     344: 00030067     	jr	t1 <l2_execute+0x16a>
+     348: 852e         	mv	a0, a1
+     34a: 85b2         	mv	a1, a2
+     34c: 00000317     	auipc	t1, 0x0
+     350: 00030067     	jr	t1 <l2_execute+0x176>
+     354: 852e         	mv	a0, a1
+     356: 85b2         	mv	a1, a2
+     358: 00000317     	auipc	t1, 0x0
+     35c: 00030067     	jr	t1 <l2_execute+0x182>
+     360: 852e         	mv	a0, a1
+     362: 85b2         	mv	a1, a2
+     364: 00000317     	auipc	t1, 0x0
+     368: 00030067     	jr	t1 <l2_execute+0x18e>
+     36c: 852e         	mv	a0, a1
+     36e: 85b2         	mv	a1, a2
+     370: 00000317     	auipc	t1, 0x0
+     374: 00030067     	jr	t1 <l2_execute+0x19a>
+     378: 852e         	mv	a0, a1
+     37a: 85b2         	mv	a1, a2
+     37c: 00000317     	auipc	t1, 0x0
+     380: 00030067     	jr	t1 <l2_execute+0x1a6>
+     384: 852e         	mv	a0, a1
+     386: 85b2         	mv	a1, a2
+     388: 00000317     	auipc	t1, 0x0
+     38c: 00030067     	jr	t1 <l2_execute+0x1b2>
+     390: 852e         	mv	a0, a1
+     392: 85b2         	mv	a1, a2
+     394: 8636         	mv	a2, a3
+     396: 00000317     	auipc	t1, 0x0
+     39a: 00030067     	jr	t1 <l2_execute+0x1c0>
+     39e: 852e         	mv	a0, a1
+     3a0: 85b2         	mv	a1, a2
+     3a2: 00000317     	auipc	t1, 0x0
+     3a6: 00030067     	jr	t1 <l2_execute+0x1cc>
+     3aa: 852e         	mv	a0, a1
+     3ac: 85b2         	mv	a1, a2
+     3ae: 00000317     	auipc	t1, 0x0
+     3b2: 00030067     	jr	t1 <l2_execute+0x1d8>
+     3b6: 852e         	mv	a0, a1
+     3b8: 85b2         	mv	a1, a2
+     3ba: 00000317     	auipc	t1, 0x0
+     3be: 00030067     	jr	t1 <l2_execute+0x1e4>
+     3c2: 852e         	mv	a0, a1
+     3c4: 85b2         	mv	a1, a2
+     3c6: 00000317     	auipc	t1, 0x0
+     3ca: 00030067     	jr	t1 <l2_execute+0x1f0>
+     3ce: 852e         	mv	a0, a1
+     3d0: 85b2         	mv	a1, a2
+     3d2: 00000317     	auipc	t1, 0x0
+     3d6: 00030067     	jr	t1 <l2_execute+0x1fc>
+     3da: 852e         	mv	a0, a1
+     3dc: 85b2         	mv	a1, a2
+     3de: 00000317     	auipc	t1, 0x0
+     3e2: 00030067     	jr	t1 <l2_execute+0x208>
+     3e6: 852e         	mv	a0, a1
+     3e8: 85b2         	mv	a1, a2
+     3ea: 00000317     	auipc	t1, 0x0
+     3ee: 00030067     	jr	t1 <l2_execute+0x214>
+     3f2: 852e         	mv	a0, a1
+     3f4: 85b2         	mv	a1, a2
+     3f6: 8636         	mv	a2, a3
+     3f8: 00000317     	auipc	t1, 0x0
+     3fc: 00030067     	jr	t1 <l2_execute+0x222>
+     400: 852e         	mv	a0, a1
+     402: 85b2         	mv	a1, a2
+     404: 00000317     	auipc	t1, 0x0
+     408: 00030067     	jr	t1 <l2_execute+0x22e>
+     40c: 852e         	mv	a0, a1
+     40e: 85b2         	mv	a1, a2
+     410: 8636         	mv	a2, a3
+     412: 00000317     	auipc	t1, 0x0
+     416: 00030067     	jr	t1 <l2_execute+0x23c>
+     41a: 852e         	mv	a0, a1
+     41c: 85b2         	mv	a1, a2
+     41e: 8636         	mv	a2, a3
+     420: 00000317     	auipc	t1, 0x0
+     424: 00030067     	jr	t1 <l2_execute+0x24a>
+     428: 852e         	mv	a0, a1
+     42a: 85b2         	mv	a1, a2
+     42c: 00000317     	auipc	t1, 0x0
+     430: 00030067     	jr	t1 <l2_execute+0x256>
+     434: 852e         	mv	a0, a1
+     436: 85b2         	mv	a1, a2
+     438: 00000317     	auipc	t1, 0x0
+     43c: 00030067     	jr	t1 <l2_execute+0x262>
+     440: 852e         	mv	a0, a1
+     442: 85b2         	mv	a1, a2
+     444: 00000317     	auipc	t1, 0x0
+     448: 00030067     	jr	t1 <l2_execute+0x26e>
+     44c: 852e         	mv	a0, a1
+     44e: 85b2         	mv	a1, a2
+     450: 00000317     	auipc	t1, 0x0
+     454: 00030067     	jr	t1 <l2_execute+0x27a>
+     458: 852e         	mv	a0, a1
+     45a: 85b2         	mv	a1, a2
+     45c: 00000317     	auipc	t1, 0x0
+     460: 00030067     	jr	t1 <l2_execute+0x286>
+     464: 852e         	mv	a0, a1
+     466: 85b2         	mv	a1, a2
+     468: 00000317     	auipc	t1, 0x0
+     46c: 00030067     	jr	t1 <l2_execute+0x292>
+     470: 852e         	mv	a0, a1
+     472: 85b2         	mv	a1, a2
+     474: 00000317     	auipc	t1, 0x0
+     478: 00030067     	jr	t1 <l2_execute+0x29e>
+     47c: 852e         	mv	a0, a1
+     47e: 85b2         	mv	a1, a2
+     480: 00000317     	auipc	t1, 0x0
+     484: 00030067     	jr	t1 <l2_execute+0x2aa>
+     488: 852e         	mv	a0, a1
+     48a: 00000317     	auipc	t1, 0x0
+     48e: 00030067     	jr	t1 <l2_execute+0x2b4>
+     492: 852e         	mv	a0, a1
+     494: 85b2         	mv	a1, a2
+     496: 00000317     	auipc	t1, 0x0
+     49a: 00030067     	jr	t1 <l2_execute+0x2c0>
+     49e: 852e         	mv	a0, a1
+     4a0: 85b2         	mv	a1, a2
+     4a2: 00000317     	auipc	t1, 0x0
+     4a6: 00030067     	jr	t1 <l2_execute+0x2cc>
+     4aa: 852e         	mv	a0, a1
+     4ac: 85b2         	mv	a1, a2
+     4ae: 00000317     	auipc	t1, 0x0
+     4b2: 00030067     	jr	t1 <l2_execute+0x2d8>
+     4b6: 852e         	mv	a0, a1
+     4b8: 85b2         	mv	a1, a2
+     4ba: 00000317     	auipc	t1, 0x0
+     4be: 00030067     	jr	t1 <l2_execute+0x2e4>
+     4c2: 852e         	mv	a0, a1
+     4c4: 85b2         	mv	a1, a2
+     4c6: 00000317     	auipc	t1, 0x0
+     4ca: 00030067     	jr	t1 <l2_execute+0x2f0>
+     4ce: 852e         	mv	a0, a1
+     4d0: 85b2         	mv	a1, a2
+     4d2: 8636         	mv	a2, a3
+     4d4: 00000317     	auipc	t1, 0x0
+     4d8: 00030067     	jr	t1 <l2_execute+0x2fe>
+     4dc: 852e         	mv	a0, a1
+     4de: 85b2         	mv	a1, a2
+     4e0: 00000317     	auipc	t1, 0x0
+     4e4: 00030067     	jr	t1 <l2_execute+0x30a>
+     4e8: 852e         	mv	a0, a1
+     4ea: 85b2         	mv	a1, a2
+     4ec: 00000317     	auipc	t1, 0x0
+     4f0: 00030067     	jr	t1 <l2_execute+0x316>
+     4f4: 852e         	mv	a0, a1
+     4f6: 85b2         	mv	a1, a2
+     4f8: 00000317     	auipc	t1, 0x0
+     4fc: 00030067     	jr	t1 <l2_execute+0x322>
+     500: 852e         	mv	a0, a1
+     502: 85b2         	mv	a1, a2
+     504: 00000317     	auipc	t1, 0x0
+     508: 00030067     	jr	t1 <l2_execute+0x32e>
+     50c: 852e         	mv	a0, a1
+     50e: 85b2         	mv	a1, a2
+     510: 00000317     	auipc	t1, 0x0
+     514: 00030067     	jr	t1 <l2_execute+0x33a>
+     518: 852e         	mv	a0, a1
+     51a: 85b2         	mv	a1, a2
+     51c: 00000317     	auipc	t1, 0x0
+     520: 00030067     	jr	t1 <l2_execute+0x346>
+     524: 852e         	mv	a0, a1
+     526: 85b2         	mv	a1, a2
+     528: 00000317     	auipc	t1, 0x0
+     52c: 00030067     	jr	t1 <l2_execute+0x352>
+     530: 852e         	mv	a0, a1
+     532: 85b2         	mv	a1, a2
+     534: 00000317     	auipc	t1, 0x0
+     538: 00030067     	jr	t1 <l2_execute+0x35e>
+     53c: 852e         	mv	a0, a1
+     53e: 85b2         	mv	a1, a2
+     540: 00000317     	auipc	t1, 0x0
+     544: 00030067     	jr	t1 <l2_execute+0x36a>
+     548: 852e         	mv	a0, a1
+     54a: 85b2         	mv	a1, a2
+     54c: 00000317     	auipc	t1, 0x0
+     550: 00030067     	jr	t1 <l2_execute+0x376>
+     554: 852e         	mv	a0, a1
+     556: 85b2         	mv	a1, a2
+     558: 8636         	mv	a2, a3
+     55a: 00000317     	auipc	t1, 0x0
+     55e: 00030067     	jr	t1 <l2_execute+0x384>
+     562: 4501         	li	a0, 0x0
+     564: 8082         	ret
+     566: 852e         	mv	a0, a1
+     568: 85b2         	mv	a1, a2
+     56a: 00000317     	auipc	t1, 0x0
+     56e: 00030067     	jr	t1 <l2_execute+0x394>
+     572: 852e         	mv	a0, a1
+     574: 85b2         	mv	a1, a2
+     576: 8636         	mv	a2, a3
+     578: 00000317     	auipc	t1, 0x0
+     57c: 00030067     	jr	t1 <l2_execute+0x3a2>
+
+00000580 <l2_qnt_mutation>:
+     580: f4b506fb     	xpulpnn.qnt.n	a3, a0, a1
+     584: c190         	sw	a2, 0x0(a1)
+     586: f4b5057b     	xpulpnn.qnt.n	a0, a0, a1
+     58a: 8d35         	xor	a0, a0, a3
+     58c: 8082         	ret
+
+0000058e <l2_live_acc>:
+     58e: 86aa         	mv	a3, a0
+     590: ecc586fb     	xpulpnn.sdotsp.n	a3, a1, a2
+     594: 8d35         	xor	a0, a0, a3
+     596: 8082         	ret

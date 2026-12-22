@@ -1,0 +1,4 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261221T-ca-integration-full-01\compiler\l2-codegen\direct_dotusp_sc_c.c:1:42: error: '__builtin_riscv_xfypnn_dotusp_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_dotusp_sc_c(void) { return __builtin_riscv_xfypnn_dotusp_sc_c(0,0); }
+      |                                          ^
+1 error generated.

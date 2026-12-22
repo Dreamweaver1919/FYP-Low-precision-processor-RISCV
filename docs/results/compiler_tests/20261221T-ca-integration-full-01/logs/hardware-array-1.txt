@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\project_in_process\final year project\FYP-compiler-adaptation-integration\compiler_adaptation\rtl_check.py", line 11, in <module>
+    from run_tests import resolve_sources
+  File "D:\project_in_process\final year project\FYP-compiler-adaptation-integration\verification\scripts\run_tests.py", line 10, in <module>
+    from build_sw import build
+  File "D:\project_in_process\final year project\FYP-compiler-adaptation-integration\verification\scripts\build_sw.py", line 10, in <module>
+    from model.isa import forms, encode
+ModuleNotFoundError: No module named 'model.isa'; 'model' is not a package

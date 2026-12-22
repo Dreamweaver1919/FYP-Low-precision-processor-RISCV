@@ -1,0 +1,8 @@
+test_case_coverage_and_faults (test_quant.QuantTests.test_case_coverage_and_faults) ... ok
+test_packed_rows_transpose_tails_and_guards (test_quant.QuantTests.test_packed_rows_transpose_tails_and_guards) ... ok
+test_rounding_clipping_and_full_int32_domain (test_quant.QuantTests.test_rounding_clipping_and_full_int32_domain) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.652s
+
+OK

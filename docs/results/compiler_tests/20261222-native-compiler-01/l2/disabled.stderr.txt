@@ -1,0 +1,369 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_add_n.c:1:36: error: '__builtin_riscv_xfypnn_add_n' needs target feature xfypnn,32bit
+    1 | unsigned test_add_n(void) { return __builtin_riscv_xfypnn_add_n(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_add_sc_n.c:1:39: error: '__builtin_riscv_xfypnn_add_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_add_sc_n(void) { return __builtin_riscv_xfypnn_add_sc_n(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_add_c.c:1:36: error: '__builtin_riscv_xfypnn_add_c' needs target feature xfypnn,32bit
+    1 | unsigned test_add_c(void) { return __builtin_riscv_xfypnn_add_c(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_add_sc_c.c:1:39: error: '__builtin_riscv_xfypnn_add_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_add_sc_c(void) { return __builtin_riscv_xfypnn_add_sc_c(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sub_n.c:1:36: error: '__builtin_riscv_xfypnn_sub_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sub_n(void) { return __builtin_riscv_xfypnn_sub_n(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sub_sc_n.c:1:39: error: '__builtin_riscv_xfypnn_sub_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sub_sc_n(void) { return __builtin_riscv_xfypnn_sub_sc_n(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sub_c.c:1:36: error: '__builtin_riscv_xfypnn_sub_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sub_c(void) { return __builtin_riscv_xfypnn_sub_c(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sub_sc_c.c:1:39: error: '__builtin_riscv_xfypnn_sub_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sub_sc_c(void) { return __builtin_riscv_xfypnn_sub_sc_c(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_avg_n.c:1:36: error: '__builtin_riscv_xfypnn_avg_n' needs target feature xfypnn,32bit
+    1 | unsigned test_avg_n(void) { return __builtin_riscv_xfypnn_avg_n(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_avg_sc_n.c:1:39: error: '__builtin_riscv_xfypnn_avg_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_avg_sc_n(void) { return __builtin_riscv_xfypnn_avg_sc_n(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_avg_c.c:1:36: error: '__builtin_riscv_xfypnn_avg_c' needs target feature xfypnn,32bit
+    1 | unsigned test_avg_c(void) { return __builtin_riscv_xfypnn_avg_c(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_avg_sc_c.c:1:39: error: '__builtin_riscv_xfypnn_avg_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_avg_sc_c(void) { return __builtin_riscv_xfypnn_avg_sc_c(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_avgu_n.c:1:37: error: '__builtin_riscv_xfypnn_avgu_n' needs target feature xfypnn,32bit
+    1 | unsigned test_avgu_n(void) { return __builtin_riscv_xfypnn_avgu_n(0,0); }
+      |                                     ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_avgu_sc_n.c:1:40: error: '__builtin_riscv_xfypnn_avgu_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_avgu_sc_n(void) { return __builtin_riscv_xfypnn_avgu_sc_n(0,0); }
+      |                                        ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_avgu_c.c:1:37: error: '__builtin_riscv_xfypnn_avgu_c' needs target feature xfypnn,32bit
+    1 | unsigned test_avgu_c(void) { return __builtin_riscv_xfypnn_avgu_c(0,0); }
+      |                                     ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_avgu_sc_c.c:1:40: error: '__builtin_riscv_xfypnn_avgu_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_avgu_sc_c(void) { return __builtin_riscv_xfypnn_avgu_sc_c(0,0); }
+      |                                        ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_min_n.c:1:36: error: '__builtin_riscv_xfypnn_min_n' needs target feature xfypnn,32bit
+    1 | unsigned test_min_n(void) { return __builtin_riscv_xfypnn_min_n(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_min_sc_n.c:1:39: error: '__builtin_riscv_xfypnn_min_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_min_sc_n(void) { return __builtin_riscv_xfypnn_min_sc_n(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_min_c.c:1:36: error: '__builtin_riscv_xfypnn_min_c' needs target feature xfypnn,32bit
+    1 | unsigned test_min_c(void) { return __builtin_riscv_xfypnn_min_c(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_min_sc_c.c:1:39: error: '__builtin_riscv_xfypnn_min_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_min_sc_c(void) { return __builtin_riscv_xfypnn_min_sc_c(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_minu_n.c:1:37: error: '__builtin_riscv_xfypnn_minu_n' needs target feature xfypnn,32bit
+    1 | unsigned test_minu_n(void) { return __builtin_riscv_xfypnn_minu_n(0,0); }
+      |                                     ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_minu_sc_n.c:1:40: error: '__builtin_riscv_xfypnn_minu_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_minu_sc_n(void) { return __builtin_riscv_xfypnn_minu_sc_n(0,0); }
+      |                                        ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_minu_c.c:1:37: error: '__builtin_riscv_xfypnn_minu_c' needs target feature xfypnn,32bit
+    1 | unsigned test_minu_c(void) { return __builtin_riscv_xfypnn_minu_c(0,0); }
+      |                                     ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_minu_sc_c.c:1:40: error: '__builtin_riscv_xfypnn_minu_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_minu_sc_c(void) { return __builtin_riscv_xfypnn_minu_sc_c(0,0); }
+      |                                        ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_max_n.c:1:36: error: '__builtin_riscv_xfypnn_max_n' needs target feature xfypnn,32bit
+    1 | unsigned test_max_n(void) { return __builtin_riscv_xfypnn_max_n(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_max_sc_n.c:1:39: error: '__builtin_riscv_xfypnn_max_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_max_sc_n(void) { return __builtin_riscv_xfypnn_max_sc_n(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_max_c.c:1:36: error: '__builtin_riscv_xfypnn_max_c' needs target feature xfypnn,32bit
+    1 | unsigned test_max_c(void) { return __builtin_riscv_xfypnn_max_c(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_max_sc_c.c:1:39: error: '__builtin_riscv_xfypnn_max_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_max_sc_c(void) { return __builtin_riscv_xfypnn_max_sc_c(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_maxu_n.c:1:37: error: '__builtin_riscv_xfypnn_maxu_n' needs target feature xfypnn,32bit
+    1 | unsigned test_maxu_n(void) { return __builtin_riscv_xfypnn_maxu_n(0,0); }
+      |                                     ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_maxu_sc_n.c:1:40: error: '__builtin_riscv_xfypnn_maxu_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_maxu_sc_n(void) { return __builtin_riscv_xfypnn_maxu_sc_n(0,0); }
+      |                                        ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_maxu_c.c:1:37: error: '__builtin_riscv_xfypnn_maxu_c' needs target feature xfypnn,32bit
+    1 | unsigned test_maxu_c(void) { return __builtin_riscv_xfypnn_maxu_c(0,0); }
+      |                                     ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_maxu_sc_c.c:1:40: error: '__builtin_riscv_xfypnn_maxu_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_maxu_sc_c(void) { return __builtin_riscv_xfypnn_maxu_sc_c(0,0); }
+      |                                        ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_srl_n.c:1:36: error: '__builtin_riscv_xfypnn_srl_n' needs target feature xfypnn,32bit
+    1 | unsigned test_srl_n(void) { return __builtin_riscv_xfypnn_srl_n(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_srl_sc_n.c:1:39: error: '__builtin_riscv_xfypnn_srl_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_srl_sc_n(void) { return __builtin_riscv_xfypnn_srl_sc_n(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_srl_c.c:1:36: error: '__builtin_riscv_xfypnn_srl_c' needs target feature xfypnn,32bit
+    1 | unsigned test_srl_c(void) { return __builtin_riscv_xfypnn_srl_c(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_srl_sc_c.c:1:39: error: '__builtin_riscv_xfypnn_srl_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_srl_sc_c(void) { return __builtin_riscv_xfypnn_srl_sc_c(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sra_n.c:1:36: error: '__builtin_riscv_xfypnn_sra_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sra_n(void) { return __builtin_riscv_xfypnn_sra_n(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sra_sc_n.c:1:39: error: '__builtin_riscv_xfypnn_sra_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sra_sc_n(void) { return __builtin_riscv_xfypnn_sra_sc_n(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sra_c.c:1:36: error: '__builtin_riscv_xfypnn_sra_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sra_c(void) { return __builtin_riscv_xfypnn_sra_c(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sra_sc_c.c:1:39: error: '__builtin_riscv_xfypnn_sra_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sra_sc_c(void) { return __builtin_riscv_xfypnn_sra_sc_c(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sll_n.c:1:36: error: '__builtin_riscv_xfypnn_sll_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sll_n(void) { return __builtin_riscv_xfypnn_sll_n(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sll_sc_n.c:1:39: error: '__builtin_riscv_xfypnn_sll_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sll_sc_n(void) { return __builtin_riscv_xfypnn_sll_sc_n(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sll_c.c:1:36: error: '__builtin_riscv_xfypnn_sll_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sll_c(void) { return __builtin_riscv_xfypnn_sll_c(0,0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sll_sc_c.c:1:39: error: '__builtin_riscv_xfypnn_sll_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sll_sc_c(void) { return __builtin_riscv_xfypnn_sll_sc_c(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_abs_n.c:1:36: error: '__builtin_riscv_xfypnn_abs_n' needs target feature xfypnn,32bit
+    1 | unsigned test_abs_n(void) { return __builtin_riscv_xfypnn_abs_n(0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_abs_c.c:1:36: error: '__builtin_riscv_xfypnn_abs_c' needs target feature xfypnn,32bit
+    1 | unsigned test_abs_c(void) { return __builtin_riscv_xfypnn_abs_c(0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotup_n.c:1:38: error: '__builtin_riscv_xfypnn_dotup_n' needs target feature xfypnn,32bit
+    1 | unsigned test_dotup_n(void) { return __builtin_riscv_xfypnn_dotup_n(0,0); }
+      |                                      ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotup_sc_n.c:1:41: error: '__builtin_riscv_xfypnn_dotup_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_dotup_sc_n(void) { return __builtin_riscv_xfypnn_dotup_sc_n(0,0); }
+      |                                         ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotup_c.c:1:38: error: '__builtin_riscv_xfypnn_dotup_c' needs target feature xfypnn,32bit
+    1 | unsigned test_dotup_c(void) { return __builtin_riscv_xfypnn_dotup_c(0,0); }
+      |                                      ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotup_sc_c.c:1:41: error: '__builtin_riscv_xfypnn_dotup_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_dotup_sc_c(void) { return __builtin_riscv_xfypnn_dotup_sc_c(0,0); }
+      |                                         ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotusp_n.c:1:39: error: '__builtin_riscv_xfypnn_dotusp_n' needs target feature xfypnn,32bit
+    1 | unsigned test_dotusp_n(void) { return __builtin_riscv_xfypnn_dotusp_n(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotusp_sc_n.c:1:42: error: '__builtin_riscv_xfypnn_dotusp_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_dotusp_sc_n(void) { return __builtin_riscv_xfypnn_dotusp_sc_n(0,0); }
+      |                                          ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotusp_c.c:1:39: error: '__builtin_riscv_xfypnn_dotusp_c' needs target feature xfypnn,32bit
+    1 | unsigned test_dotusp_c(void) { return __builtin_riscv_xfypnn_dotusp_c(0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotusp_sc_c.c:1:42: error: '__builtin_riscv_xfypnn_dotusp_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_dotusp_sc_c(void) { return __builtin_riscv_xfypnn_dotusp_sc_c(0,0); }
+      |                                          ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotsp_n.c:1:38: error: '__builtin_riscv_xfypnn_dotsp_n' needs target feature xfypnn,32bit
+    1 | unsigned test_dotsp_n(void) { return __builtin_riscv_xfypnn_dotsp_n(0,0); }
+      |                                      ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotsp_sc_n.c:1:41: error: '__builtin_riscv_xfypnn_dotsp_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_dotsp_sc_n(void) { return __builtin_riscv_xfypnn_dotsp_sc_n(0,0); }
+      |                                         ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotsp_c.c:1:38: error: '__builtin_riscv_xfypnn_dotsp_c' needs target feature xfypnn,32bit
+    1 | unsigned test_dotsp_c(void) { return __builtin_riscv_xfypnn_dotsp_c(0,0); }
+      |                                      ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotsp_sc_c.c:1:41: error: '__builtin_riscv_xfypnn_dotsp_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_dotsp_sc_c(void) { return __builtin_riscv_xfypnn_dotsp_sc_c(0,0); }
+      |                                         ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotup_n.c:1:39: error: '__builtin_riscv_xfypnn_sdotup_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotup_n(void) { return __builtin_riscv_xfypnn_sdotup_n(0,0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotup_sc_n.c:1:42: error: '__builtin_riscv_xfypnn_sdotup_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotup_sc_n(void) { return __builtin_riscv_xfypnn_sdotup_sc_n(0,0,0); }
+      |                                          ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotup_c.c:1:39: error: '__builtin_riscv_xfypnn_sdotup_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotup_c(void) { return __builtin_riscv_xfypnn_sdotup_c(0,0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotup_sc_c.c:1:42: error: '__builtin_riscv_xfypnn_sdotup_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotup_sc_c(void) { return __builtin_riscv_xfypnn_sdotup_sc_c(0,0,0); }
+      |                                          ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotusp_n.c:1:40: error: '__builtin_riscv_xfypnn_sdotusp_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotusp_n(void) { return __builtin_riscv_xfypnn_sdotusp_n(0,0,0); }
+      |                                        ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotusp_sc_n.c:1:43: error: '__builtin_riscv_xfypnn_sdotusp_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotusp_sc_n(void) { return __builtin_riscv_xfypnn_sdotusp_sc_n(0,0,0); }
+      |                                           ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotusp_c.c:1:40: error: '__builtin_riscv_xfypnn_sdotusp_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotusp_c(void) { return __builtin_riscv_xfypnn_sdotusp_c(0,0,0); }
+      |                                        ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotusp_sc_c.c:1:43: error: '__builtin_riscv_xfypnn_sdotusp_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotusp_sc_c(void) { return __builtin_riscv_xfypnn_sdotusp_sc_c(0,0,0); }
+      |                                           ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotsp_n.c:1:39: error: '__builtin_riscv_xfypnn_sdotsp_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotsp_n(void) { return __builtin_riscv_xfypnn_sdotsp_n(0,0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotsp_sc_n.c:1:42: error: '__builtin_riscv_xfypnn_sdotsp_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotsp_sc_n(void) { return __builtin_riscv_xfypnn_sdotsp_sc_n(0,0,0); }
+      |                                          ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotsp_c.c:1:39: error: '__builtin_riscv_xfypnn_sdotsp_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotsp_c(void) { return __builtin_riscv_xfypnn_sdotsp_c(0,0,0); }
+      |                                       ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotsp_sc_c.c:1:42: error: '__builtin_riscv_xfypnn_sdotsp_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotsp_sc_c(void) { return __builtin_riscv_xfypnn_sdotsp_sc_c(0,0,0); }
+      |                                          ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_qnt_n.c:1:36: error: '__builtin_riscv_xfypnn_qnt_n' needs target feature xfypnn,32bit
+    1 | unsigned test_qnt_n(void) { return __builtin_riscv_xfypnn_qnt_n(0,(const int *)0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_qnt_c.c:1:36: error: '__builtin_riscv_xfypnn_qnt_c' needs target feature xfypnn,32bit
+    1 | unsigned test_qnt_c(void) { return __builtin_riscv_xfypnn_qnt_c(0,(const int *)0); }
+      |                                    ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotsp_b.c:1:38: error: '__builtin_riscv_xfypnn_dotsp_b' needs target feature xfypnn,32bit
+    1 | unsigned test_dotsp_b(void) { return __builtin_riscv_xfypnn_dotsp_b(0,0); }
+      |                                      ^
+1 error generated.
+
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_sdotsp_b.c:1:39: error: '__builtin_riscv_xfypnn_sdotsp_b' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotsp_b(void) { return __builtin_riscv_xfypnn_sdotsp_b(0,0,0); }
+      |                                       ^
+1 error generated.

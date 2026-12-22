@@ -1,0 +1,235 @@
+
+Discarded input sections
+
+ .llvm_addrsig  0x00000000        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\wrappers.o
+ .llvm_addrsig  0x00000000        0x8 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\suite.o
+ .llvm_addrsig  0x00000000        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\kernels.o
+ .llvm_addrsig  0x00000000        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\runtime.o
+ .llvm_addrsig  0x00000000        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\scalar.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+IMEM             0x00000000         0x00010000         xr
+DMEM             0x10000000         0x00010000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+LOAD C:\Users\CEG\AppData\Local\Temp\ccWMd9E0.o
+LOAD D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\wrappers.o
+LOAD D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\suite.o
+LOAD D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\kernels.o
+LOAD D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\runtime.o
+LOAD D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\scalar.o
+LOAD C:/Users/CEG/AppData/Local/xPacks/riscv-none-elf-gcc/xpack-riscv-none-elf-gcc-15.2.0-1/bin/../lib/gcc/riscv-none-elf/15.2.0/rv32imc/ilp32\libgcc.a
+
+.vectors        0x00000100       0x80
+ *(.vectors)
+ .vectors       0x00000100       0x80 C:\Users\CEG\AppData\Local\Temp\ccWMd9E0.o
+
+.init           0x00000200       0x66
+ *(.text.start)
+ .text.start    0x00000200       0x66 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+                0x00000200                _start
+
+.debug          0x00000400        0x4
+ *(.debug.entry)
+ .debug.entry   0x00000400        0x4 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+
+.debug_exception
+                0x00000480        0x4
+ *(.debug.exception)
+ .debug.exception
+                0x00000480        0x4 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+
+.text           0x00000800     0x2a4e
+ *(.text .text.*)
+ .text          0x00000800        0x0 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+ .text          0x00000800       0x30 C:\Users\CEG\AppData\Local\Temp\ccWMd9E0.o
+                0x00000800                debug_entry
+                0x00000804                trap_fail
+ .text          0x00000830      0x632 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\wrappers.o
+                0x00000830                wrap_add_n
+                0x00000836                wrap_add_sc_n
+                0x0000083c                wrap_add_c
+                0x00000842                wrap_add_sc_c
+                0x00000848                wrap_sub_n
+                0x0000084e                wrap_sub_sc_n
+                0x00000854                wrap_sub_c
+                0x0000085a                wrap_sub_sc_c
+                0x00000860                wrap_avg_n
+                0x00000866                wrap_avg_sc_n
+                0x0000086c                wrap_avg_c
+                0x00000872                wrap_avg_sc_c
+                0x00000878                wrap_avgu_n
+                0x0000087e                wrap_avgu_sc_n
+                0x00000884                wrap_avgu_c
+                0x0000088a                wrap_avgu_sc_c
+                0x00000890                wrap_min_n
+                0x00000896                wrap_min_sc_n
+                0x0000089c                wrap_min_c
+                0x000008a2                wrap_min_sc_c
+                0x000008a8                wrap_minu_n
+                0x000008ae                wrap_minu_sc_n
+                0x000008b4                wrap_minu_c
+                0x000008ba                wrap_minu_sc_c
+                0x000008c0                wrap_max_n
+                0x000008c6                wrap_max_sc_n
+                0x000008cc                wrap_max_c
+                0x000008d2                wrap_max_sc_c
+                0x000008d8                wrap_maxu_n
+                0x000008de                wrap_maxu_sc_n
+                0x000008e4                wrap_maxu_c
+                0x000008ea                wrap_maxu_sc_c
+                0x000008f0                wrap_srl_n
+                0x000008f6                wrap_srl_sc_n
+                0x000008fc                wrap_srl_c
+                0x00000902                wrap_srl_sc_c
+                0x00000908                wrap_sra_n
+                0x0000090e                wrap_sra_sc_n
+                0x00000914                wrap_sra_c
+                0x0000091a                wrap_sra_sc_c
+                0x00000920                wrap_sll_n
+                0x00000926                wrap_sll_sc_n
+                0x0000092c                wrap_sll_c
+                0x00000932                wrap_sll_sc_c
+                0x00000938                wrap_abs_n
+                0x0000093e                wrap_abs_c
+                0x00000944                wrap_dotup_n
+                0x0000094a                wrap_dotup_sc_n
+                0x00000950                wrap_dotup_c
+                0x00000956                wrap_dotup_sc_c
+                0x0000095c                wrap_dotusp_n
+                0x00000962                wrap_dotusp_sc_n
+                0x00000968                wrap_dotusp_c
+                0x0000096e                wrap_dotusp_sc_c
+                0x00000974                wrap_dotsp_n
+                0x0000097a                wrap_dotsp_sc_n
+                0x00000980                wrap_dotsp_c
+                0x00000986                wrap_dotsp_sc_c
+                0x0000098c                wrap_sdotup_n
+                0x00000994                wrap_sdotup_sc_n
+                0x0000099c                wrap_sdotup_c
+                0x000009a4                wrap_sdotup_sc_c
+                0x000009ac                wrap_sdotusp_n
+                0x000009b4                wrap_sdotusp_sc_n
+                0x000009bc                wrap_sdotusp_c
+                0x000009c4                wrap_sdotusp_sc_c
+                0x000009cc                wrap_sdotsp_n
+                0x000009d4                wrap_sdotsp_sc_n
+                0x000009dc                wrap_sdotsp_c
+                0x000009e4                wrap_sdotsp_sc_c
+                0x000009ec                wrap_qnt_n
+                0x000009f2                wrap_qnt_c
+                0x000009f8                wrap_dotsp_b
+                0x000009fe                wrap_sdotsp_b
+                0x00000a06                l2_execute
+                0x00000e4a                l2_qnt_mutation
+                0x00000e58                l2_live_acc
+ .text          0x00000e62     0x1858 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\suite.o
+                0x00000e62                main
+ .text          0x000026ba      0x512 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\kernels.o
+                0x000026ba                fyp_nn_pack
+                0x0000277c                fyp_nn_unpack
+                0x00002802                fyp_nn_dot_packed
+                0x000028d0                fyp_nn_dot_prepare
+                0x000029e4                fyp_nn_gemm_packed
+                0x00002aee                fyp_nn_requantize
+ .text          0x00002bcc       0x2a D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\runtime.o
+                0x00002bcc                memset
+                0x00002bde                memcpy
+ .text          0x00002bf6      0x658 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\scalar.o
+                0x00002bf6                scalar_pack
+                0x00002cb8                scalar_unpack
+                0x00002d3e                scalar_dot_packed
+                0x00002f42                scalar_dot_prepare
+                0x00003066                scalar_gemm_packed
+                0x00003170                scalar_requantize
+
+.rodata         0x00003250     0x79b0
+ *(.rodata .rodata.*)
+ .rodata        0x00003250      0x128 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\wrappers.o
+ .rodata        0x00003378     0x7868 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\suite.o
+ .rodata.str4.4
+                0x0000abe0       0x20 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\suite.o
+
+.rela.dyn       0x0000ac00        0x0
+ .rela.text.start
+                0x0000ac00        0x0 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+ .rela.debug.entry
+                0x0000ac00        0x0 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+ .rela.debug.exception
+                0x0000ac00        0x0 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+ .rela.text     0x0000ac00        0x0 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+ .rela.vectors  0x0000ac00        0x0 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+
+.signature      0x10000000     0x1dbc
+                0x10000000                        signature_start = .
+ *(.signature)
+ .signature     0x10000000     0x1dbc D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\suite.o
+                0x10000000                signature
+                0x10001dbc                        signature_end = .
+
+.data           0x10001dbc        0x0
+ *(.data .data.*)
+ .data          0x10001dbc        0x0 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+ .data          0x10001dbc        0x0 C:\Users\CEG\AppData\Local\Temp\ccWMd9E0.o
+ *(.sdata .sdata.*)
+
+.bss            0x10001dc0     0x380c
+                0x10001dc0                        __bss_start = .
+ *(.bss .bss.* COMMON)
+ .bss           0x10001dc0        0x0 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+ .bss           0x10001dc0        0x0 C:\Users\CEG\AppData\Local\Temp\ccWMd9E0.o
+ .bss           0x10001dc0     0x380c D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\suite.o
+ *(.sbss .sbss.*)
+                0x100055cc                        __bss_end = .
+                0x1000fff0                        __stack_top = 0x1000fff0
+                0x00000001                        ASSERT ((__bss_end <= 0x1000f000), data overlaps reserved stack)
+                0x00000001                        ASSERT ((SIZEOF (.init) <= 0x200), startup overlaps debug entry)
+                0x00000001                        ASSERT ((SIZEOF (.vectors) <= 0x100), vectors overlap startup)
+OUTPUT(D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\test.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x4d
+ .riscv.attributes
+                0x00000000       0x41 C:\Users\CEG\AppData\Local\Temp\ccQdVa1G.o
+ .riscv.attributes
+                0x00000041       0x41 C:\Users\CEG\AppData\Local\Temp\ccWMd9E0.o
+ .riscv.attributes
+                0x00000082       0x49 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\wrappers.o
+ .riscv.attributes
+                0x000000cb       0x49 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\suite.o
+ .riscv.attributes
+                0x00000114       0x49 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\kernels.o
+ .riscv.attributes
+                0x0000015d       0x49 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\runtime.o
+ .riscv.attributes
+                0x000001a6       0x49 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\scalar.o
+
+.comment        0x00000000       0x1e
+ .comment       0x00000000       0x1e D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\wrappers.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\suite.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\kernels.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\runtime.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\scalar.o
+                                 0x1f (size before relaxing)
+
+.note.GNU-stack
+                0x00000000        0x0
+ .note.GNU-stack
+                0x00000000        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\wrappers.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\suite.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\kernels.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\runtime.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-system-02\l2-firmware\scalar.o

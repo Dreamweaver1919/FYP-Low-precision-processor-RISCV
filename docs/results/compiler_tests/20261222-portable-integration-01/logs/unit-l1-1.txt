@@ -1,0 +1,11 @@
+test_archive_selection (test_l1.L1Helpers.test_archive_selection) ... ok
+test_frozen_forms_and_hand_checked_encoding (test_l1.L1Helpers.test_frozen_forms_and_hand_checked_encoding) ... ok
+test_generator_is_reproducible_and_models_accumulator_memory (test_l1.L1Helpers.test_generator_is_reproducible_and_models_accumulator_memory) ... ok
+test_real_frozen_elf_and_invalid_header (test_l1.L1Helpers.test_real_frozen_elf_and_invalid_header) ... ok
+test_register_matrix_covers_every_field (test_l1.L1Helpers.test_register_matrix_covers_every_field) ... ok
+test_register_spelling_and_disassembler_lines (test_l1.L1Helpers.test_register_spelling_and_disassembler_lines) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.071s
+
+OK

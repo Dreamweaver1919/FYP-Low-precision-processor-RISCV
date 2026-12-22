@@ -1,0 +1,891 @@
+{
+  "source_commit": "f6471b1740064b2d18dc35f35b2eb87615e53249",
+  "hardware_base": "7c75c86bce7bf73606dce3cd04f879b07517d89c",
+  "source_repository": "YinJiang6626/FYP-Low-precision-processor-RISCV-SF",
+  "imports": [
+    {
+      "source": "compiler/l1/build.py",
+      "destination": "compiler_adaptation/compiler/l1/build.py",
+      "sha256": "4a7c7ad4e1541615f0599e0ee8ca28fc1a8d6cb452e639bf5bdf4b6957a5b67f"
+    },
+    {
+      "source": "compiler/l1/build_smoke.py",
+      "destination": "compiler_adaptation/compiler/l1/build_smoke.py",
+      "sha256": "c3600c5bdc160797b23a9dff5ce931e436fed2db38dbb90946172518c43a0a8c"
+    },
+    {
+      "source": "compiler/l1/examples/sdot.c",
+      "destination": "compiler_adaptation/compiler/l1/examples/sdot.c",
+      "sha256": "6c8be3cbd3e14abc1e3e1ba28578213f10a45c756c0dcafbf981038c2a0cfc1b"
+    },
+    {
+      "source": "compiler/l1/examples/sdot.s",
+      "destination": "compiler_adaptation/compiler/l1/examples/sdot.s",
+      "sha256": "52c0a733f67d045b1df7f1ce78893e949b69f8bd1735727a1eb7cf50997a155d"
+    },
+    {
+      "source": "compiler/l1/fetch_source.py",
+      "destination": "compiler_adaptation/compiler/l1/fetch_source.py",
+      "sha256": "11f5d3d9e9397987cd64d6484e91313b6e42d01318648637cb3714336a46b14e"
+    },
+    {
+      "source": "compiler/l1/generate.py",
+      "destination": "compiler_adaptation/compiler/l1/generate.py",
+      "sha256": "f1f984b9ed4810852449f04bd41c43f67517d1284344edbb38746aeb91c3b369"
+    },
+    {
+      "source": "compiler/l1/llvm-overlay/llvm/lib/Target/RISCV/RISCVInstrInfoXfypnn.td",
+      "destination": "compiler_adaptation/compiler/l1/llvm-overlay/llvm/lib/Target/RISCV/RISCVInstrInfoXfypnn.td",
+      "sha256": "720dc26d0aa3e30060d9cf24805f58b1b1983c667c0db217fb74eb968a9ecc56"
+    },
+    {
+      "source": "compiler/l1/llvm-overlay/llvm/test/MC/RISCV/xfypnn-invalid.s",
+      "destination": "compiler_adaptation/compiler/l1/llvm-overlay/llvm/test/MC/RISCV/xfypnn-invalid.s",
+      "sha256": "0a8799a18625251ff35227b5aa6db2be629159f126f072335b4fd870396fa2aa"
+    },
+    {
+      "source": "compiler/l1/llvm-overlay/llvm/test/MC/RISCV/xfypnn-valid.s",
+      "destination": "compiler_adaptation/compiler/l1/llvm-overlay/llvm/test/MC/RISCV/xfypnn-valid.s",
+      "sha256": "5f79ce6caf0c690be90d6e13c2b5c9f01f3b1024b5fd2967304b4896d0f6e16f"
+    },
+    {
+      "source": "compiler/l1/llvm.lock.json",
+      "destination": "compiler_adaptation/compiler/l1/llvm.lock.json",
+      "sha256": "64624cb705b2cdb4aa331d526ced2939c51fcd33a76affc4bec67ac605fce985"
+    },
+    {
+      "source": "compiler/l1/patches/0001-riscv-xfypnn-l1.patch",
+      "destination": "compiler_adaptation/compiler/l1/patches/0001-riscv-xfypnn-l1.patch",
+      "sha256": "6186f915f3afc3c5848d16217d18574619c6d7e1f2fe85845f8b41a7d75f0eaa"
+    },
+    {
+      "source": "compiler/l1/prepare.py",
+      "destination": "compiler_adaptation/compiler/l1/prepare.py",
+      "sha256": "61c0da74cd8a54eb61c0c85fda0356605c2c933759e12525a147d7013fe5287d"
+    },
+    {
+      "source": "compiler/l1/run_tests.py",
+      "destination": "compiler_adaptation/compiler/l1/run_tests.py",
+      "sha256": "cc986ab87f99ba3a192cb66277861896d64988e9d4bba742094b252f98bf35a2"
+    },
+    {
+      "source": "compiler/l1/test_l1.py",
+      "destination": "compiler_adaptation/compiler/l1/test_l1.py",
+      "sha256": "44007fc879fbe97037859c079a506194ae49ef662d76e4b4725000644e97a969"
+    },
+    {
+      "source": "compiler/l1/tests/disabled.test",
+      "destination": "compiler_adaptation/compiler/l1/tests/disabled.test",
+      "sha256": "0aca3c1e79321d9d387f57f9dea0c1e758dcbd328075402cfef7a10934e7cc1b"
+    },
+    {
+      "source": "compiler/l1/tests/encoding.test",
+      "destination": "compiler_adaptation/compiler/l1/tests/encoding.test",
+      "sha256": "ef663cdb1c9e227b8d73c0fa5247033c23260844bfea6e1e35d622469ee7f197"
+    },
+    {
+      "source": "compiler/l1/tests/invalid.test",
+      "destination": "compiler_adaptation/compiler/l1/tests/invalid.test",
+      "sha256": "b2e4fee4e0b0d3f73f3899b7dac1e21b0cef802458f85898c9f959b637aeaafd"
+    },
+    {
+      "source": "compiler/l1/tests/lit.cfg.py",
+      "destination": "compiler_adaptation/compiler/l1/tests/lit.cfg.py",
+      "sha256": "049c115c0e9cce19c7297617e21ea29dcd98e6006b1a5944d5e248a3492ea283"
+    },
+    {
+      "source": "compiler/l1/tests/rv64.test",
+      "destination": "compiler_adaptation/compiler/l1/tests/rv64.test",
+      "sha256": "8ae27d3b22da570d3b8799af775f4b12e549f6c66e653afef3873fc21a689789"
+    },
+    {
+      "source": "compiler/l2/build.py",
+      "destination": "compiler_adaptation/compiler/l2/build.py",
+      "sha256": "001b7675f27a4dc186da83c6a2085590e2807e143ad20302c1c9cd568a56dc1e"
+    },
+    {
+      "source": "compiler/l2/build_target.py",
+      "destination": "compiler_adaptation/compiler/l2/build_target.py",
+      "sha256": "f43a0f2b9af3d09b666dcb550b0bc5776350ef3ac7c3b9e0266da6490746ad3b"
+    },
+    {
+      "source": "compiler/l2/check_patch.py",
+      "destination": "compiler_adaptation/compiler/l2/check_patch.py",
+      "sha256": "4d56e48595913ac0a636c74288f281853d659f8768f10911dfceeade28a1ff05"
+    },
+    {
+      "source": "compiler/l2/elf.py",
+      "destination": "compiler_adaptation/compiler/l2/elf.py",
+      "sha256": "7743e25a2cfec26fe7737b60ca56cf73c00aa015b5f30e584966b951c7f9e65d"
+    },
+    {
+      "source": "compiler/l2/fetch_source.py",
+      "destination": "compiler_adaptation/compiler/l2/fetch_source.py",
+      "sha256": "4e03d109c4605d78598fe8394b5f69e4a8f6ad3ea331a1ac5d5a094df9cae0b9"
+    },
+    {
+      "source": "compiler/l2/fixtures.py",
+      "destination": "compiler_adaptation/compiler/l2/fixtures.py",
+      "sha256": "0027fb76a54309d586afd3e40a524c12698462497565bdfe0fc1336768c236d1"
+    },
+    {
+      "source": "compiler/l2/generate.py",
+      "destination": "compiler_adaptation/compiler/l2/generate.py",
+      "sha256": "45db326cd46f68aabbd712c001912914aa204208cf3c7354dcc70989c0f41be1"
+    },
+    {
+      "source": "compiler/l2/include/fyp_nn.h",
+      "destination": "compiler_adaptation/compiler/l2/include/fyp_nn.h",
+      "sha256": "6ec9da1aff0091c21714436e3d2f63745a4cf5ac5563b019211231c245e534d0"
+    },
+    {
+      "source": "compiler/l2/include/fyp_nn_kernels.h",
+      "destination": "compiler_adaptation/compiler/l2/include/fyp_nn_kernels.h",
+      "sha256": "1d80854efb92d7f65cab94460cdd6f54957d35938bb90d20d620c3db91760e15"
+    },
+    {
+      "source": "compiler/l2/include/fyp_nn_scalar.h",
+      "destination": "compiler_adaptation/compiler/l2/include/fyp_nn_scalar.h",
+      "sha256": "1bdd70ee4edcf390b4a6cdff9da3d986cfb5c66c478ae53d2abc55da48fe3e82"
+    },
+    {
+      "source": "compiler/l2/kernels.c",
+      "destination": "compiler_adaptation/compiler/l2/kernels.c",
+      "sha256": "e3b7ec8adbcacff94c25e02d0f6b0bfe2857b6401048e9777c1899ae167c08f6"
+    },
+    {
+      "source": "compiler/l2/llvm-overlay/clang/include/clang/Basic/BuiltinsRISCVXfypnn.td",
+      "destination": "compiler_adaptation/compiler/l2/llvm-overlay/clang/include/clang/Basic/BuiltinsRISCVXfypnn.td",
+      "sha256": "64192eeb4c7ecb2502367dcda3bff63a1ab06fb7c48f79e947c7898cba02efd6"
+    },
+    {
+      "source": "compiler/l2/llvm-overlay/llvm/include/llvm/IR/IntrinsicsRISCVXfypnn.td",
+      "destination": "compiler_adaptation/compiler/l2/llvm-overlay/llvm/include/llvm/IR/IntrinsicsRISCVXfypnn.td",
+      "sha256": "a11baea55e3581704cf5d72742c7f1a78e4d2cc5c2f922b4316e704c12ff0b01"
+    },
+    {
+      "source": "compiler/l2/llvm.lock.json",
+      "destination": "compiler_adaptation/compiler/l2/llvm.lock.json",
+      "sha256": "64624cb705b2cdb4aa331d526ced2939c51fcd33a76affc4bec67ac605fce985"
+    },
+    {
+      "source": "compiler/l2/patches/0002-riscv-xfypnn-l2.patch",
+      "destination": "compiler_adaptation/compiler/l2/patches/0002-riscv-xfypnn-l2.patch",
+      "sha256": "fe1edf9ffd53c59acdc59827389f5fa4978ce9360552927e1a2558ab910369ff"
+    },
+    {
+      "source": "compiler/l2/prepare.py",
+      "destination": "compiler_adaptation/compiler/l2/prepare.py",
+      "sha256": "a4a7073ea77f671694280003464523a142f81c0fc67307c3ae3ddd626eb1cb7a"
+    },
+    {
+      "source": "compiler/l2/run_host.py",
+      "destination": "compiler_adaptation/compiler/l2/run_host.py",
+      "sha256": "7e2c8b41c29cfb0aa581a0295516a2b2f11a467db26b38620a42b924fcbfb5a4"
+    },
+    {
+      "source": "compiler/l2/run_tests.py",
+      "destination": "compiler_adaptation/compiler/l2/run_tests.py",
+      "sha256": "d3f3e68bffbcb598b647e44841d3ca473b9011f267d061223601a2696422658a"
+    },
+    {
+      "source": "compiler/l2/runtime.c",
+      "destination": "compiler_adaptation/compiler/l2/runtime.c",
+      "sha256": "0a4f13118a889fea00f702c104588d2399ab5da163b5ed2c7000f82b80d458ae"
+    },
+    {
+      "source": "compiler/l2/suite.c",
+      "destination": "compiler_adaptation/compiler/l2/suite.c",
+      "sha256": "f8b372203abd4c3e1488a2499fbb2f2e3e9d5b6dd4d8e6eb50626db406db6c11"
+    },
+    {
+      "source": "compiler/l2/test_l2.py",
+      "destination": "compiler_adaptation/compiler/l2/test_l2.py",
+      "sha256": "a6c684879d1dd706ff42d2a9700b407927b14ec3e9bfb0524284c72766fdcd14"
+    },
+    {
+      "source": "compiler/l2/tests/codegen.ll",
+      "destination": "compiler_adaptation/compiler/l2/tests/codegen.ll",
+      "sha256": "ec56483e1f7728248e9a48be7dba83c9f649ccb4ac41d83b6d434854cc3ca84a"
+    },
+    {
+      "source": "compiler/l2/tests/feature.c",
+      "destination": "compiler_adaptation/compiler/l2/tests/feature.c",
+      "sha256": "26537f15dc9eeaa13fbdaa00babdbe688663a467afbd7ca6ae3ce30664913df1"
+    },
+    {
+      "source": "compiler/l2/tests/intrinsics.c",
+      "destination": "compiler_adaptation/compiler/l2/tests/intrinsics.c",
+      "sha256": "62fc0c815ae8f48a84c2dcbd87744b73d887b7238445b5263715a016ecf7e7a1"
+    },
+    {
+      "source": "compiler/l2/tests/lit.cfg.py",
+      "destination": "compiler_adaptation/compiler/l2/tests/lit.cfg.py",
+      "sha256": "77b157dc735b0abea28ee18e7b509064ef0770602fedb27cf3721fc2fc2bd933"
+    },
+    {
+      "source": "fpga_eval/analyze.py",
+      "destination": "compiler_adaptation/fpga_eval/analyze.py",
+      "sha256": "dbf0ef08808c019ebf654f7f79306d274b8a588319de14bc004245e9b70cb3e1"
+    },
+    {
+      "source": "fpga_eval/audit.py",
+      "destination": "compiler_adaptation/fpga_eval/audit.py",
+      "sha256": "fa176b67439008d1626fbd75a1f5936e87de297ba4080e3830e63cd76eeec875"
+    },
+    {
+      "source": "fpga_eval/build_board.py",
+      "destination": "compiler_adaptation/fpga_eval/build_board.py",
+      "sha256": "d7138415b5a2434a4756db359ad7739aab18b13a6594a5ad97498ef8535d2d2c"
+    },
+    {
+      "source": "fpga_eval/build_sw.py",
+      "destination": "compiler_adaptation/fpga_eval/build_sw.py",
+      "sha256": "82946449b0d92edb1368931b69ed5781f4c8ecc6f0d27cb3839ffe80ea9496cf"
+    },
+    {
+      "source": "fpga_eval/campaign.py",
+      "destination": "compiler_adaptation/fpga_eval/campaign.py",
+      "sha256": "46f1db8f1e332a7f71d47a3f13d8bbc1808e9598e7728b6f8c06c0fe2a10f078"
+    },
+    {
+      "source": "fpga_eval/common.py",
+      "destination": "compiler_adaptation/fpga_eval/common.py",
+      "sha256": "e415d43ed65e00f63775ad9761e9ba9b70de2293b01105bf27db198526579e1c"
+    },
+    {
+      "source": "fpga_eval/doctor.py",
+      "destination": "compiler_adaptation/fpga_eval/doctor.py",
+      "sha256": "fe8bd5f3c4928c391ab7f56d11c99498a6e10926c5d3c033a723ac481c6bcd5c"
+    },
+    {
+      "source": "fpga_eval/generate.py",
+      "destination": "compiler_adaptation/fpga_eval/generate.py",
+      "sha256": "1651bb91094d7742869ecf81fa3e6311373f426d960c562bb51f36ee4ea07b58"
+    },
+    {
+      "source": "fpga_eval/implementation.py",
+      "destination": "compiler_adaptation/fpga_eval/implementation.py",
+      "sha256": "ac5b37bc54bb1c19e751ffcb55eb2169f24eb4079b622eef6441c0121b8cade9"
+    },
+    {
+      "source": "fpga_eval/model.py",
+      "destination": "compiler_adaptation/fpga_eval/model.py",
+      "sha256": "b09c813564a073b7a41eb889dd8abb839e95069bb12655c5b4295655dd42eea6"
+    },
+    {
+      "source": "fpga_eval/plot.py",
+      "destination": "compiler_adaptation/fpga_eval/plot.py",
+      "sha256": "da8f57566484c5b5164c8940611701e10430a97aaee909d0604f07f7c929803d"
+    },
+    {
+      "source": "fpga_eval/power.py",
+      "destination": "compiler_adaptation/fpga_eval/power.py",
+      "sha256": "5f88a415f05ed33c7f93a14a9ff48e55d852fcdd148f9b83aa7010dc5bd53732"
+    },
+    {
+      "source": "fpga_eval/publish.py",
+      "destination": "compiler_adaptation/fpga_eval/publish.py",
+      "sha256": "716f7d432233b5c7ae50d83ecf46b3dbbfb222870ea64aa436a1576e2a60994e"
+    },
+    {
+      "source": "fpga_eval/regress_rtl.py",
+      "destination": "compiler_adaptation/fpga_eval/regress_rtl.py",
+      "sha256": "e1b5667da2a4bd18721fd8e2c2ef6d489178c14a507320c305ffff60778b1629"
+    },
+    {
+      "source": "fpga_eval/requirements-plots-lock.txt",
+      "destination": "compiler_adaptation/fpga_eval/requirements-plots-lock.txt",
+      "sha256": "e23427fbe2fff936248c2b0ee5bd067e0184efd8aaeab674afe0d3ee613c0263"
+    },
+    {
+      "source": "fpga_eval/requirements-plots.txt",
+      "destination": "compiler_adaptation/fpga_eval/requirements-plots.txt",
+      "sha256": "12a0a7bc6e1b1254c2f593a250e6ccff4dbd3cf0b27d6819696a9db86f4e530d"
+    },
+    {
+      "source": "fpga_eval/results.py",
+      "destination": "compiler_adaptation/fpga_eval/results.py",
+      "sha256": "2e544bef791c1059f6f1f7188007faf441e12ac561fde943a97a92b94de9f457"
+    },
+    {
+      "source": "fpga_eval/rtl/eval_board_top.sv",
+      "destination": "compiler_adaptation/fpga_eval/rtl/eval_board_top.sv",
+      "sha256": "c0b20a3cc4855ae8f816cc78feb3eca037d2126f433148ce5c11dcd9f7d315f4"
+    },
+    {
+      "source": "fpga_eval/rtl/eval_capture.sv",
+      "destination": "compiler_adaptation/fpga_eval/rtl/eval_capture.sv",
+      "sha256": "65d2d306321e2d023afeb9c4def076d7ab53dd434589ee8fa08de7a94bb8db53"
+    },
+    {
+      "source": "fpga_eval/rtl/eval_system.sv",
+      "destination": "compiler_adaptation/fpga_eval/rtl/eval_system.sv",
+      "sha256": "6162e62eda6ed232fd012acc3c5aee2d4ce78f43112997b06b3cb797929b02f6"
+    },
+    {
+      "source": "fpga_eval/rtl/tb_capture.sv",
+      "destination": "compiler_adaptation/fpga_eval/rtl/tb_capture.sv",
+      "sha256": "b1dc6dc6315e2ae0a10e293d1970be6bdf4187290476333e6f024d0eb58e6ab8"
+    },
+    {
+      "source": "fpga_eval/rtl/tb_eval.sv",
+      "destination": "compiler_adaptation/fpga_eval/rtl/tb_eval.sv",
+      "sha256": "e131b91343b689c4a02298cedbc3cc39f8e6c14adfd345305edb1c1ccf8c8f25"
+    },
+    {
+      "source": "fpga_eval/run_board.py",
+      "destination": "compiler_adaptation/fpga_eval/run_board.py",
+      "sha256": "5bd49f3f3a37905789e036fa8edb2eebb56a1b7106b044d675417074c3b2e9cd"
+    },
+    {
+      "source": "fpga_eval/run_host.py",
+      "destination": "compiler_adaptation/fpga_eval/run_host.py",
+      "sha256": "90bf03105744766156dd7b388bb0d4a1f67f817bdaaf6de1ee8191e3bb580617"
+    },
+    {
+      "source": "fpga_eval/simulate.py",
+      "destination": "compiler_adaptation/fpga_eval/simulate.py",
+      "sha256": "501ca17d9bbb4ddec79970f1366426beaf98b336fed41e56716d906a7cf0a04e"
+    },
+    {
+      "source": "fpga_eval/sw/crt0.S",
+      "destination": "compiler_adaptation/fpga_eval/sw/crt0.S",
+      "sha256": "c91d7a4cacd945d2e97e54eb55d3c00b721f4b796bdaac34e6a2c7a80cd45039"
+    },
+    {
+      "source": "fpga_eval/sw/link.ld",
+      "destination": "compiler_adaptation/fpga_eval/sw/link.ld",
+      "sha256": "bb88c02425eb630ca332465043e9259f5306c98ce71de96fb189a102a9dc8a95"
+    },
+    {
+      "source": "fpga_eval/sw/measure.h",
+      "destination": "compiler_adaptation/fpga_eval/sw/measure.h",
+      "sha256": "c319d2f7f5c454763fd4e8d560b9ae3732a863ae0dd42276face4d3c7cbf2271"
+    },
+    {
+      "source": "fpga_eval/sw/native.c",
+      "destination": "compiler_adaptation/fpga_eval/sw/native.c",
+      "sha256": "ea19d3d947c8f95185a8ae7a4a8ac2fa1a61a3d527e40712f2588ae0f3e99689"
+    },
+    {
+      "source": "fpga_eval/sw/suite.c",
+      "destination": "compiler_adaptation/fpga_eval/sw/suite.c",
+      "sha256": "c802091a0a2b5167709d010fb4884b56c48ed667979ecb39aaeb020a0b6b8ca6"
+    },
+    {
+      "source": "fpga_eval/tcl/build_board.tcl",
+      "destination": "compiler_adaptation/fpga_eval/tcl/build_board.tcl",
+      "sha256": "30976d00bb2f38ac8af1359a67a141a6ea49303de931b12ad4c378f57d50f991"
+    },
+    {
+      "source": "fpga_eval/tcl/capture.tcl",
+      "destination": "compiler_adaptation/fpga_eval/tcl/capture.tcl",
+      "sha256": "eced5cc7e1cebadf0c51e586ca77e1787ebc5a448ba9f16b5bdeaa4dae498ea4"
+    },
+    {
+      "source": "fpga_eval/tcl/clock.tcl",
+      "destination": "compiler_adaptation/fpga_eval/tcl/clock.tcl",
+      "sha256": "bd5436a5ad055577bd38dd43786c1727aed6be8cc88d837d73227a21a268aeeb"
+    },
+    {
+      "source": "fpga_eval/tcl/io.tcl",
+      "destination": "compiler_adaptation/fpga_eval/tcl/io.tcl",
+      "sha256": "68abf3f78afc78c0c37ded3fc9d6df5f58788183b11a682214b71b38f4975714"
+    },
+    {
+      "source": "fpga_eval/tcl/program.tcl",
+      "destination": "compiler_adaptation/fpga_eval/tcl/program.tcl",
+      "sha256": "a1771387be370f1ba5d060ec45f4ce6b98fcaed802d986fe0fc9e73e95cce5d3"
+    },
+    {
+      "source": "fpga_eval/tcl/select.tcl",
+      "destination": "compiler_adaptation/fpga_eval/tcl/select.tcl",
+      "sha256": "b4605dbfc56508d3c50d0e704c5e18b5141b4b0d971d899fd38b2f8fbc551389"
+    },
+    {
+      "source": "fpga_eval/telemetry.py",
+      "destination": "compiler_adaptation/fpga_eval/telemetry.py",
+      "sha256": "b23326fd3a1356acf62fee3ed37330015f5c02c133bd59ba9d7dd362a2571588"
+    },
+    {
+      "source": "fpga_eval/test_capture.py",
+      "destination": "compiler_adaptation/fpga_eval/test_capture.py",
+      "sha256": "f01fc9c11a56d95c30057c78935839895705d5628d3b533ba4cae1f23139ed36"
+    },
+    {
+      "source": "fpga_eval/tests/test_audit.py",
+      "destination": "compiler_adaptation/fpga_eval/tests/test_audit.py",
+      "sha256": "c4544f55d47a5fa73fd10c366e29557221c6ee8156dfe64232ebd2c50836a48c"
+    },
+    {
+      "source": "fpga_eval/tests/test_campaign.py",
+      "destination": "compiler_adaptation/fpga_eval/tests/test_campaign.py",
+      "sha256": "9b6ede211f6157a64213e5657fa34cc7059628ed3e4f94e6cdba3dbfae926ae7"
+    },
+    {
+      "source": "fpga_eval/tests/test_platform.py",
+      "destination": "compiler_adaptation/fpga_eval/tests/test_platform.py",
+      "sha256": "e08378e633d33a0032fdb3509c1cbfe9651bdf6e39f80584b0b353725069236b"
+    },
+    {
+      "source": "fpga_opt/analyze_opt.py",
+      "destination": "compiler_adaptation/fpga_opt/analyze_opt.py",
+      "sha256": "2f2a9cba65e6afd50b763739fe12778f941dca5b77f541198464081fe25e45c0"
+    },
+    {
+      "source": "fpga_opt/audit_opt.py",
+      "destination": "compiler_adaptation/fpga_opt/audit_opt.py",
+      "sha256": "c19d37f3123c4c8d85f72ba4e2895b959fff25dc9bdf8fcd1bfb83192217bfbe"
+    },
+    {
+      "source": "fpga_opt/build.py",
+      "destination": "compiler_adaptation/fpga_opt/build.py",
+      "sha256": "4f371de68facfa77989b6da4633f1c3424f6bddee4236e118e4859fc80fd1dd4"
+    },
+    {
+      "source": "fpga_opt/experiment.py",
+      "destination": "compiler_adaptation/fpga_opt/experiment.py",
+      "sha256": "c56d98281cbf22514b88da2dac183d0588064e516d5eab4d8fdc98b391859bae"
+    },
+    {
+      "source": "fpga_opt/kernels.c",
+      "destination": "compiler_adaptation/fpga_opt/kernels.c",
+      "sha256": "11b29df64aa330002e8b80d6beea3bce71b492b45da6b1269c1af6a7a4d9a607"
+    },
+    {
+      "source": "fpga_opt/kernels.h",
+      "destination": "compiler_adaptation/fpga_opt/kernels.h",
+      "sha256": "ed0562e810a6c17431e94e77af61949187f6155ee0af4b78b1dee771ed0dc2f2"
+    },
+    {
+      "source": "fpga_opt/plot_opt.py",
+      "destination": "compiler_adaptation/fpga_opt/plot_opt.py",
+      "sha256": "fcc487f687836a99c73f1ffa88e562002aea2dab8e26de684e6bd1868c865108"
+    },
+    {
+      "source": "fpga_opt/protocol.py",
+      "destination": "compiler_adaptation/fpga_opt/protocol.py",
+      "sha256": "e781a5818fab208489fdfa21a54d13217793f54bc0cc533b13a4b5fd3e5bf769"
+    },
+    {
+      "source": "fpga_opt/publish_opt.py",
+      "destination": "compiler_adaptation/fpga_opt/publish_opt.py",
+      "sha256": "a0d6f36fd035f073d8c3aeeb0c50c4bc84326c3f24b5909dbb30dc7b405e40e6"
+    },
+    {
+      "source": "fpga_opt/run_board.py",
+      "destination": "compiler_adaptation/fpga_opt/run_board.py",
+      "sha256": "42100d7b2a5a370b1af6087dfb2d3d0167acf1f541ec92438a1d397c061371dc"
+    },
+    {
+      "source": "fpga_opt/run_host.py",
+      "destination": "compiler_adaptation/fpga_opt/run_host.py",
+      "sha256": "ccbb708d7a02b688256dc32068f9f229632c66e9c14932a5570184dd0d5dfa4b"
+    },
+    {
+      "source": "fpga_opt/run_rtl.py",
+      "destination": "compiler_adaptation/fpga_opt/run_rtl.py",
+      "sha256": "98ff74d6c6412e1ed6e89781901bc42aeaa410e62eb7d984ed5ce975b5e9b607"
+    },
+    {
+      "source": "fpga_opt/suite.c",
+      "destination": "compiler_adaptation/fpga_opt/suite.c",
+      "sha256": "e5910de7f375ff56a92845d71a8c46db5d18b116ae202438afc5516f69704727"
+    },
+    {
+      "source": "fpga_opt/support.py",
+      "destination": "compiler_adaptation/fpga_opt/support.py",
+      "sha256": "b3963b20326f33e9c9fc1fc8c09c84737e0027d6eaf8c51dec40a332a2d745bc"
+    },
+    {
+      "source": "fpga_opt/tests/test_kernels.py",
+      "destination": "compiler_adaptation/fpga_opt/tests/test_kernels.py",
+      "sha256": "3b3c786ae3d044c6032a2f0c2c08f41c5ea2cd9b6be533d6c5fc9e7e7bfa6865"
+    },
+    {
+      "source": "fpga_opt/tests/test_matching.py",
+      "destination": "compiler_adaptation/fpga_opt/tests/test_matching.py",
+      "sha256": "43b8644135bc91afd5f6adcfb403fc69071b1dedb824c42d0eddbe715ccd956a"
+    },
+    {
+      "source": "fpga_trace/analyze.py",
+      "destination": "compiler_adaptation/fpga_trace/analyze.py",
+      "sha256": "6abd70bf9c58c9a0be7f4ff539e0f2a630250a577f9f6ac4775687cf701d103a"
+    },
+    {
+      "source": "fpga_trace/audit.py",
+      "destination": "compiler_adaptation/fpga_trace/audit.py",
+      "sha256": "b59fa2983da68be27de10c62da997d0a04b899ecbfe12a870d937414459ff144"
+    },
+    {
+      "source": "fpga_trace/build.py",
+      "destination": "compiler_adaptation/fpga_trace/build.py",
+      "sha256": "0d2ec1f12bf3f859fed354ed3faf7d8a12b67a0f73e6a0e4abdc8edf680d2887"
+    },
+    {
+      "source": "fpga_trace/campaign.py",
+      "destination": "compiler_adaptation/fpga_trace/campaign.py",
+      "sha256": "e16ee417ffa1b4e3ec1a9c1391d09f0679703a9528579541cc7ced143f6a5077"
+    },
+    {
+      "source": "fpga_trace/check.h",
+      "destination": "compiler_adaptation/fpga_trace/check.h",
+      "sha256": "76061d85d9047dd475374e0c863758c33bada931940dcff79b7e46f148bb01c1"
+    },
+    {
+      "source": "fpga_trace/export_csv.py",
+      "destination": "compiler_adaptation/fpga_trace/export_csv.py",
+      "sha256": "0cb4e3f83e1c001f3e43d4ff1e10a12c62c240992fd4689041d9b070fcd0486a"
+    },
+    {
+      "source": "fpga_trace/kernels.c",
+      "destination": "compiler_adaptation/fpga_trace/kernels.c",
+      "sha256": "358182278ce240a8254f9fa8ed5d8e4ad31e20cb72353bd49a7da9572ada00b5"
+    },
+    {
+      "source": "fpga_trace/model.py",
+      "destination": "compiler_adaptation/fpga_trace/model.py",
+      "sha256": "73a56f98174736b1110420783acc9e353c632ee886a4e153cd1159c131c3946c"
+    },
+    {
+      "source": "fpga_trace/plot.py",
+      "destination": "compiler_adaptation/fpga_trace/plot.py",
+      "sha256": "d4a9db556652182da9895a13e52be96bc594ba2aa84fa41aaf3ed8cf76105cfb"
+    },
+    {
+      "source": "fpga_trace/publish.py",
+      "destination": "compiler_adaptation/fpga_trace/publish.py",
+      "sha256": "f06c351fdb11940fee7ce763dda9e13e68e66079fd51e37ae485fe1cb25e480a"
+    },
+    {
+      "source": "fpga_trace/rtl/tb_trace.sv",
+      "destination": "compiler_adaptation/fpga_trace/rtl/tb_trace.sv",
+      "sha256": "405a37bc056d34a310b94ec3fabee376f4748e0c784ec11374d0aba2b171bfaa"
+    },
+    {
+      "source": "fpga_trace/run_host.py",
+      "destination": "compiler_adaptation/fpga_trace/run_host.py",
+      "sha256": "faad16818a78c871682bb448a09d775ec4ced765eb013ed2cbaf5fd645e5e5f9"
+    },
+    {
+      "source": "fpga_trace/run_rtl.py",
+      "destination": "compiler_adaptation/fpga_trace/run_rtl.py",
+      "sha256": "b208e4a47da0399aea62117e5022fcf29b071f57668850232ee7909083067ca8"
+    },
+    {
+      "source": "fpga_trace/seal.py",
+      "destination": "compiler_adaptation/fpga_trace/seal.py",
+      "sha256": "59b99531b386d4a9004f87a62e5cc994ede4091e23f128a633a374d354381fc2"
+    },
+    {
+      "source": "fpga_trace/suite.c",
+      "destination": "compiler_adaptation/fpga_trace/suite.c",
+      "sha256": "e2062d40efaa39e8d51e2a503d7989bb76892bf81b4e294d2898d7244e194081"
+    },
+    {
+      "source": "fpga_trace/support.py",
+      "destination": "compiler_adaptation/fpga_trace/support.py",
+      "sha256": "04002ba3caa47199fec1535331b3b60ad288c5a11fe3e15816dc416123c04069"
+    },
+    {
+      "source": "fpga_trace/tests/test_trace.py",
+      "destination": "compiler_adaptation/fpga_trace/tests/test_trace.py",
+      "sha256": "a8629f5db49ce6403b8d9ae0da9418cb48068c59ef7f4bbd88a5d02de99877eb"
+    },
+    {
+      "source": "fpga_trace/tests/viewer_smoke.cjs",
+      "destination": "compiler_adaptation/fpga_trace/tests/viewer_smoke.cjs",
+      "sha256": "8de74863b9be645c81af7264fa4e9bf1a01a549412f5498d5122b79ebc9f2798"
+    },
+    {
+      "source": "fpga_trace/viewer.html",
+      "destination": "compiler_adaptation/fpga_trace/viewer.html",
+      "sha256": "a8ec702b69e30ef416fe90428fa77d70ab16d0d74bf44155eb616deb3e7d67dc"
+    },
+    {
+      "source": "int2_opt/analyze.py",
+      "destination": "compiler_adaptation/int2_opt/analyze.py",
+      "sha256": "5ab607521cdc42cff7db4cef759b30eeb94e75ba4de3bdf586f98beb9909b6ab"
+    },
+    {
+      "source": "int2_opt/audit.py",
+      "destination": "compiler_adaptation/int2_opt/audit.py",
+      "sha256": "16111edb82780a4b9749f491bffe74154754f41dde03d3363c6e49bf0b34cbac"
+    },
+    {
+      "source": "int2_opt/build.py",
+      "destination": "compiler_adaptation/int2_opt/build.py",
+      "sha256": "b384d4bcd1273029c602eb318a4bfdc08d410eeaf3d8a36a182765cfdadc8fd8"
+    },
+    {
+      "source": "int2_opt/campaign.py",
+      "destination": "compiler_adaptation/int2_opt/campaign.py",
+      "sha256": "809609b8968a4715a56258e16f1fa48986860557df02492ed19a2f427bf70c44"
+    },
+    {
+      "source": "int2_opt/export_csv.py",
+      "destination": "compiler_adaptation/int2_opt/export_csv.py",
+      "sha256": "8cf9a97acda2f5036c7c2c47d8abccf27da51de4580be2e7e562d313c43c2f3b"
+    },
+    {
+      "source": "int2_opt/historical.c",
+      "destination": "compiler_adaptation/int2_opt/historical.c",
+      "sha256": "30fdfc49a00841a9770103cf061d16f95673c44d81d996ac2086cbbe6e25184f"
+    },
+    {
+      "source": "int2_opt/kernels.h",
+      "destination": "compiler_adaptation/int2_opt/kernels.h",
+      "sha256": "d2861b65553522f2733a969f07eaf43ef11ddb731965bf63fe87617d30ae5865"
+    },
+    {
+      "source": "int2_opt/model.py",
+      "destination": "compiler_adaptation/int2_opt/model.py",
+      "sha256": "a2b23e56443de58c2d6e564b8618357ea576f18f82bb79d939d78d6737e2fcc4"
+    },
+    {
+      "source": "int2_opt/pack.c",
+      "destination": "compiler_adaptation/int2_opt/pack.c",
+      "sha256": "e0e9419ecb51b33bd04b700c7fc416333a1097c35dedfa722a024505cb0638cb"
+    },
+    {
+      "source": "int2_opt/pack_body.h",
+      "destination": "compiler_adaptation/int2_opt/pack_body.h",
+      "sha256": "578714d69b07c02788d54657ca793f1210634df7a9f9b78dbc9d91098465592e"
+    },
+    {
+      "source": "int2_opt/plot.py",
+      "destination": "compiler_adaptation/int2_opt/plot.py",
+      "sha256": "940ddbe28371148de0e0a243a5c7a585c5d482a846dfc76f895f257351d7ee1c"
+    },
+    {
+      "source": "int2_opt/prepare_body.h",
+      "destination": "compiler_adaptation/int2_opt/prepare_body.h",
+      "sha256": "3b71343c670d5a74ac95f2147f3c8533824fc94b0e28a1c4a52890ffe2a5c513"
+    },
+    {
+      "source": "int2_opt/prepare_calls.c",
+      "destination": "compiler_adaptation/int2_opt/prepare_calls.c",
+      "sha256": "fd6d61033108c067ba6ec0bba905d9443dc3d65b9d9ee7406fbeccc873c565fe"
+    },
+    {
+      "source": "int2_opt/prepare_hwpack.c",
+      "destination": "compiler_adaptation/int2_opt/prepare_hwpack.c",
+      "sha256": "e4d3979f8309833d2358d89297f8f263f3098b2da806945e439bf8db8638e883"
+    },
+    {
+      "source": "int2_opt/prepare_inline.c",
+      "destination": "compiler_adaptation/int2_opt/prepare_inline.c",
+      "sha256": "6059f0e2851ec54d681d4ab7af5209bb3832d25b52927cf67d41c5784a0f40d1"
+    },
+    {
+      "source": "int2_opt/publish.py",
+      "destination": "compiler_adaptation/int2_opt/publish.py",
+      "sha256": "b4320879adce545e463852bdfc6af9ef58773a3ac2cf8f8e25ea262a3527bff5"
+    },
+    {
+      "source": "int2_opt/rtl/tb_trace.sv",
+      "destination": "compiler_adaptation/int2_opt/rtl/tb_trace.sv",
+      "sha256": "405a37bc056d34a310b94ec3fabee376f4748e0c784ec11374d0aba2b171bfaa"
+    },
+    {
+      "source": "int2_opt/run_host.py",
+      "destination": "compiler_adaptation/int2_opt/run_host.py",
+      "sha256": "ea5bdb8d4b7bbbe7ce65125ce99b6ae1bdff9756733630c05fbfec2f5373d57f"
+    },
+    {
+      "source": "int2_opt/run_rtl.py",
+      "destination": "compiler_adaptation/int2_opt/run_rtl.py",
+      "sha256": "61762208441ffa0504ae2b669220eec6c262c6c536d1684f98c5be18857a43ca"
+    },
+    {
+      "source": "int2_opt/seal.py",
+      "destination": "compiler_adaptation/int2_opt/seal.py",
+      "sha256": "6583573f62f8aa4317fad9e38652744dec53c85104e50af90e24e4aefe188cfe"
+    },
+    {
+      "source": "int2_opt/suite.c",
+      "destination": "compiler_adaptation/int2_opt/suite.c",
+      "sha256": "e2c31bf03827b2797a21869842ae72a8b00e2f72a4cafe34e954ee01ae558624"
+    },
+    {
+      "source": "int2_opt/support.py",
+      "destination": "compiler_adaptation/int2_opt/support.py",
+      "sha256": "6829bea9d532312474ed95328c4a060d447d2c17eb36afec808faa751e7052e1"
+    },
+    {
+      "source": "int2_opt/tests/test_pack.py",
+      "destination": "compiler_adaptation/int2_opt/tests/test_pack.py",
+      "sha256": "17de26861f987216b841c10384c06f3772ca102a288bfc9fa5c11de57594b3c7"
+    },
+    {
+      "source": "int2_opt/tests/viewer_smoke.cjs",
+      "destination": "compiler_adaptation/int2_opt/tests/viewer_smoke.cjs",
+      "sha256": "486d707427ec23080d87155c6e0830c18254e4020393ebadac53df0b1a2553e9"
+    },
+    {
+      "source": "int2_opt/unchecked.c",
+      "destination": "compiler_adaptation/int2_opt/unchecked.c",
+      "sha256": "9b1ba52d21d4b7c3c098e67c3fadee834f45510c8e8ad78ef8fff7910e275d47"
+    },
+    {
+      "source": "int2_opt/viewer.html",
+      "destination": "compiler_adaptation/int2_opt/viewer.html",
+      "sha256": "5f3ccef44a264f0abae423808be262c18715ede37ac76833c7df2987dd29fe8c"
+    },
+    {
+      "source": "quant8_eval/accepted_gemm.c",
+      "destination": "compiler_adaptation/quant8_eval/accepted_gemm.c",
+      "sha256": "0a4fd7050e98dcffeb9224ef68d9a073ec438165a1abb374fd01c29d1b36b3ff"
+    },
+    {
+      "source": "quant8_eval/accepted_quant.c",
+      "destination": "compiler_adaptation/quant8_eval/accepted_quant.c",
+      "sha256": "a6acc751b21f8f2aa6c0be8b61bd7ef397ad07865c3a55c8f65ae6e106f250be"
+    },
+    {
+      "source": "quant8_eval/analyze.py",
+      "destination": "compiler_adaptation/quant8_eval/analyze.py",
+      "sha256": "7dc0ec59ba5cedf830138351e1834a8f8dbf999ab6ddf9171b97988791ece8fd"
+    },
+    {
+      "source": "quant8_eval/audit.py",
+      "destination": "compiler_adaptation/quant8_eval/audit.py",
+      "sha256": "5d1d9f08cddd19df89921edea60306d986f57ec5dc2e1ea5532a311d4e3ffb24"
+    },
+    {
+      "source": "quant8_eval/build.py",
+      "destination": "compiler_adaptation/quant8_eval/build.py",
+      "sha256": "41cc055e14a947dee8cfabd9f4741ff2d81570788f7e60a9fafe0a029880824a"
+    },
+    {
+      "source": "quant8_eval/campaign.py",
+      "destination": "compiler_adaptation/quant8_eval/campaign.py",
+      "sha256": "cb01ac925f7f7816f22941231c61c3a79a4fffaa4f51cfe1c94048276742044a"
+    },
+    {
+      "source": "quant8_eval/export_csv.py",
+      "destination": "compiler_adaptation/quant8_eval/export_csv.py",
+      "sha256": "de707b42f8f9de080a22e9aa07b9fbb1a7e7f133f1bb045c23648558dc2514b6"
+    },
+    {
+      "source": "quant8_eval/model.py",
+      "destination": "compiler_adaptation/quant8_eval/model.py",
+      "sha256": "3431b51854eb975f2c651a9ca71c8efc37c94139e97c8624b6998e661a2ef655"
+    },
+    {
+      "source": "quant8_eval/plot.py",
+      "destination": "compiler_adaptation/quant8_eval/plot.py",
+      "sha256": "26ac5df370f1327e55549888ea7c15bb8cc30419d2b975645534ee205c6f4c24"
+    },
+    {
+      "source": "quant8_eval/prepare_body.h",
+      "destination": "compiler_adaptation/quant8_eval/prepare_body.h",
+      "sha256": "d52731932dc06fc3d8acca665a62b0eb70bf1f70ff3337eef20e04c04ebdd9f2"
+    },
+    {
+      "source": "quant8_eval/prepare_calls.c",
+      "destination": "compiler_adaptation/quant8_eval/prepare_calls.c",
+      "sha256": "bd77b885ff403852c6d9c9a72a32e27767d3e4df4226e8c851cf5b89c51a92a6"
+    },
+    {
+      "source": "quant8_eval/prepare_general.c",
+      "destination": "compiler_adaptation/quant8_eval/prepare_general.c",
+      "sha256": "51f907680bb7a15efdf36e10e0356131aa1fe7027abe4b27b1e1fd1d4e29fbef"
+    },
+    {
+      "source": "quant8_eval/prepare_inline.c",
+      "destination": "compiler_adaptation/quant8_eval/prepare_inline.c",
+      "sha256": "f6f240503dacbda928515f754743b9a607c5e8ef6b97a4b1d063e511015757b1"
+    },
+    {
+      "source": "quant8_eval/publish.py",
+      "destination": "compiler_adaptation/quant8_eval/publish.py",
+      "sha256": "d1ff470e70c80d8733f1115bb370928b2fb2e1efe3712432bb1295fdf2f9b632"
+    },
+    {
+      "source": "quant8_eval/quant.c",
+      "destination": "compiler_adaptation/quant8_eval/quant.c",
+      "sha256": "7295afd983e02d6705a6987fd220714e586a2e72e72dd7818f169f3decf7e3f6"
+    },
+    {
+      "source": "quant8_eval/quant.h",
+      "destination": "compiler_adaptation/quant8_eval/quant.h",
+      "sha256": "4d61ec487a209085ff5e3bad302c052b727ad0d5fd9fc94e601194b4b1444b5f"
+    },
+    {
+      "source": "quant8_eval/rtl/tb_trace.sv",
+      "destination": "compiler_adaptation/quant8_eval/rtl/tb_trace.sv",
+      "sha256": "405a37bc056d34a310b94ec3fabee376f4748e0c784ec11374d0aba2b171bfaa"
+    },
+    {
+      "source": "quant8_eval/run_host.py",
+      "destination": "compiler_adaptation/quant8_eval/run_host.py",
+      "sha256": "a67a916ea1adb689c80174060cba6bf2c977d33fa0202ed9ba441b51d292c7a7"
+    },
+    {
+      "source": "quant8_eval/run_rtl.py",
+      "destination": "compiler_adaptation/quant8_eval/run_rtl.py",
+      "sha256": "4bb5833b75237a3cec0701e97d70ca9c12f2b02db1e94b09e96413f81d86a46d"
+    },
+    {
+      "source": "quant8_eval/seal.py",
+      "destination": "compiler_adaptation/quant8_eval/seal.py",
+      "sha256": "b031b9b8475b2b66c9919429fd3a0240b0a3266d82b24d707acf94edfa4256aa"
+    },
+    {
+      "source": "quant8_eval/suite.c",
+      "destination": "compiler_adaptation/quant8_eval/suite.c",
+      "sha256": "8f4864e14d7c7003f993778da58cba89a5ce2715ba4ed272da0105e533541491"
+    },
+    {
+      "source": "quant8_eval/support.py",
+      "destination": "compiler_adaptation/quant8_eval/support.py",
+      "sha256": "9fd29aec602d444e33246233a2666aae10920e114358073464d5f8742a4348e2"
+    },
+    {
+      "source": "quant8_eval/tests/test_quant.py",
+      "destination": "compiler_adaptation/quant8_eval/tests/test_quant.py",
+      "sha256": "6a460396a127a54debb5059f7abdf9cc12ba73e5a29f1af6406caea8626bca2b"
+    },
+    {
+      "source": "compiler_test/l0/02_full/evidence/test.elf",
+      "destination": "compiler_adaptation/fixtures/abi/l0-test.elf",
+      "sha256": "5e4294609091e4edd8d6a072d0e3381d59805ed29f09f17897e2f46b638b7679"
+    },
+    {
+      "source": "compiler_test/l1/02_smoke/l1.elf",
+      "destination": "compiler_adaptation/fixtures/abi/l1-smoke.elf",
+      "sha256": "52785081e7750c2c706648a19d5e85957ae6cce86626b0f0fb489705fa34b34f"
+    },
+    {
+      "source": "compiler_test/l1/01_mc/patched-source.json",
+      "destination": "compiler_adaptation/fixtures/abi/l1-patched-source.json",
+      "sha256": "35b2c3693b650423560c9e9bde3917f849ca1ed39f187ecdff0dcf5d9e274c62"
+    },
+    {
+      "source": "l0/full/generate.py",
+      "destination": "compiler_adaptation/fixtures/abi/l0_oracle.py",
+      "sha256": "ec888a068065a82f4f92b14ab9f9af528b843e4f593b69b95f1b959922761afe"
+    },
+    {
+      "source": "compiler_test/l0/02_full/evidence/build.json",
+      "destination": "compiler_adaptation/fixtures/abi/build.json",
+      "sha256": "082ece9eea9a302d7f267e25649dc69792aa73dee7810868883a3dfa6783fc10"
+    },
+    {
+      "source": "compiler_test/l0/02_full/evidence/test.disasm",
+      "destination": "compiler_adaptation/fixtures/abi/test.disasm",
+      "sha256": "621fbdaca997e601ffcbc8fce5ff7ba463f82a80ab5b2c6af99edaab5ffa26eb"
+    }
+  ],
+  "omitted_historical_publishers": [
+    "compiler/l1/audit.py",
+    "compiler/l1/publish.py",
+    "compiler/l2/audit.py",
+    "compiler/l2/publish.py"
+  ],
+  "initial_hardware_base": "85f4df5a1740428f7df8a353874be9041c0e518e",
+  "integration_validation": "docs/results/compiler_tests/20261222-operator-four-groups-08",
+  "hardware_files_modified": false
+}

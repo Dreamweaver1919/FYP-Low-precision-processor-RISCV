@@ -1,0 +1,7 @@
+config,backend,start_cycle,first_source_grant_cycle,end_cycle,cycles,time_us,prefix_cycles,source_values,source_bytes,output_bytes,expected_packed_hex
+baseline,1,91,92,479,388,3.88,479,4,16,4,7f02fe80
+nn,1,91,92,479,388,3.88,479,4,16,4,7f02fe80
+baseline,2,88,89,207,119,1.19,207,4,16,4,7f02fe80
+nn,2,88,89,207,119,1.19,207,4,16,4,7f02fe80
+baseline,3,82,83,171,89,0.89,171,4,16,4,7f02fe80
+nn,3,82,83,171,89,0.89,171,4,16,4,7f02fe80

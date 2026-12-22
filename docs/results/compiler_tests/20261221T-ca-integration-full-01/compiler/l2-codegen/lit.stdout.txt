@@ -1,0 +1,9 @@
+-- Testing: 3 tests, 3 workers --
+PASS: FYP L2 frontend and codegen :: codegen.ll (1 of 3)
+PASS: FYP L2 frontend and codegen :: intrinsics.c (2 of 3)
+PASS: FYP L2 frontend and codegen :: feature.c (3 of 3)
+
+Testing Time: 0.69s
+
+Total Discovered Tests: 3
+  Passed: 3 (100.00%)

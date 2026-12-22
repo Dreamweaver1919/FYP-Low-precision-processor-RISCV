@@ -1,0 +1,136 @@
+{
+  "status": "PASS",
+  "groups": [
+    {
+      "group": 0,
+      "new_instructions": {},
+      "old_dot8_words": 1
+    },
+    {
+      "group": 1,
+      "new_instructions": {
+        "sdotsp.n": 1,
+        "sdotsp.c": 1,
+        "qnt.n": 1,
+        "qnt.c": 1,
+        "narrow.n": 4,
+        "narrow.c": 2
+      },
+      "old_dot8_words": 0
+    },
+    {
+      "group": 2,
+      "new_instructions": {},
+      "old_dot8_words": 0
+    },
+    {
+      "group": 3,
+      "new_instructions": {
+        "qnt.n": 1,
+        "qnt.c": 1,
+        "narrow.n": 4,
+        "narrow.c": 2
+      },
+      "old_dot8_words": 0
+    }
+  ],
+  "pack_checks": [
+    {
+      "compiler": "clang",
+      "optimization": "O2",
+      "form": "narrow4",
+      "word": "fcb5057b"
+    },
+    {
+      "compiler": "clang",
+      "optimization": "O2",
+      "form": "narrow2",
+      "word": "fcb5157b"
+    },
+    {
+      "compiler": "clang",
+      "optimization": "O2",
+      "form": "zip4",
+      "word": "fcb5257b"
+    },
+    {
+      "compiler": "clang",
+      "optimization": "O2",
+      "form": "zip2",
+      "word": "fcb5357b"
+    },
+    {
+      "compiler": "clang",
+      "optimization": "O3",
+      "form": "narrow4",
+      "word": "fcb5057b"
+    },
+    {
+      "compiler": "clang",
+      "optimization": "O3",
+      "form": "narrow2",
+      "word": "fcb5157b"
+    },
+    {
+      "compiler": "clang",
+      "optimization": "O3",
+      "form": "zip4",
+      "word": "fcb5257b"
+    },
+    {
+      "compiler": "clang",
+      "optimization": "O3",
+      "form": "zip2",
+      "word": "fcb5357b"
+    },
+    {
+      "compiler": "gcc",
+      "optimization": "O2",
+      "form": "narrow4",
+      "word": "fcb5057b"
+    },
+    {
+      "compiler": "gcc",
+      "optimization": "O2",
+      "form": "narrow2",
+      "word": "fcb5157b"
+    },
+    {
+      "compiler": "gcc",
+      "optimization": "O2",
+      "form": "zip4",
+      "word": "fcb5257b"
+    },
+    {
+      "compiler": "gcc",
+      "optimization": "O2",
+      "form": "zip2",
+      "word": "fcb5357b"
+    },
+    {
+      "compiler": "gcc",
+      "optimization": "O3",
+      "form": "narrow4",
+      "word": "fcb5057b"
+    },
+    {
+      "compiler": "gcc",
+      "optimization": "O3",
+      "form": "narrow2",
+      "word": "fcb5157b"
+    },
+    {
+      "compiler": "gcc",
+      "optimization": "O3",
+      "form": "zip4",
+      "word": "fcb5257b"
+    },
+    {
+      "compiler": "gcc",
+      "optimization": "O3",
+      "form": "zip2",
+      "word": "fcb5357b"
+    }
+  ],
+  "scope": "static final ELF audit plus 4 pack forms x 2 compilers x 2 optimization levels; not new native LLVM pack builtins"
+}

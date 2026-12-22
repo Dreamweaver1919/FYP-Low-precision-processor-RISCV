@@ -1,0 +1,1 @@
+PASS common trace firmware D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware

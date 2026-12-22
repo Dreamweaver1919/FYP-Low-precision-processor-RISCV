@@ -1,0 +1,12 @@
+{
+  "upstream_commit": "2078da43e25a4623cab2d0d60decddf709aaea28",
+  "patch_sha256": "6186f915f3afc3c5848d16217d18574619c6d7e1f2fe85845f8b41a7d75f0eaa",
+  "files_sha256": {
+    "llvm/lib/Target/RISCV/RISCVFeatures.td": "a17e2ba651fb18ff3201da7d32de80a6b0affc946c4834f8dd758bf3bc05ab50",
+    "llvm/lib/Target/RISCV/RISCVInstrInfo.td": "ca80ac7ef058e41c856c60b20c26ee2e72f9d09e244e4eaa1fef801c636887ac",
+    "llvm/lib/Target/RISCV/Disassembler/RISCVDisassembler.cpp": "54ec6881080f8297af126b81479855f37de5531fadfe10fd938b665ad011fb2a",
+    "llvm/lib/Target/RISCV/RISCVInstrInfoXfypnn.td": "720dc26d0aa3e30060d9cf24805f58b1b1983c667c0db217fb74eb968a9ecc56",
+    "llvm/test/MC/RISCV/xfypnn-invalid.s": "0a8799a18625251ff35227b5aa6db2be629159f126f072335b4fd870396fa2aa",
+    "llvm/test/MC/RISCV/xfypnn-valid.s": "5f79ce6caf0c690be90d6e13c2b5c9f01f3b1024b5fd2967304b4896d0f6e16f"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "FAIL",
+  "scope": "native LLVM firmware on actual current FPGA wrapper, array enabled",
+  "hardware_base": "7c75c86bce7bf73606dce3cd04f879b07517d89c",
+  "physical": "NOT_RUN",
+  "steps": [
+    {
+      "name": "l1-build",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l1\\build_smoke.py",
+        "--work",
+        "D:/project_in_process/llvm-l1",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261222-native-system-01\\l1-firmware"
+      ],
+      "status": "FAIL"
+    }
+  ],
+  "error": "failed l1-build"
+}

@@ -1,0 +1,31 @@
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Mon Dec 21 17:00:52 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/integration/xsim_script.tcl
+# xsim {integration} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS array M=3 N=5 K=9 Q4 vector=0
+PASS array M=3 N=5 K=9 Q4 vector=1
+PASS array M=1 N=128 K=128 Q4 vector=0
+PASS array M=1 N=128 K=128 Q4 vector=1
+PASS array M=32 N=128 K=128 Q2 vector=0
+PASS array M=32 N=128 K=128 Q2 vector=1
+PASS array M=2 N=3 K=7 Q2 vector=0
+PASS array M=1 N=1 K=1 Q2 vector=1
+PASS array M=1 N=6 K=144 Q4 vector=0
+PASS array M=3 N=6 K=142 Q2 vector=1
+PASS array M=7 N=11 K=35 Q2 vector=0
+PASS array M=7 N=11 K=35 Q2 vector=1
+PASS array M=9 N=13 K=31 Q4 vector=0
+PASS array M=9 N=13 K=31 Q4 vector=1
+PASS all SIMD/systolic MMIO cases
+$finish called at time : 514950 ns : File "D:/project_in_process/final year project/FYP-compiler-adaptation-integration/verification/tb/tb_fyp_systolic.sv" Line 128
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Dec 21 17:01:01 2026...

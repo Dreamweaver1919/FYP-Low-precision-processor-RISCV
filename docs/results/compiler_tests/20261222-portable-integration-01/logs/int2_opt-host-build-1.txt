@@ -1,0 +1,1 @@
+PASS common trace firmware D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-portable-integration-01\_work\int2_opt\host-firmware

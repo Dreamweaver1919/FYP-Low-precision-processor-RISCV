@@ -1,0 +1,27 @@
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Tue Dec 22 19:28:07 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/operator/xsim_script.tcl
+# xsim {operator} -testplusarg PAGE=5 -testplusarg BACKEND=1 -testplusarg NONCE=123 -testplusarg MEMORY=0 -testplusarg WORDS=344 -testplusarg WANT_PASS=1 -autoloadwcfg -tclbatch {run.tcl}
+Time resolution is 1 ps
+source run.tcl
+## run all
+WARNING: 0ns : none of the conditions were true for unique case from File:D:/project_in_process/final year project/FYP-compiler-adaptation-integration/rtl/core/cv32e40p_load_store_unit.sv:485
+WARNING: 0ns : none of the conditions were true for unique case from File:D:/project_in_process/final year project/FYP-compiler-adaptation-integration/rtl/core/cv32e40p_load_store_unit.sv:485
+PROGRESS wall=100000 pc=00000e6a measuring=1
+PROGRESS wall=200000 pc=00000b46 measuring=0
+PROGRESS wall=300000 pc=00000e64 measuring=1
+PROGRESS wall=400000 pc=00000eca measuring=1
+PASS chronological trace NN=1 case=5 backend=1 memory=0 expected_pass=1
+$finish called at time : 4112380 ns : File "D:/project_in_process/final year project/FYP-compiler-adaptation-integration/compiler_adaptation/operator_eval/rtl/tb_trace.sv" Line 75
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:30 . Memory (MB): peak = 262.832 ; gain = 0.000
+## quit
+INFO: Simulation Memory Usage: 34036 KB (Peak: 34036 KB)
+INFO: Simulation CPU Usage: 30061 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec 22 19:28:39 2026...

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEMM 首轮真实周期对比</title>
+<style>
+ :root{color-scheme:light dark;--bg:Canvas;--fg:CanvasText;--logic:#377eb8;--io:#e68a27;--dot:#32965d}
+ *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1160px;margin:auto;padding:28px 24px 48px}h1{font-size:23px;margin:0 0 8px}h2{font-size:18px;margin:24px 0 8px}p{margin:8px 0}.controls,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:16px 0}label{display:grid;gap:5px;min-width:0}select,input,button{font:inherit;max-width:100%;padding:6px}select{width:100%}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:16px;height:13px;background:var(--paint)}.row{margin:18px 0 28px}.head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.band{position:relative;height:56px;margin:8px 0}.band canvas{width:100%;height:56px;display:block}.boundary{position:absolute;width:3px;background:var(--fg);top:-5px;bottom:-5px;transform:translateX(-50%)}.stages{position:relative;height:42px;margin:5px 0}.stage{position:absolute;text-align:center;font-size:12px;white-space:nowrap}.axis{display:flex;justify-content:space-between;font-size:12px}.hint{font-size:12px;opacity:.8}.detail-stat{font-size:13px;margin-bottom:4px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid color-mix(in srgb,var(--fg) 16%,var(--bg));overflow-wrap:anywhere}td.num{text-align:right;font-variant-numeric:tabular-nums}.metrics{font-variant-numeric:tabular-nums}#status{min-height:24px}input[type=range]{width:240px;padding:0}canvas{touch-action:pan-y}@media(max-width:560px){main{padding:18px 12px}.stage{font-size:10px}.stages{height:37px}.controls>label{width:100%}input[type=range]{width:100%}.band,.band canvas{height:48px}}
+</style>
+<main id="trace-viewer">
+<h1>首轮 A1 → B → G1 → check</h1>
+<p class="hint">真实 RTL · 100 MHz · 同一 ELF、输入和校验策略。展示首轮；完整 reuse 结果另列。物理板卡与功耗：NOT_RUN。</p>
+<div class="controls">
+ <label>测试场景<select id="case-select"></select></label>
+ <label>对比 baseline<select id="base-select"><option value="0">原有 INT8 点积（主要对比）</option><option value="2">Scalar C</option></select></label>
+</div>
+<div class="legend"><span><i class="swatch" style="--paint:var(--logic)"></i>数据准备逻辑</span><span><i class="swatch" style="--paint:var(--io)"></i>内存 IO</span><span><i class="swatch" style="--paint:var(--dot)"></i>点积运算</span><span class="hint">深：主体 · 中：控制/调用 · 浅：等待</span></div>
+<p id="speed" class="metrics"></p><div id="overview"></div>
+<h2>展开阶段</h2>
+<div class="controls"><label>阶段<select id="phase-select"><option>A1</option><option>B</option><option>G1</option><option>check</option></select></label></div>
+<div id="expanded"></div>
+<div class="controls"><label>局部窗口长度<select id="zoom-select"><option value="64">64 cycles</option><option value="128" selected>128 cycles</option><option value="256">256 cycles</option><option value="1024">1024 cycles</option></select></label><label>窗口起点 / 阶段百分比 <span id="position-label">0%</span><input id="position" type="range" min="0" max="100" step="1" value="0"></label></div>
+<p class="hint">局部两条共用周期刻度；起点按各自阶段百分比选择，不表示相同指令位置。</p>
+<div id="zoom"></div><p id="status" class="hint" aria-live="polite"></p>
+<div class="table-wrap"><table><thead><tr><th>实现 / 操作</th><th>阶段内周期 [start,end)</th><th>指令示例</th><th>类型</th><th>细节</th></tr></thead><tbody id="instruction-table"></tbody></table></div>
+<p class="hint">周期颜色采用 issue-slot-carry-v1：指令发射时按操作归类；内部控制延续所属颜色；未发射周期延续上一操作并变浅。流水线并行活动和 HPM 等待信号另存 CSV，颜色不代表单元独占耗时。未改变事件先后顺序。</p>
+</main>
+<script>
+(()=>{
+ const data=/*TRACE_DATA*/[];
+ const root=document.getElementById('trace-viewer'),q=id=>root.querySelector('#'+id),names=['数据准备逻辑','内存 IO','点积运算'],vars=['--logic','--io','--dot'];
+ const detailNames={read:'读取',write:'写入',mac:'点积/乘加',pipeline_wait:'流水线等待',address_control_call:'地址/控制/调用',address_or_accumulate:'地址/累加',kernel_support:'内核支持',element_compare_checksum:'逐元素比较/checksum',range_pack_layout:'范围/位压缩/布局',prepare_logic:'准备逻辑',entry_support:'入口支持',phase_entry:'阶段入口'};
+ if(!data.length){q('status').textContent='尚未嵌入测量数据，请运行 fpga_trace/plot.py。';return;}
+ data.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.label;q('case-select').append(o);});
+ const decode=b=>{if(b.decoded)return b.decoded;let t=0;b.decoded=b.chunks.map(([n,c,d,o])=>{const r={start:t,end:t+n,n,c,d:b.details[d],op:b.ops[o]};t+=n;return r;});return b.decoded;};
+ const shade=d=>d==='pipeline_wait'?.35:['address_control_call','address_or_accumulate','kernel_support','entry_support','phase_entry'].includes(d)?.62:.95;
+ const observers=[];
+ function canvasBand(b,start,end,maximum,oninspect){
+   const band=document.createElement('div');band.className='band';const canvas=document.createElement('canvas');canvas.setAttribute('aria-label',b.label+' 周期时间条');canvas.setAttribute('role','img');band.append(canvas);
+   const draw=()=>{const width=band.clientWidth;if(!width)return;const ratio=window.devicePixelRatio||1;canvas.width=Math.ceil(width*ratio);canvas.height=56*ratio;const ctx=canvas.getContext('2d'),style=getComputedStyle(root);ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(const r of decode(b)){const a=Math.max(start,r.start),z=Math.min(end,r.end);if(z<=a)continue;ctx.fillStyle=style.getPropertyValue(vars[r.c]);ctx.globalAlpha=shade(r.d);ctx.fillRect((a-start)/maximum*canvas.width,0,(z-a)/maximum*canvas.width,canvas.height);}ctx.globalAlpha=1;};
+   const observer=new ResizeObserver(draw);observer.observe(band);observers.push(observer);if(oninspect)canvas.addEventListener('pointermove',e=>{const cycle=start+Math.floor((e.clientX-canvas.getBoundingClientRect().left)/canvas.clientWidth*maximum);const r=decode(b).find(r=>r.start<=cycle&&cycle<r.end);if(r)q('status').textContent=`${b.label} · cycle ${cycle} · ${r.op} · ${names[r.c]} / ${detailNames[r.d]||r.d}`;});return band;
+ }
+ function makeRow(b,start,end,max,phases){
+   const row=document.createElement('div');row.className='row';const head=document.createElement('div');head.className='head';head.textContent=`${b.label} · ${(end-start).toLocaleString()} cycles / ${((end-start)/100).toFixed(2)} μs`;row.append(head);
+   if(phases){const strip=document.createElement('div');strip.className='stages';phases.forEach((p,i)=>{const x=document.createElement('div');x.className='stage';const width=p.cycles/max*100;x.style.left=(p.start_cycle-start)/max*100+'%';x.style.width=width+'%';if(width<10){x.style.top=(i%2)*18+'px';x.style.left=Math.max(6,(p.end_cycle-start)/max*100)+'%';x.style.width='auto';x.style.transform='translateX(-100%)';}x.textContent=width<22?p.phase:p.phase+' · '+p.cycles.toLocaleString();strip.append(x);});row.append(strip);}
+   const band=canvasBand(b,start,end,max,true);if(phases)for(const p of phases.slice(1)){const line=document.createElement('div');line.className='boundary';line.style.left=(p.start_cycle-start)/max*100+'%';band.append(line);}row.append(band);
+   const axis=document.createElement('div');axis.className='axis';axis.textContent=`0 cycles / 0 μs`;const endLabel=document.createElement('span');endLabel.textContent=`${max.toLocaleString()} cycles / ${(max/100).toFixed(2)} μs`;axis.append(endLabel);row.append(axis);return row;
+ }
+ function render(){
+   observers.splice(0).forEach(o=>o.disconnect());
+   const c=data[Number(q('case-select').value)||0],base=c.backends[Number(q('base-select').value)||0],nn=c.backends[1],bs=[base,nn],max=Math.max(...bs.map(b=>b.cycles)),phase=q('phase-select').value,zoom=Number(q('zoom-select').value),position=Number(q('position').value)/100;
+   q('position-label').textContent=Math.round(position*100)+'%';q('speed').textContent=`首轮加速比 ${(base.cycles/nn.cycles).toFixed(3)}×　|　完整 reuse 加速比 ${(base.full_cycles/nn.full_cycles).toFixed(3)}×`;
+   q('overview').replaceChildren(...bs.map(b=>makeRow(b,0,b.cycles,max,b.phases)));
+   const ps=bs.map(b=>b.phases.find(p=>p.phase===phase)),phaseMax=Math.max(...ps.map(p=>p.cycles));q('expanded').replaceChildren();q('zoom').replaceChildren();q('instruction-table').replaceChildren();
+   bs.forEach((b,i)=>{const p=ps[i],r=makeRow(b,p.start_cycle,p.end_cycle,phaseMax,null),stats=document.createElement('p');stats.className='detail-stat';stats.textContent=`准备 ${p.preparation.toLocaleString()} · IO ${p.memory_io.toLocaleString()} · 点积 ${p.dot_product.toLocaleString()} cycles；指令 ${p.instructions.toLocaleString()}；未发射 ${p.nonissue_cycles.toLocaleString()}；load-use ${p.load_stall}；JR ${p.jr_stall}；fetch wait ${p.imiss}`;r.append(stats);q('expanded').append(r);
+    const start=p.start_cycle+Math.floor(Math.max(0,p.cycles-zoom)*position),end=Math.min(start+zoom,p.end_cycle);q('zoom').append(makeRow(b,start,end,zoom,null));
+    const chunks=decode(b).filter(r=>r.end>start&&r.start<end);chunks.forEach(chunk=>{const tr=document.createElement('tr');[b.label,`[${Math.max(chunk.start,start)-p.start_cycle}, ${Math.min(chunk.end,end)-p.start_cycle})`,chunk.op,names[chunk.c],detailNames[chunk.d]||chunk.d].forEach(text=>{const td=document.createElement('td');td.textContent=text;tr.append(td);});q('instruction-table').append(tr);});
+   });q('status').textContent='移动指针可查看周期操作；CSV 保留完整 PC、原始信号和逐周期数据。';
+ }
+ for(const id of ['case-select','base-select','phase-select','zoom-select','position'])q(id).addEventListener(id==='position'?'input':'change',render);
+ render();root.dataset.ready='true';
+})();
+</script>
+</html>

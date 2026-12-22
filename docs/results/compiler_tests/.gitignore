@@ -1,0 +1,8 @@
+# Intermediate compiler/simulator objects stay inside their owning run locally.
+**/_work/
+**/tmp/
+
+# Rebuildable native test libraries and uncompressed traces.
+**/*.dll
+**/*.exe
+**/raw_cycles.csv

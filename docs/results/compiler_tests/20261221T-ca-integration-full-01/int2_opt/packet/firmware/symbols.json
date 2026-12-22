@@ -1,0 +1,210 @@
+{
+  "": {
+    "address": 0,
+    "size": 0
+  },
+  "$xrv32i2p1_m2p0_zicsr2p0_zmmul1p0": {
+    "address": 2048,
+    "size": 0
+  },
+  "$xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_zca1p0": {
+    "address": 1152,
+    "size": 0
+  },
+  "$x": {
+    "address": 19908,
+    "size": 0
+  },
+  "raw_a": {
+    "address": 268451840,
+    "size": 4100
+  },
+  "qa": {
+    "address": 268455952,
+    "size": 4096
+  },
+  "raw_b": {
+    "address": 268460048,
+    "size": 4100
+  },
+  "qb": {
+    "address": 268464160,
+    "size": 4096
+  },
+  "gold": {
+    "address": 21088,
+    "size": 7728
+  },
+  "cases": {
+    "address": 28816,
+    "size": 5880
+  },
+  "execute": {
+    "address": 4384,
+    "size": 130
+  },
+  "$d": {
+    "address": 0,
+    "size": 0
+  },
+  "backend": {
+    "address": 268468256,
+    "size": 4
+  },
+  "failures": {
+    "address": 268468260,
+    "size": 4
+  },
+  "fault": {
+    "address": 268468264,
+    "size": 4
+  },
+  "cursor": {
+    "address": 268468268,
+    "size": 4
+  },
+  "bias": {
+    "address": 268468276,
+    "size": 32
+  },
+  "image": {
+    "address": 268468308,
+    "size": 512
+  },
+  "out": {
+    "address": 268468820,
+    "size": 1024
+  },
+  "pack4": {
+    "address": 11716,
+    "size": 266
+  },
+  "pack2": {
+    "address": 11982,
+    "size": 410
+  },
+  "prep_b8": {
+    "address": 13848,
+    "size": 564
+  },
+  "prep_b4": {
+    "address": 14412,
+    "size": 474
+  },
+  "prep_b2": {
+    "address": 14886,
+    "size": 474
+  },
+  "nn_pack2_row": {
+    "address": 15666,
+    "size": 298
+  },
+  "nn_quad4": {
+    "address": 15416,
+    "size": 250
+  },
+  "trace_G": {
+    "address": 2892,
+    "size": 212
+  },
+  "trace_prepare_b": {
+    "address": 11674,
+    "size": 42
+  },
+  "trace_check": {
+    "address": 3104,
+    "size": 270
+  },
+  "opt_prepare_a": {
+    "address": 5470,
+    "size": 1534
+  },
+  "__bss_end": {
+    "address": 268469844,
+    "size": 0
+  },
+  "signature": {
+    "address": 268435456,
+    "size": 16384
+  },
+  "nn_inline_a": {
+    "address": 17100,
+    "size": 792
+  },
+  "nn_hwpack_a": {
+    "address": 19112,
+    "size": 796
+  },
+  "trace_A": {
+    "address": 2096,
+    "size": 586
+  },
+  "unchecked_prepare_b": {
+    "address": 15360,
+    "size": 42
+  },
+  "nn_calls_b": {
+    "address": 16464,
+    "size": 636
+  },
+  "_start": {
+    "address": 512,
+    "size": 0
+  },
+  "nn_hwpack_b": {
+    "address": 19908,
+    "size": 1178
+  },
+  "eval_signature_count": {
+    "address": 268468272,
+    "size": 4
+  },
+  "trap_fail": {
+    "address": 2052,
+    "size": 0
+  },
+  "nn_calls_a": {
+    "address": 15964,
+    "size": 500
+  },
+  "signature_start": {
+    "address": 268435456,
+    "size": 0
+  },
+  "__bss_start": {
+    "address": 268451840,
+    "size": 0
+  },
+  "debug_entry": {
+    "address": 2048,
+    "size": 0
+  },
+  "main": {
+    "address": 3374,
+    "size": 1010
+  },
+  "nn_join4": {
+    "address": 15402,
+    "size": 14
+  },
+  "nn_inline_b": {
+    "address": 17892,
+    "size": 1220
+  },
+  "unchecked_prepare_a": {
+    "address": 12392,
+    "size": 1456
+  },
+  "trace_B": {
+    "address": 2682,
+    "size": 210
+  },
+  "opt_gemm": {
+    "address": 8668,
+    "size": 3006
+  },
+  "signature_end": {
+    "address": 268451840,
+    "size": 0
+  }
+}

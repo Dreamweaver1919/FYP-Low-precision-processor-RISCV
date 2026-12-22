@@ -1,0 +1,358 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+ .data          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+ .bss           0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+ .data          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccsfcIZI.o
+ .bss           0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccsfcIZI.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .llvm_addrsig  0x00000000        0xd D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .text.fyp_nn_pack
+                0x00000000       0xc2 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .text.fyp_nn_unpack
+                0x00000000       0x86 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .text.fyp_nn_dot_packed
+                0x00000000       0xce D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .text.fyp_nn_dot_prepare
+                0x00000000      0x114 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .text.fyp_nn_gemm_packed
+                0x00000000      0x10a D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+ .text.opt_pack_row
+                0x00000000       0xb0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+ .text.pack4    0x00000000      0x172 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+ .text.pack2    0x00000000      0x24a D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+ .text.opt_prepare_a
+                0x00000000      0x5fe D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+ .text.opt_prepare
+                0x00000000      0x694 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+IMEM             0x00000000         0x00010000         xr
+DMEM             0x10000000         0x00010000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccsfcIZI.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+LOAD C:/Users/CEG/AppData/Local/xPacks/riscv-none-elf-gcc/xpack-riscv-none-elf-gcc-15.2.0-1/bin/../lib/gcc/riscv-none-elf/15.2.0/rv32imc/ilp32\libgcc.a
+
+.vectors        0x00000100       0x80
+ *(.vectors)
+ .vectors       0x00000100       0x80 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccsfcIZI.o
+
+.init           0x00000200       0x62
+ *(.text.start)
+ .text.start    0x00000200       0x62 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+                0x00000200                _start
+
+.debug          0x00000400        0x4
+ *(.debug.entry)
+ .debug.entry   0x00000400        0x4 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+
+.debug_exception
+                0x00000480        0x4
+ *(.debug.exception)
+ .debug.exception
+                0x00000480        0x4 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+
+.text           0x00000800     0x1950
+ *(.text .text.*)
+ .text          0x00000800       0x30 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccsfcIZI.o
+                0x00000800                debug_entry
+                0x00000804                trap_fail
+ .text.trace_A  0x00000830       0xd6 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                0x00000830                trace_A
+ .text.trace_B  0x00000906       0xe2 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                0x00000906                trace_B
+ .text.trace_G  0x000009e8       0xca D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                0x000009e8                trace_G
+ .text.trace_check
+                0x00000ab2      0x10e D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                0x00000ab2                trace_check
+ .text.main     0x00000bc0      0x360 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                0x00000bc0                main
+ .text.execute  0x00000f20       0x74 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .text.q8_general
+                0x00000f94       0x22 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+                0x00000f94                q8_general
+ .text.q8_call  0x00000fb6       0x42 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+                0x00000fb6                q8_call
+ .text.prepare_general
+                0x00000ff8      0x152 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+                0x00000ff8                prepare_general
+ .text.prepare_calls
+                0x0000114a      0x152 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+                0x0000114a                prepare_calls
+ .text.prepare_inline
+                0x0000129c      0x218 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+                0x0000129c                prepare_inline
+ .text.fyp_nn_requantize
+                0x000014b4       0xde D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+                0x000014b4                fyp_nn_requantize
+ .text.opt_gemm
+                0x00001592      0xbbe D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+                0x00001592                opt_gemm
+
+.rodata         0x00002150      0x548
+ *(.rodata .rodata.*)
+ .rodata.gold   0x00002150      0x348 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .rodata.cases  0x00002498      0x1c0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .rodata.data.edge
+                0x00002658       0x40 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+
+.rela.dyn       0x00002698        0x0
+ .rela.text.start
+                0x00002698        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+ .rela.debug.entry
+                0x00002698        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+ .rela.debug.exception
+                0x00002698        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+ .rela.text     0x00002698        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+ .rela.vectors  0x00002698        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+
+.signature      0x10000000     0x4000
+                0x10000000                        signature_start = .
+ *(.signature)
+ .signature     0x10000000     0x4000 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                0x10000000                signature
+                0x10004000                        signature_end = .
+
+.data
+ *(.data .data.*)
+ *(.sdata .sdata.*)
+
+.bss            0x10004000     0x3134
+                0x10004000                        __bss_start = .
+ *(.bss .bss.* COMMON)
+ .bss.raw_a     0x10004000     0x1000 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                0x10004000                raw_a
+ .bss.qa        0x10005000      0x400 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                0x10005000                qa
+ .bss.raw_b     0x10005400     0x1000 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                0x10005400                raw_b
+ .bss.bytes_b   0x10006400      0x400 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .bss.qb        0x10006800      0x400 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                0x10006800                qb
+ .bss..L_MergedGlobals
+                0x10006c00      0x534 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                0x10006c10                eval_signature_count
+ *(.sbss .sbss.*)
+                0x10007134                        __bss_end = .
+                0x1000fff0                        __stack_top = 0x1000fff0
+                0x00000001                        ASSERT ((__bss_end <= 0x1000f000), data overlaps reserved stack)
+                0x00000001                        ASSERT ((SIZEOF (.init) <= 0x200), startup overlaps debug entry)
+                0x00000001                        ASSERT ((SIZEOF (.vectors) <= 0x100), vectors overlap startup)
+OUTPUT(D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\test.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x4d
+ .riscv.attributes
+                0x00000000       0x41 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwnjY1Q.o
+ .riscv.attributes
+                0x00000041       0x41 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccsfcIZI.o
+ .riscv.attributes
+                0x00000082       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .riscv.attributes
+                0x000000cb       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .riscv.attributes
+                0x00000114       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .riscv.attributes
+                0x0000015d       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .riscv.attributes
+                0x000001a6       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .riscv.attributes
+                0x000001ef       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .riscv.attributes
+                0x00000238       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+
+.comment        0x00000000       0x1e
+ .comment       0x00000000       0x1e D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+                                 0x1f (size before relaxing)
+
+.note.GNU-stack
+                0x00000000        0x0
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+
+.debug_loclists
+                0x00000000     0x42fe
+ .debug_loclists
+                0x00000000      0xacf D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .debug_loclists
+                0x00000acf       0x55 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .debug_loclists
+                0x00000b24       0xe3 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .debug_loclists
+                0x00000c07       0xe3 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .debug_loclists
+                0x00000cea      0x19b D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .debug_loclists
+                0x00000e85      0x5ac D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .debug_loclists
+                0x00001431     0x2ecd D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+
+.debug_abbrev   0x00000000      0x8a9
+ .debug_abbrev  0x00000000      0x219 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .debug_abbrev  0x00000219       0xe3 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .debug_abbrev  0x000002fc       0xb8 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .debug_abbrev  0x000003b4       0xb8 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .debug_abbrev  0x0000046c       0xfe D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .debug_abbrev  0x0000056a      0x144 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .debug_abbrev  0x000006ae      0x1fb D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+
+.debug_info     0x00000000     0x3c06
+ .debug_info    0x00000000      0x7a4 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .debug_info    0x000007a4       0xf0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .debug_info    0x00000894      0x128 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .debug_info    0x000009bc      0x128 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .debug_info    0x00000ae4      0x1a8 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .debug_info    0x00000c8c      0x670 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .debug_info    0x000012fc     0x290a D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+
+.debug_rnglists
+                0x00000000      0xdcc
+ .debug_rnglists
+                0x00000000       0x8a D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .debug_rnglists
+                0x0000008a       0x24 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .debug_rnglists
+                0x000000ae       0x1b D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .debug_rnglists
+                0x000000c9       0x1b D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .debug_rnglists
+                0x000000e4       0x74 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .debug_rnglists
+                0x00000158       0xae D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .debug_rnglists
+                0x00000206      0xbc6 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+
+.debug_str_offsets
+                0x00000000      0x5dc
+ .debug_str_offsets
+                0x00000000      0x190 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .debug_str_offsets
+                0x00000190       0x40 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .debug_str_offsets
+                0x000001d0       0x68 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .debug_str_offsets
+                0x00000238       0x68 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .debug_str_offsets
+                0x000002a0       0x74 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .debug_str_offsets
+                0x00000314       0xfc D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .debug_str_offsets
+                0x00000410      0x1cc D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+
+.debug_str      0x00000000      0x941
+ .debug_str     0x00000000      0x941 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                                0x382 (size before relaxing)
+ .debug_str     0x00000941        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+                                0x133 (size before relaxing)
+ .debug_str     0x00000941        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+                                0x154 (size before relaxing)
+ .debug_str     0x00000941        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+                                0x14d (size before relaxing)
+ .debug_str     0x00000941        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+                                0x159 (size before relaxing)
+ .debug_str     0x00000941        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+                                0x294 (size before relaxing)
+ .debug_str     0x00000941        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+                                0x3af (size before relaxing)
+
+.debug_addr     0x00000000      0x328
+ .debug_addr    0x00000000       0xc0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .debug_addr    0x000000c0       0x14 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .debug_addr    0x000000d4       0x2c D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .debug_addr    0x00000100       0x2c D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .debug_addr    0x0000012c       0x10 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .debug_addr    0x0000013c       0x78 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .debug_addr    0x000001b4      0x174 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+
+.debug_frame    0x00000000      0x428
+ .debug_frame   0x00000000       0xcc D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .debug_frame   0x000000cc       0x40 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .debug_frame   0x0000010c       0x58 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .debug_frame   0x00000164       0x58 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .debug_frame   0x000001bc       0x50 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .debug_frame   0x0000020c       0xbc D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .debug_frame   0x000002c8      0x160 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+
+.debug_line     0x00000000     0x2829
+ .debug_line    0x00000000      0x6ee D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+ .debug_line    0x000006ee      0x129 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+ .debug_line    0x00000817      0x173 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+ .debug_line    0x0000098a      0x173 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+ .debug_line    0x00000afd      0x2df D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+ .debug_line    0x00000ddc      0x5d5 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+ .debug_line    0x000013b1     0x1478 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+
+.debug_line_str
+                0x00000000      0x746
+ .debug_line_str
+                0x00000000      0x746 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\suite.o
+                                0x33a (size before relaxing)
+ .debug_line_str
+                0x00000746        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\quant.o
+                                0x201 (size before relaxing)
+ .debug_line_str
+                0x00000746        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_general.o
+                                0x18c (size before relaxing)
+ .debug_line_str
+                0x00000746        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_calls.o
+                                0x18a (size before relaxing)
+ .debug_line_str
+                0x00000746        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\prepare_inline.o
+                                0x18b (size before relaxing)
+ .debug_line_str
+                0x00000746        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_quant.o
+                                0x21b (size before relaxing)
+ .debug_line_str
+                0x00000746        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\quant8_eval\firmware\accepted_gemm.o
+                                0x217 (size before relaxing)

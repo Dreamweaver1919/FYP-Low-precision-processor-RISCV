@@ -1,0 +1,209 @@
+{
+  "status": "PASS",
+  "jobs": [
+    {
+      "config": "baseline",
+      "case": 0,
+      "backend": 0,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 0,
+      "backend": 1,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 0,
+      "backend": 2,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 0,
+      "backend": 3,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 0,
+      "backend": 0,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 0,
+      "backend": 1,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 0,
+      "backend": 2,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 0,
+      "backend": 3,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 7,
+      "backend": 0,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 7,
+      "backend": 1,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 7,
+      "backend": 2,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 7,
+      "backend": 3,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 7,
+      "backend": 0,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 7,
+      "backend": 1,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 7,
+      "backend": 2,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 7,
+      "backend": 3,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 5,
+      "backend": 0,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 5,
+      "backend": 1,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 5,
+      "backend": 2,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 5,
+      "backend": 3,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 5,
+      "backend": 0,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 5,
+      "backend": 1,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 5,
+      "backend": 2,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 5,
+      "backend": 3,
+      "memory": 0,
+      "fault": 0
+    },
+    {
+      "config": "baseline",
+      "case": 0,
+      "backend": 3,
+      "memory": 768,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 0,
+      "backend": 3,
+      "memory": 768,
+      "fault": 0
+    },
+    {
+      "config": "nn",
+      "case": 0,
+      "backend": 3,
+      "memory": 0,
+      "fault": 1
+    },
+    {
+      "config": "nn",
+      "case": 0,
+      "backend": 3,
+      "memory": 0,
+      "fault": 2
+    },
+    {
+      "config": "nn",
+      "case": 0,
+      "backend": 3,
+      "memory": 0,
+      "fault": 3
+    }
+  ],
+  "firmware_sha256": "98ea407cba6becf8697830318a19b113d583a0ce11c75a1abf610394ee2e7000"
+}

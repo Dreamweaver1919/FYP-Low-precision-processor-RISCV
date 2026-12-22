@@ -1,0 +1,27 @@
+encoding_matrix: PASS
+l0_insn_parity: PASS
+object_roundtrip: PASS
+mc_operand_metadata: PASS
+feature_disabled: PASS
+rv64_rejected: PASS
+raw_enabled: PASS
+raw_disabled: PASS
+raw_rv64: PASS
+reserved_encodings: PASS
+invalid_operands: PASS
+architecture_attribute: PASS
+option_scope: PASS
+Traceback (most recent call last):
+  File "D:\project_in_process\final year project\FYP-compiler-adaptation-integration\compiler_adaptation\compiler\l1\run_tests.py", line 217, in <module>
+    a=p.parse_args();result=run(a.work,a.out,a.prefix,a.stock_mc)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_in_process\final year project\FYP-compiler-adaptation-integration\compiler_adaptation\compiler\l1\run_tests.py", line 178, in run
+    frozen=json.loads((elf.parent/'build.json').read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CEG\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CEG\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\fixtures\\abi\\build.json'

@@ -1,0 +1,377 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+ .data          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+ .bss           0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+ .data          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccZrG3Km.o
+ .bss           0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccZrG3Km.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .llvm_addrsig  0x00000000        0xa D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .text.opt_pack_row
+                0x00000000       0xb0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .text.opt_prepare
+                0x00000000       0xde D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .text.unchecked_pack_row
+                0x00000000       0xb0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .text.unchecked_prepare
+                0x00000000       0xde D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .text.nn_compress4
+                0x00000000       0x1a D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .text          0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+ .llvm_addrsig  0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+IMEM             0x00000000         0x00010000         xr
+DMEM             0x10000000         0x00010000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccZrG3Km.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+LOAD D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+LOAD C:/Users/CEG/AppData/Local/xPacks/riscv-none-elf-gcc/xpack-riscv-none-elf-gcc-15.2.0-1/bin/../lib/gcc/riscv-none-elf/15.2.0/rv32imc/ilp32\libgcc.a
+
+.vectors        0x00000100       0x80
+ *(.vectors)
+ .vectors       0x00000100       0x80 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccZrG3Km.o
+
+.init           0x00000200       0x62
+ *(.text.start)
+ .text.start    0x00000200       0x62 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+                0x00000200                _start
+
+.debug          0x00000400        0x4
+ *(.debug.entry)
+ .debug.entry   0x00000400        0x4 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+
+.debug_exception
+                0x00000480        0x4
+ *(.debug.exception)
+ .debug.exception
+                0x00000480        0x4 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+
+.text           0x00000800     0x4a5e
+ *(.text .text.*)
+ .text          0x00000800       0x30 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccZrG3Km.o
+                0x00000800                debug_entry
+                0x00000804                trap_fail
+ .text.trace_A  0x00000830      0x24a D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+                0x00000830                trace_A
+ .text.trace_B  0x00000a7a       0xd2 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+                0x00000a7a                trace_B
+ .text.trace_G  0x00000b4c       0xd4 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+                0x00000b4c                trace_G
+ .text.trace_check
+                0x00000c20      0x10e D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+                0x00000c20                trace_check
+ .text.main     0x00000d2e      0x3f2 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+                0x00000d2e                main
+ .text.execute  0x00001120       0x82 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .text.pack4    0x000011a2      0x172 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .text.pack2    0x00001314      0x24a D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .text.opt_prepare_a
+                0x0000155e      0x5fe D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+                0x0000155e                opt_prepare_a
+ .text.prep_b8  0x00001b5c      0x234 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .text.prep_b4  0x00001d90      0x226 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .text.prep_b2  0x00001fb6      0x226 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .text.opt_gemm
+                0x000021dc      0xbbe D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+                0x000021dc                opt_gemm
+ .text.trace_prepare_b
+                0x00002d9a       0x2a D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+                0x00002d9a                trace_prepare_b
+ .text.pack4    0x00002dc4      0x10a D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .text.pack2    0x00002ece      0x19a D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .text.unchecked_prepare_a
+                0x00003068      0x5b0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+                0x00003068                unchecked_prepare_a
+ .text.prep_b8  0x00003618      0x234 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .text.prep_b4  0x0000384c      0x1da D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .text.prep_b2  0x00003a26      0x1da D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .text.unchecked_prepare_b
+                0x00003c00       0x2a D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+                0x00003c00                unchecked_prepare_b
+ .text.nn_join4
+                0x00003c2a        0xe D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+                0x00003c2a                nn_join4
+ .text.nn_quad4
+                0x00003c38       0xfa D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+                0x00003c38                nn_quad4
+ .text.nn_pack2_row
+                0x00003d32      0x12a D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+                0x00003d32                nn_pack2_row
+ .text.nn_calls_a
+                0x00003e5c      0x1f4 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+                0x00003e5c                nn_calls_a
+ .text.nn_calls_b
+                0x00004050      0x27c D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+                0x00004050                nn_calls_b
+ .text.nn_inline_a
+                0x000042cc      0x318 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+                0x000042cc                nn_inline_a
+ .text.nn_inline_b
+                0x000045e4      0x4c4 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+                0x000045e4                nn_inline_b
+ .text.nn_hwpack_a
+                0x00004aa8      0x31c D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+                0x00004aa8                nn_hwpack_a
+ .text.nn_hwpack_b
+                0x00004dc4      0x49a D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+                0x00004dc4                nn_hwpack_b
+
+.rodata         0x00005260     0x3528
+ *(.rodata .rodata.*)
+ .rodata.gold   0x00005260     0x1e30 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .rodata.cases  0x00007090     0x16f8 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+
+.rela.dyn       0x00008788        0x0
+ .rela.text.start
+                0x00008788        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+ .rela.debug.entry
+                0x00008788        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+ .rela.debug.exception
+                0x00008788        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+ .rela.text     0x00008788        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+ .rela.vectors  0x00008788        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+
+.signature      0x10000000     0x4000
+                0x10000000                        signature_start = .
+ *(.signature)
+ .signature     0x10000000     0x4000 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+                0x10000000                signature
+                0x10004000                        signature_end = .
+
+.data
+ *(.data .data.*)
+ *(.sdata .sdata.*)
+
+.bss            0x10004000     0x4654
+                0x10004000                        __bss_start = .
+ *(.bss .bss.* COMMON)
+ .bss.raw_a     0x10004000     0x1004 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ *fill*         0x10005004        0xc 
+ .bss.qa        0x10005010     0x1000 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .bss.raw_b     0x10006010     0x1004 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ *fill*         0x10007014        0xc 
+ .bss.qb        0x10007020     0x1000 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .bss..L_MergedGlobals
+                0x10008020      0x634 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+                0x10008030                eval_signature_count
+ *(.sbss .sbss.*)
+                0x10008654                        __bss_end = .
+                0x1000fff0                        __stack_top = 0x1000fff0
+                0x00000001                        ASSERT ((__bss_end <= 0x1000f000), data overlaps reserved stack)
+                0x00000001                        ASSERT ((SIZEOF (.init) <= 0x200), startup overlaps debug entry)
+                0x00000001                        ASSERT ((SIZEOF (.vectors) <= 0x100), vectors overlap startup)
+OUTPUT(D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\test.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x4d
+ .riscv.attributes
+                0x00000000       0x41 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccwctTZg.o
+ .riscv.attributes
+                0x00000041       0x41 D:\ca_runs\20261221T-ca-integration-full-01\_work\tmp\ccZrG3Km.o
+ .riscv.attributes
+                0x00000082       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .riscv.attributes
+                0x000000cb       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .riscv.attributes
+                0x00000114       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .riscv.attributes
+                0x0000015d       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .riscv.attributes
+                0x000001a6       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .riscv.attributes
+                0x000001ef       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .riscv.attributes
+                0x00000238       0x49 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+
+.comment        0x00000000       0x1e
+ .comment       0x00000000       0x1e D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+                                 0x1f (size before relaxing)
+
+.note.GNU-stack
+                0x00000000        0x0
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+
+.debug_loclists
+                0x00000000     0x6455
+ .debug_loclists
+                0x00000000      0xcae D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .debug_loclists
+                0x00000cae     0x2d35 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .debug_loclists
+                0x000039e3     0x12d4 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .debug_loclists
+                0x00004cb7      0x222 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .debug_loclists
+                0x00004ed9      0x3b9 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .debug_loclists
+                0x00005292      0x885 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .debug_loclists
+                0x00005b17      0x93e D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+
+.debug_abbrev   0x00000000      0xb64
+ .debug_abbrev  0x00000000      0x228 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .debug_abbrev  0x00000228      0x1fb D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .debug_abbrev  0x00000423      0x18b D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .debug_abbrev  0x000005ae      0x13e D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .debug_abbrev  0x000006ec      0x11c D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .debug_abbrev  0x00000808      0x1ae D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .debug_abbrev  0x000009b6      0x1ae D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+
+.debug_info     0x00000000     0x511b
+ .debug_info    0x00000000      0x997 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .debug_info    0x00000997     0x27a4 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .debug_info    0x0000313b      0xd55 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .debug_info    0x00003e90      0x27a D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .debug_info    0x0000410a      0x306 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .debug_info    0x00004410      0x646 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .debug_info    0x00004a56      0x6c5 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+
+.debug_rnglists
+                0x00000000     0x1539
+ .debug_rnglists
+                0x00000000       0xd7 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .debug_rnglists
+                0x000000d7      0xb87 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .debug_rnglists
+                0x00000c5e      0x21b D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .debug_rnglists
+                0x00000e79       0xe6 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .debug_rnglists
+                0x00000f5f       0x7d D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .debug_rnglists
+                0x00000fdc      0x2ad D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .debug_rnglists
+                0x00001289      0x2b0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+
+.debug_str_offsets
+                0x00000000      0x78c
+ .debug_str_offsets
+                0x00000000      0x1b0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .debug_str_offsets
+                0x000001b0      0x1d0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .debug_str_offsets
+                0x00000380      0x104 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .debug_str_offsets
+                0x00000484       0x78 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .debug_str_offsets
+                0x000004fc       0xbc D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .debug_str_offsets
+                0x000005b8       0xe4 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .debug_str_offsets
+                0x0000069c       0xf0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+
+.debug_str      0x00000000      0x931
+ .debug_str     0x00000000      0x931 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+                                0x3d1 (size before relaxing)
+ .debug_str     0x00000931        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+                                0x3b6 (size before relaxing)
+ .debug_str     0x00000931        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+                                0x24f (size before relaxing)
+ .debug_str     0x00000931        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+                                0x183 (size before relaxing)
+ .debug_str     0x00000931        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+                                0x1d6 (size before relaxing)
+ .debug_str     0x00000931        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+                                0x246 (size before relaxing)
+ .debug_str     0x00000931        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+                                0x24f (size before relaxing)
+
+.debug_addr     0x00000000      0x478
+ .debug_addr    0x00000000       0xbc D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .debug_addr    0x000000bc      0x19c D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .debug_addr    0x00000258       0xf4 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .debug_addr    0x0000034c       0x2c D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .debug_addr    0x00000378       0x58 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .debug_addr    0x000003d0       0x54 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .debug_addr    0x00000424       0x54 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+
+.debug_frame    0x00000000      0x78c
+ .debug_frame   0x00000000      0x110 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .debug_frame   0x00000110      0x22c D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .debug_frame   0x0000033c      0x1bc D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .debug_frame   0x000004f8       0x68 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .debug_frame   0x00000560       0xc4 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .debug_frame   0x00000624       0xb4 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .debug_frame   0x000006d8       0xb4 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+
+.debug_line     0x00000000     0x3fa9
+ .debug_line    0x00000000      0x80e D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+ .debug_line    0x0000080e     0x14b9 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+ .debug_line    0x00001cc7      0xbbd D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+ .debug_line    0x00002884      0x371 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+ .debug_line    0x00002bf5      0x3e2 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+ .debug_line    0x00002fd7      0x7e6 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+ .debug_line    0x000037bd      0x7ec D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+
+.debug_line_str
+                0x00000000      0x798
+ .debug_line_str
+                0x00000000      0x798 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\suite.o
+                                0x323 (size before relaxing)
+ .debug_line_str
+                0x00000798        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\historical.o
+                                0x291 (size before relaxing)
+ .debug_line_str
+                0x00000798        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\unchecked.o
+                                0x172 (size before relaxing)
+ .debug_line_str
+                0x00000798        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\pack.o
+                                0x16d (size before relaxing)
+ .debug_line_str
+                0x00000798        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_calls.o
+                                0x183 (size before relaxing)
+ .debug_line_str
+                0x00000798        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_inline.o
+                                0x190 (size before relaxing)
+ .debug_line_str
+                0x00000798        0x0 D:\ca_runs\20261221T-ca-integration-full-01\_work\int2_opt\firmware\prepare_hwpack.o
+                                0x190 (size before relaxing)

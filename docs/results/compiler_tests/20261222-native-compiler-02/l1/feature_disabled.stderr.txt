@@ -1,0 +1,222 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:1:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.add.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:2:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.add.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:3:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.add.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:4:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.add.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:5:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sub.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:6:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sub.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:7:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sub.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:8:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sub.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:9:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.avg.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:10:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.avg.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:11:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.avg.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:12:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.avg.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:13:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.avgu.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:14:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.avgu.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:15:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.avgu.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:16:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.avgu.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:17:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.min.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:18:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.min.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:19:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.min.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:20:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.min.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:21:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.minu.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:22:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.minu.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:23:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.minu.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:24:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.minu.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:25:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.max.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:26:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.max.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:27:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.max.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:28:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.max.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:29:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.maxu.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:30:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.maxu.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:31:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.maxu.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:32:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.maxu.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:33:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.srl.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:34:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.srl.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:35:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.srl.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:36:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.srl.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:37:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sra.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:38:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sra.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:39:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sra.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:40:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sra.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:41:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sll.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:42:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sll.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:43:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sll.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:44:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sll.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:45:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.abs.n a0, a1
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:46:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.abs.c a0, a1
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:47:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotup.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:48:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotup.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:49:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotup.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:50:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotup.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:51:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotusp.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:52:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotusp.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:53:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotusp.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:54:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotusp.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:55:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotsp.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:56:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotsp.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:57:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotsp.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:58:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotsp.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:59:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotup.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:60:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotup.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:61:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotup.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:62:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotup.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:63:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotusp.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:64:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotusp.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:65:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotusp.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:66:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotusp.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:67:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotsp.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:68:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotsp.sc.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:69:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotsp.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:70:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotsp.sc.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:71:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.qnt.n a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:72:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.qnt.c a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:73:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.dotsp.b a0, a1, a2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\feature_disabled.s:74:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.sdotsp.b a0, a1, a2
+^

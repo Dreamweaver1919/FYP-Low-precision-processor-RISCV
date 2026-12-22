@@ -1,0 +1,9 @@
+test_each_standalone_invocation_is_unique (test_layout.LayoutTests.test_each_standalone_invocation_is_unique) ... ok
+test_escape_is_rejected (test_layout.LayoutTests.test_escape_is_rejected) ... ok
+test_one_run_has_separate_stages (test_layout.LayoutTests.test_one_run_has_separate_stages) ... ok
+test_result_root_cannot_be_reused_as_a_run (test_layout.LayoutTests.test_result_root_cannot_be_reused_as_a_run) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK

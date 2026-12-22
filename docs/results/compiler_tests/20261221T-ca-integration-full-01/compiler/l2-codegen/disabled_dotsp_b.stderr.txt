@@ -1,0 +1,4 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261221T-ca-integration-full-01\compiler\l2-codegen\direct_dotsp_b.c:1:38: error: '__builtin_riscv_xfypnn_dotsp_b' needs target feature xfypnn,32bit
+    1 | unsigned test_dotsp_b(void) { return __builtin_riscv_xfypnn_dotsp_b(0,0); }
+      |                                      ^
+1 error generated.

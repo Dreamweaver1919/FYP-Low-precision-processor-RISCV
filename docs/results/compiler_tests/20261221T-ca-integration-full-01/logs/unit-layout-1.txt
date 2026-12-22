@@ -1,0 +1,18 @@
+test_each_standalone_invocation_is_unique (test_layout.LayoutTests.test_each_standalone_invocation_is_unique) ... ok
+test_escape_is_rejected (test_layout.LayoutTests.test_escape_is_rejected) ... FAIL
+test_one_run_has_separate_stages (test_layout.LayoutTests.test_one_run_has_separate_stages) ... ok
+test_result_root_cannot_be_reused_as_a_run (test_layout.LayoutTests.test_result_root_cannot_be_reused_as_a_run) ... ok
+
+======================================================================
+FAIL: test_escape_is_rejected (test_layout.LayoutTests.test_escape_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_in_process\final year project\FYP-compiler-adaptation-integration\compiler_adaptation\tests\test_layout.py", line 21, in test_escape_is_rejected
+    with self.assertRaises(ValueError):default_output(value)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+FAILED (failures=1)

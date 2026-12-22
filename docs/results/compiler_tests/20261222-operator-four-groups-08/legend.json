@@ -1,0 +1,43 @@
+{
+  "stages": {
+    "0": "measurement boundary",
+    "1": "weight layout / output init",
+    "2": "im2col + activation layout",
+    "3": "MMIO upload",
+    "4": "MAC / array start + polling",
+    "5": "INT32 readback",
+    "6": "output quantization + packing"
+  },
+  "colors": [
+    {
+      "id": 0,
+      "color": "#397fb9",
+      "meaning": "preparation / quantization"
+    },
+    {
+      "id": 1,
+      "color": "#f28b27",
+      "meaning": "memory IO"
+    },
+    {
+      "id": 2,
+      "color": "#31965d",
+      "meaning": "MAC / array invocation"
+    },
+    {
+      "id": 3,
+      "color": "#a9c5dd",
+      "meaning": "preparation wait"
+    },
+    {
+      "id": 4,
+      "color": "#f8cb9b",
+      "meaning": "memory wait"
+    },
+    {
+      "id": 5,
+      "color": "#a5d2b7",
+      "meaning": "MAC / invocation wait"
+    }
+  ]
+}

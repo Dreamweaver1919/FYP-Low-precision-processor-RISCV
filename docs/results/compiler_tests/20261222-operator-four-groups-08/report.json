@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "analysis_started_utc": "2026-12-22T12:03:27.627362+00:00",
+  "analysis_elapsed_seconds": 153.875,
+  "analysis_source_sha256": "57ecba954785e2e4c5a68cae10ff6ff2f3780dc4668f5152372fcb32d868cb63",
+  "jobs": 64,
+  "epochs": 128,
+  "selected_cases": [
+    0,
+    4,
+    8,
+    14
+  ],
+  "scope": "complete synthetic operator, no physical FPGA execution",
+  "clock_hz": 100000000,
+  "clock_note": "RTL time conversion only; not achieved FPGA Fmax",
+  "instruction_cycles_note": "issue-slot carry attribution is descriptive, not an isolated instruction execution latency or causal stall proof"
+}

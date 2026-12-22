@@ -1,0 +1,52 @@
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/AMD/AMDDesignTools/2026.2/Vivado/bin/unwrapped/win64.o/xelab.exe xil_defaultlib.tb_fyp_nn_system xil_defaultlib.glbl -L unisims_ver --file generics.args --mt 2 --snapshot integration 
+INFO: [XSIM 43-3493] Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.cv32e40p_apu_core_pkg
+Compiling package xil_defaultlib.cv32e40p_pkg
+Compiling package xil_defaultlib.cv32e40p_fpu_pkg
+Compiling module xil_defaultlib.fyp_systolic_pe
+Compiling module xil_defaultlib.fyp_systolic_default
+Compiling module unisims_ver.BUFGCE
+Compiling module xil_defaultlib.cv32e40p_clock_gate
+Compiling module xil_defaultlib.cv32e40p_sleep_unit_default
+Compiling module xil_defaultlib.cv32e40p_prefetch_controller(DEP...
+Compiling module xil_defaultlib.cv32e40p_fifo(DEPTH=32'b010)
+Compiling module xil_defaultlib.cv32e40p_obi_interface_default
+Compiling module xil_defaultlib.cv32e40p_prefetch_buffer_default
+Compiling module xil_defaultlib.cv32e40p_aligner
+Compiling module xil_defaultlib.cv32e40p_compressed_decoder
+Compiling module xil_defaultlib.cv32e40p_if_stage(COREV_PULP=1)
+Compiling module xil_defaultlib.cv32e40p_register_file(ADDR_WIDT...
+Compiling module xil_defaultlib.cv32e40p_decoder(COREV_XPULPNN=1...
+Compiling module xil_defaultlib.cv32e40p_controller(COREV_PULP=1...
+Compiling module xil_defaultlib.cv32e40p_int_controller_default
+Compiling module xil_defaultlib.cv32e40p_hwloop_regs_default
+Compiling module xil_defaultlib.cv32e40p_id_stage(COREV_XPULPNN=...
+Compiling module xil_defaultlib.cv32e40p_nn_quant
+Compiling module xil_defaultlib.cv32e40p_popcnt
+Compiling module xil_defaultlib.cv32e40p_ff_one_default
+Compiling module xil_defaultlib.cv32e40p_alu_div_default
+Compiling module xil_defaultlib.cv32e40p_nn_alu_default
+Compiling module xil_defaultlib.cv32e40p_nn_alu(ELEM_BITS=2)
+Compiling module xil_defaultlib.cv32e40p_alu(COREV_XPULPNN=1)
+Compiling module xil_defaultlib.cv32e40p_nn_dotp_default
+Compiling module xil_defaultlib.cv32e40p_nn_dotp(ELEM_BITS=2)
+Compiling module xil_defaultlib.cv32e40p_mult(COREV_XPULPNN=1)
+Compiling module xil_defaultlib.cv32e40p_ex_stage(COREV_PULP=1,C...
+Compiling module xil_defaultlib.cv32e40p_obi_interface(TRANS_STA...
+Compiling module xil_defaultlib.cv32e40p_load_store_unit(COREV_X...
+Compiling module xil_defaultlib.cv32e40p_cs_registers(COREV_PULP...
+Compiling module xil_defaultlib.cv32e40p_core(COREV_PULP=1,COREV...
+Compiling module xil_defaultlib.cv32e40p_top(COREV_PULP=1,COREV_...
+Compiling module xil_defaultlib.fyp_nn_system(COREV_XPULPNN=1,SI...
+Compiling module xil_defaultlib.tb_fyp_nn_system(NN_ENABLE=1,EXP...
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot integration

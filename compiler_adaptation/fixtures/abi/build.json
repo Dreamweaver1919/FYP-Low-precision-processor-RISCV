@@ -1,0 +1,543 @@
+{
+  "status": "PASS",
+  "test": "l0_full",
+  "optimization": "O2",
+  "seed": 20261219,
+  "command": [
+    "C:/Users/CEG/AppData/Local/xPacks/riscv-none-elf-gcc/xpack-riscv-none-elf-gcc-15.2.0-1/bin\\riscv-none-elf-gcc.exe",
+    "-march=rv32imc_zicsr",
+    "-mabi=ilp32",
+    "-mcmodel=medany",
+    "-fno-use-linker-plugin",
+    "-nostdlib",
+    "-nostartfiles",
+    "-ffreestanding",
+    "-fno-pic",
+    "-fno-pie",
+    "-msmall-data-limit=0",
+    "-mno-relax",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-fno-tree-vectorize",
+    "-fno-tree-slp-vectorize",
+    "-fno-lto",
+    "-fno-builtin",
+    "-I",
+    "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\l0\\full",
+    "-I",
+    "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\l0\\full",
+    "-I",
+    "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\verification\\sw\\common",
+    "-T",
+    "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\verification\\sw\\common\\link.ld",
+    "-Wl,-Map=D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\l0\\full\\test.map",
+    "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\verification\\sw\\common\\crt0.S",
+    "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\verification\\sw\\common\\vectors.S",
+    "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\l0\\full\\reference.c",
+    "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\l0\\full\\kernels.c",
+    "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\l0\\full\\suite.c",
+    "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\l0\\full\\dispatch.c",
+    "-o",
+    "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\l0\\full\\test.elf"
+  ],
+  "toolchain": "riscv-none-elf-gcc.exe (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0",
+  "forms": [
+    {
+      "name": "add.n",
+      "words": [
+        "78c5857b"
+      ]
+    },
+    {
+      "name": "add.sc.n",
+      "words": [
+        "78c5c57b"
+      ]
+    },
+    {
+      "name": "add.c",
+      "words": [
+        "78c5957b"
+      ]
+    },
+    {
+      "name": "add.sc.c",
+      "words": [
+        "78c5d57b"
+      ]
+    },
+    {
+      "name": "sub.n",
+      "words": [
+        "7cc5857b"
+      ]
+    },
+    {
+      "name": "sub.sc.n",
+      "words": [
+        "7cc5c57b"
+      ]
+    },
+    {
+      "name": "sub.c",
+      "words": [
+        "7cc5957b"
+      ]
+    },
+    {
+      "name": "sub.sc.c",
+      "words": [
+        "7cc5d57b"
+      ]
+    },
+    {
+      "name": "avg.n",
+      "words": [
+        "84c5857b"
+      ]
+    },
+    {
+      "name": "avg.sc.n",
+      "words": [
+        "84c5c57b"
+      ]
+    },
+    {
+      "name": "avg.c",
+      "words": [
+        "84c5957b"
+      ]
+    },
+    {
+      "name": "avg.sc.c",
+      "words": [
+        "84c5d57b"
+      ]
+    },
+    {
+      "name": "avgu.n",
+      "words": [
+        "8cc5857b"
+      ]
+    },
+    {
+      "name": "avgu.sc.n",
+      "words": [
+        "8cc5c57b"
+      ]
+    },
+    {
+      "name": "avgu.c",
+      "words": [
+        "8cc5957b"
+      ]
+    },
+    {
+      "name": "avgu.sc.c",
+      "words": [
+        "8cc5d57b"
+      ]
+    },
+    {
+      "name": "min.n",
+      "words": [
+        "94c5857b"
+      ]
+    },
+    {
+      "name": "min.sc.n",
+      "words": [
+        "94c5c57b"
+      ]
+    },
+    {
+      "name": "min.c",
+      "words": [
+        "94c5957b"
+      ]
+    },
+    {
+      "name": "min.sc.c",
+      "words": [
+        "94c5d57b"
+      ]
+    },
+    {
+      "name": "minu.n",
+      "words": [
+        "9cc5857b"
+      ]
+    },
+    {
+      "name": "minu.sc.n",
+      "words": [
+        "9cc5c57b"
+      ]
+    },
+    {
+      "name": "minu.c",
+      "words": [
+        "9cc5957b"
+      ]
+    },
+    {
+      "name": "minu.sc.c",
+      "words": [
+        "9cc5d57b"
+      ]
+    },
+    {
+      "name": "max.n",
+      "words": [
+        "a4c5857b"
+      ]
+    },
+    {
+      "name": "max.sc.n",
+      "words": [
+        "a4c5c57b"
+      ]
+    },
+    {
+      "name": "max.c",
+      "words": [
+        "a4c5957b"
+      ]
+    },
+    {
+      "name": "max.sc.c",
+      "words": [
+        "a4c5d57b"
+      ]
+    },
+    {
+      "name": "maxu.n",
+      "words": [
+        "acc5857b"
+      ]
+    },
+    {
+      "name": "maxu.sc.n",
+      "words": [
+        "acc5c57b"
+      ]
+    },
+    {
+      "name": "maxu.c",
+      "words": [
+        "acc5957b"
+      ]
+    },
+    {
+      "name": "maxu.sc.c",
+      "words": [
+        "acc5d57b"
+      ]
+    },
+    {
+      "name": "srl.n",
+      "words": [
+        "b0c5857b"
+      ]
+    },
+    {
+      "name": "srl.sc.n",
+      "words": [
+        "b0c5c57b"
+      ]
+    },
+    {
+      "name": "srl.c",
+      "words": [
+        "b0c5957b"
+      ]
+    },
+    {
+      "name": "srl.sc.c",
+      "words": [
+        "b0c5d57b"
+      ]
+    },
+    {
+      "name": "sra.n",
+      "words": [
+        "b4c5857b"
+      ]
+    },
+    {
+      "name": "sra.sc.n",
+      "words": [
+        "b4c5c57b"
+      ]
+    },
+    {
+      "name": "sra.c",
+      "words": [
+        "b4c5957b"
+      ]
+    },
+    {
+      "name": "sra.sc.c",
+      "words": [
+        "b4c5d57b"
+      ]
+    },
+    {
+      "name": "sll.n",
+      "words": [
+        "bcc5857b"
+      ]
+    },
+    {
+      "name": "sll.sc.n",
+      "words": [
+        "bcc5c57b"
+      ]
+    },
+    {
+      "name": "sll.c",
+      "words": [
+        "bcc5957b"
+      ]
+    },
+    {
+      "name": "sll.sc.c",
+      "words": [
+        "bcc5d57b"
+      ]
+    },
+    {
+      "name": "abs.n",
+      "words": [
+        "c405857b"
+      ]
+    },
+    {
+      "name": "abs.c",
+      "words": [
+        "c405957b"
+      ]
+    },
+    {
+      "name": "dotup.n",
+      "words": [
+        "ccc5857b"
+      ]
+    },
+    {
+      "name": "dotup.sc.n",
+      "words": [
+        "ccc5c57b"
+      ]
+    },
+    {
+      "name": "dotup.c",
+      "words": [
+        "ccc5957b"
+      ]
+    },
+    {
+      "name": "dotup.sc.c",
+      "words": [
+        "ccc5d57b"
+      ]
+    },
+    {
+      "name": "dotusp.n",
+      "words": [
+        "d4c5857b"
+      ]
+    },
+    {
+      "name": "dotusp.sc.n",
+      "words": [
+        "d4c5c57b"
+      ]
+    },
+    {
+      "name": "dotusp.c",
+      "words": [
+        "d4c5957b"
+      ]
+    },
+    {
+      "name": "dotusp.sc.c",
+      "words": [
+        "d4c5d57b"
+      ]
+    },
+    {
+      "name": "dotsp.n",
+      "words": [
+        "dcc5857b"
+      ]
+    },
+    {
+      "name": "dotsp.sc.n",
+      "words": [
+        "dcc5c57b"
+      ]
+    },
+    {
+      "name": "dotsp.c",
+      "words": [
+        "dcc5957b"
+      ]
+    },
+    {
+      "name": "dotsp.sc.c",
+      "words": [
+        "dcc5d57b"
+      ]
+    },
+    {
+      "name": "sdotup.n",
+      "words": [
+        "e4c5857b"
+      ]
+    },
+    {
+      "name": "sdotup.sc.n",
+      "words": [
+        "e4c5c57b"
+      ]
+    },
+    {
+      "name": "sdotup.c",
+      "words": [
+        "e4c5957b"
+      ]
+    },
+    {
+      "name": "sdotup.sc.c",
+      "words": [
+        "e4c5d57b"
+      ]
+    },
+    {
+      "name": "sdotusp.n",
+      "words": [
+        "e8c5857b"
+      ]
+    },
+    {
+      "name": "sdotusp.sc.n",
+      "words": [
+        "e8c5c57b"
+      ]
+    },
+    {
+      "name": "sdotusp.c",
+      "words": [
+        "e8c5957b"
+      ]
+    },
+    {
+      "name": "sdotusp.sc.c",
+      "words": [
+        "e8c5d57b"
+      ]
+    },
+    {
+      "name": "sdotsp.n",
+      "words": [
+        "ec6884fb",
+        "ecc5857b",
+        "edde057b"
+      ]
+    },
+    {
+      "name": "sdotsp.sc.n",
+      "words": [
+        "ecc5c57b"
+      ]
+    },
+    {
+      "name": "sdotsp.c",
+      "words": [
+        "ec6894fb",
+        "ecc5957b",
+        "edde157b"
+      ]
+    },
+    {
+      "name": "sdotsp.sc.c",
+      "words": [
+        "ecc5d57b"
+      ]
+    },
+    {
+      "name": "qnt.n",
+      "words": [
+        "f4e586fb"
+      ]
+    },
+    {
+      "name": "qnt.c",
+      "words": [
+        "f4e596fb"
+      ]
+    },
+    {
+      "name": "dotsp.b",
+      "words": [
+        "90c5957b"
+      ]
+    },
+    {
+      "name": "sdotsp.b",
+      "words": [
+        "a86894fb",
+        "a8c5957b",
+        "a9de157b"
+      ]
+    }
+  ],
+  "encoding_optimization_checks": {
+    "O0": 74,
+    "O2": 74,
+    "O3": 74
+  },
+  "native": {
+    "scope": "native scalar C oracle and packing",
+    "status": "PASS",
+    "instruction_vectors": 3070,
+    "packing_checks": 1226,
+    "kernel_cases": 135,
+    "failures": 0
+  },
+  "signature_words": 479,
+  "sources": {
+    "l0/full/build.py": "eaad490140abc34748ab4a1ef46547617bb23009c9234190074d4a910383fe8f",
+    "l0/full/capture.tcl": "192b7601d841d77a1fa17c90f40201f09b2e6a59ed66883e533b8716a3bb9cb4",
+    "l0/full/check.py": "e75243330e6e438b37e33f6b808ea77104b70f1f39006b1dfdf2091e8c51cdcc",
+    "l0/full/generate.py": "ec888a068065a82f4f92b14ab9f9af528b843e4f593b69b95f1b959922761afe",
+    "l0/full/intrinsics.h": "d09594bcacf32f43881c11bf148caf3ced438d10596d54bfc5240cf8eb623524",
+    "l0/full/kernels.c": "3ecf7377339e1607ef5e7773901724484d5aa42019197170a4e29d9505e62007",
+    "l0/full/reference.c": "835d72bcbf201fa733aa65d2f68387232a3d7d243b7e5557c0f0516941d37935",
+    "l0/full/reference.h": "6404f932941b300560fb958a1fb435c8a9e369135e739122fbb3a4b115ae132d",
+    "l0/full/run_board.py": "bb9c8495211be99c7ae6b6dd100d1b2713e3f2960cc9a0645716a5cf1e0844f5",
+    "l0/full/suite.c": "306a15293cf6c46057a55bbe543d643fafb99d8e6064c73eca04722812474605",
+    "l0/full/test_full.py": "795f41c0fb4261c1eb3c0d4755b64ff32cb0ca6e11dbccd211ffea2be80415c5",
+    "verification/manifests/xpulpnn_isa.json": "dcfeafb93908f92bf8e1bf069a735b4e3f91a4057d8ba7e13536bfdbfb3e60c2",
+    "verification/model/packed.py": "741e29a2ef4f1a7c9a4e8976cfa5fc5f711a4ee65a84c640fe073b52f4a49e45",
+    "verification/model/quant.py": "9a7d66c8ca9395aeb41785dcb7061f707a8cb67713b2a057a9711a13ff1aca8f",
+    "verification/sw/common/crt0.S": "972e071e0a9b9c5fc0978d5a833b26debae73835551a0987a68d083abb54d4d5",
+    "verification/sw/common/link.ld": "bb88c02425eb630ca332465043e9259f5306c98ce71de96fb189a102a9dc8a95",
+    "verification/sw/common/vectors.S": "394756f5b181b53d110887080de716994324abc9f202aaf18aa240179adb7f5e",
+    "verification/sw/common/xpulpnn.h": "9de685bb813887afe7840b09d3bf7ef8b46f7c41b1c783be0fd13a0d97cf4ee9"
+  },
+  "files": {
+    "test.elf": "5e4294609091e4edd8d6a072d0e3381d59805ed29f09f17897e2f46b638b7679",
+    "test.disasm": "621fbdaca997e601ffcbc8fce5ff7ba463f82a80ab5b2c6af99edaab5ffa26eb",
+    "imem.hex": "fa30108465fee5747927f88c6ebb9340595d81bbdd862468f8407426b92270a6",
+    "dmem.hex": "591eb7ddfc7ae37061e60600eba5d524ff64e8aa515dde8ab41f2ea1a8154d10",
+    "expected.json": "10f47e093be9592fe2ee248bbc563ec095c0e01e7afd12a37557662f8797412d",
+    "vectors.csv": "ec6f9bb703a0faa10687c038afa27ed652d26688c96c5dd4f8b898aef8217d29",
+    "vectors.h": "f639e40501ca89140fb72e3aaf6ea686f0944880fa5d356c4bd8622baa438563",
+    "dispatch.c": "5fb72ef03025fb101edd234f4979381c140143cedb6cbf2d33dafd22d2fd2cf3"
+  }
+}

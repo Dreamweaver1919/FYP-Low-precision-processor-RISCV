@@ -1,0 +1,1 @@
+# RUN: not llvm-mc -triple=riscv64 -mattr=+xfypnn "%overlay/xfypnn-valid.s" 2>&1 | FileCheck "%overlay/xfypnn-valid.s" --check-prefix=RV64

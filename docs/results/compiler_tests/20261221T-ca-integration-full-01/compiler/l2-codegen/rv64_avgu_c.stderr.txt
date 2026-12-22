@@ -1,0 +1,4 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261221T-ca-integration-full-01\compiler\l2-codegen\direct_avgu_c.c:1:37: error: '__builtin_riscv_xfypnn_avgu_c' needs target feature xfypnn,32bit
+    1 | unsigned test_avgu_c(void) { return __builtin_riscv_xfypnn_avgu_c(0,0); }
+      |                                     ^
+1 error generated.

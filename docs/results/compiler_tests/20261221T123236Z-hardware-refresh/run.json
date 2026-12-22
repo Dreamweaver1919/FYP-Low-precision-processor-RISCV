@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "hardware_base": "7c75c86bce7bf73606dce3cd04f879b07517d89c",
+  "scope": "upstream portable packing regression: model, input layout and published counter checks",
+  "command": [
+    "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "verification/tests",
+    "-p",
+    "test_packing.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "log_sha256": "5677a43c9d1425ef9355f16075e368b67a8ce167a1393733369b7d09b7b0843b",
+  "compiler_new_packing_builtins": "PENDING",
+  "new_2x2_evaluation": "PENDING",
+  "rtl_rerun": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "power": "NOT_RUN",
+  "log": "packing-portable.txt"
+}

@@ -1,0 +1,33 @@
+name: Compiler adaptation portable tests
+on:
+  push:
+  pull_request:
+jobs:
+  compiler-host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
+      - name: Existing compiler and platform portable regression
+        env:
+          RISCV_GCC_PREFIX: riscv64-unknown-elf-
+          REQUIRE_RISCV_TOOLCHAIN: '1'
+        run: python compiler_adaptation/run.py --run-id ci-portable
+      - name: Complete-operator contracts
+        run: python -m unittest discover -s compiler_adaptation/operator_eval -p test_operator.py -v
+      - name: Four groups, host functional results only
+        run: python compiler_adaptation/operator_eval/run.py --host-only --run-id ci-operator-host
+      - name: Verify published RTL packet identities
+        run: python compiler_adaptation/operator_eval/seal.py --verify --run docs/results/compiler_tests/20261222-operator-four-groups-08
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compiler-host-results
+          path: |
+            docs/results/compiler_tests/ci-portable
+            docs/results/compiler_tests/ci-operator-host

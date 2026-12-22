@@ -1,0 +1,128 @@
+PASS RTL trace baseline 101 0 0 0
+Progress 1/64 baseline-c101-b0-m0-f0
+PASS RTL trace baseline 101 1 0 0
+Progress 2/64 baseline-c101-b1-m0-f0
+PASS RTL trace nn 101 2 0 0
+Progress 3/64 nn-c101-b2-m0-f0
+PASS RTL trace nn 101 3 0 0
+Progress 4/64 nn-c101-b3-m0-f0
+PASS RTL trace nn 101 4 0 0
+Progress 5/64 nn-c101-b4-m0-f0
+PASS RTL trace nn 101 5 0 0
+Progress 6/64 nn-c101-b5-m0-f0
+PASS RTL trace nn 101 6 0 0
+Progress 7/64 nn-c101-b6-m0-f0
+PASS RTL trace baseline 82 0 0 0
+Progress 8/64 baseline-c82-b0-m0-f0
+PASS RTL trace baseline 82 1 0 0
+Progress 9/64 baseline-c82-b1-m0-f0
+PASS RTL trace nn 82 2 0 0
+Progress 10/64 nn-c82-b2-m0-f0
+PASS RTL trace nn 82 3 0 0
+Progress 11/64 nn-c82-b3-m0-f0
+PASS RTL trace nn 82 4 0 0
+Progress 12/64 nn-c82-b4-m0-f0
+PASS RTL trace nn 82 5 0 0
+Progress 13/64 nn-c82-b5-m0-f0
+PASS RTL trace nn 82 6 0 0
+Progress 14/64 nn-c82-b6-m0-f0
+PASS RTL trace baseline 52 0 0 0
+Progress 15/64 baseline-c52-b0-m0-f0
+PASS RTL trace baseline 52 1 0 0
+Progress 16/64 baseline-c52-b1-m0-f0
+PASS RTL trace nn 52 2 0 0
+Progress 17/64 nn-c52-b2-m0-f0
+PASS RTL trace nn 52 3 0 0
+Progress 18/64 nn-c52-b3-m0-f0
+PASS RTL trace nn 52 4 0 0
+Progress 19/64 nn-c52-b4-m0-f0
+PASS RTL trace nn 52 5 0 0
+Progress 20/64 nn-c52-b5-m0-f0
+PASS RTL trace nn 52 6 0 0
+Progress 21/64 nn-c52-b6-m0-f0
+PASS RTL trace baseline 98 0 0 0
+Progress 22/64 baseline-c98-b0-m0-f0
+PASS RTL trace baseline 98 1 0 0
+Progress 23/64 baseline-c98-b1-m0-f0
+PASS RTL trace nn 98 2 0 0
+Progress 24/64 nn-c98-b2-m0-f0
+PASS RTL trace nn 98 3 0 0
+Progress 25/64 nn-c98-b3-m0-f0
+PASS RTL trace nn 98 4 0 0
+Progress 26/64 nn-c98-b4-m0-f0
+PASS RTL trace nn 98 5 0 0
+Progress 27/64 nn-c98-b5-m0-f0
+PASS RTL trace nn 98 6 0 0
+Progress 28/64 nn-c98-b6-m0-f0
+PASS RTL trace baseline 60 0 0 0
+Progress 29/64 baseline-c60-b0-m0-f0
+PASS RTL trace baseline 60 1 0 0
+Progress 30/64 baseline-c60-b1-m0-f0
+PASS RTL trace nn 60 2 0 0
+Progress 31/64 nn-c60-b2-m0-f0
+PASS RTL trace nn 60 3 0 0
+Progress 32/64 nn-c60-b3-m0-f0
+PASS RTL trace nn 60 4 0 0
+Progress 33/64 nn-c60-b4-m0-f0
+PASS RTL trace nn 60 5 0 0
+Progress 34/64 nn-c60-b5-m0-f0
+PASS RTL trace nn 60 6 0 0
+Progress 35/64 nn-c60-b6-m0-f0
+PASS RTL trace baseline 104 0 0 0
+Progress 36/64 baseline-c104-b0-m0-f0
+PASS RTL trace baseline 104 1 0 0
+Progress 37/64 baseline-c104-b1-m0-f0
+PASS RTL trace nn 104 2 0 0
+Progress 38/64 nn-c104-b2-m0-f0
+PASS RTL trace nn 104 3 0 0
+Progress 39/64 nn-c104-b3-m0-f0
+PASS RTL trace nn 104 4 0 0
+Progress 40/64 nn-c104-b4-m0-f0
+PASS RTL trace nn 104 5 0 0
+Progress 41/64 nn-c104-b5-m0-f0
+PASS RTL trace nn 104 6 0 0
+Progress 42/64 nn-c104-b6-m0-f0
+PASS RTL trace baseline 67 0 0 0
+Progress 43/64 baseline-c67-b0-m0-f0
+PASS RTL trace baseline 67 1 0 0
+Progress 44/64 baseline-c67-b1-m0-f0
+PASS RTL trace nn 67 2 0 0
+Progress 45/64 nn-c67-b2-m0-f0
+PASS RTL trace nn 67 3 0 0
+Progress 46/64 nn-c67-b3-m0-f0
+PASS RTL trace nn 67 4 0 0
+Progress 47/64 nn-c67-b4-m0-f0
+PASS RTL trace nn 67 5 0 0
+Progress 48/64 nn-c67-b5-m0-f0
+PASS RTL trace nn 67 6 0 0
+Progress 49/64 nn-c67-b6-m0-f0
+PASS RTL trace baseline 101 1 768 0
+Progress 50/64 baseline-c101-b1-m768-f0
+PASS RTL trace nn 101 2 768 0
+Progress 51/64 nn-c101-b2-m768-f0
+PASS RTL trace nn 101 3 768 0
+Progress 52/64 nn-c101-b3-m768-f0
+PASS RTL trace nn 101 4 768 0
+Progress 53/64 nn-c101-b4-m768-f0
+PASS RTL trace nn 101 5 768 0
+Progress 54/64 nn-c101-b5-m768-f0
+PASS RTL trace nn 101 6 768 0
+Progress 55/64 nn-c101-b6-m768-f0
+PASS RTL trace nn 101 0 0 0
+Progress 56/64 nn-c101-b0-m0-f0
+PASS RTL trace nn 101 1 0 0
+Progress 57/64 nn-c101-b1-m0-f0
+PASS RTL trace control 101 1 0 0
+Progress 58/64 control-c101-b1-m0-f0
+PASS RTL trace nn 101 5 0 1
+Progress 59/64 nn-c101-b5-m0-f1
+PASS RTL trace nn 101 5 0 2
+Progress 60/64 nn-c101-b5-m0-f2
+PASS RTL trace nn 101 5 0 3
+Progress 61/64 nn-c101-b5-m0-f3
+PASS RTL trace nn 101 6 0 1
+Progress 62/64 nn-c101-b6-m0-f1
+PASS RTL trace nn 101 6 0 2
+Progress 63/64 nn-c101-b6-m0-f2
+PASS RTL trace nn 101 6 0 3
+Progress 64/64 nn-c101-b6-m0-f3

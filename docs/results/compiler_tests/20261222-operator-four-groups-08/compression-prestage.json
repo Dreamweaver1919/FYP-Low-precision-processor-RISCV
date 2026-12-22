@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "completed_jobs": 60,
+  "compressed_bytes": 207896995,
+  "scope": "lossless CSV compression of completed jobs only"
+}

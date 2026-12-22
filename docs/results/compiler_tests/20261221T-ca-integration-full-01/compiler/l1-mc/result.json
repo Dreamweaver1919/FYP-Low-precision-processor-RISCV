@@ -1,0 +1,311 @@
+{
+  "status": "PASS",
+  "scope": "real LLVM MC assembly/disassembly and L0 byte parity",
+  "llvm_commit": "2078da43e25a4623cab2d0d60decddf709aaea28",
+  "extension": "xfypnn",
+  "seed": 20261219,
+  "checks": [
+    {
+      "name": "encoding_matrix",
+      "status": "PASS",
+      "forms": 74,
+      "cases": 3922,
+      "all_register_fields": "0..31",
+      "bytes": 15688
+    },
+    {
+      "name": "l0_insn_parity",
+      "status": "PASS",
+      "cases": 3922,
+      "text_sha256": "e80f5a0571e6d6f13144c1a692aa16ae1cb1b6611eaffb1012690e0e8e44a7c5"
+    },
+    {
+      "name": "object_roundtrip",
+      "status": "PASS",
+      "cases": 3922
+    },
+    {
+      "name": "mc_operand_metadata",
+      "status": "PASS",
+      "forms": 74,
+      "tied_accumulator_forms": 13
+    },
+    {
+      "name": "feature_disabled",
+      "status": "PASS",
+      "forms": 74
+    },
+    {
+      "name": "rv64_rejected",
+      "status": "PASS",
+      "forms": 74
+    },
+    {
+      "name": "raw_enabled",
+      "status": "PASS",
+      "recognized": 74
+    },
+    {
+      "name": "raw_disabled",
+      "status": "PASS",
+      "recognized": 0
+    },
+    {
+      "name": "raw_rv64",
+      "status": "PASS",
+      "recognized": 0
+    },
+    {
+      "name": "reserved_encodings",
+      "status": "PASS",
+      "cases": 376
+    },
+    {
+      "name": "invalid_operands",
+      "status": "PASS",
+      "cases": 6
+    },
+    {
+      "name": "architecture_attribute",
+      "status": "PASS",
+      "forms": 74
+    },
+    {
+      "name": "option_scope",
+      "status": "PASS"
+    },
+    {
+      "name": "frozen_l0_elf",
+      "status": "PASS",
+      "forms": 74,
+      "instruction_sites": 80,
+      "elf_sha256": "5e4294609091e4edd8d6a072d0e3381d59805ed29f09f17897e2f46b638b7679"
+    },
+    {
+      "name": "llvm_lit",
+      "status": "PASS"
+    }
+  ],
+  "commands": [
+    {
+      "label": "matrix",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv32",
+        "-mattr=+xfypnn",
+        "-show-encoding",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\matrix.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "object",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv32",
+        "-mattr=+xfypnn",
+        "-filetype=obj",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\matrix.s",
+        "-o",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\matrix.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "l0-gcc",
+      "command": [
+        "C:/Users/CEG/AppData/Local/xPacks/riscv-none-elf-gcc/xpack-riscv-none-elf-gcc-15.2.0-1/bin\\riscv-none-elf-gcc.exe",
+        "-march=rv32im",
+        "-mabi=ilp32",
+        "-c",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\l0-insn.s",
+        "-o",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\l0-insn.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "disassembly",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-objdump.exe",
+        "-d",
+        "--mattr=+xfypnn",
+        "--no-show-raw-insn",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\matrix.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "roundtrip",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv32",
+        "-mattr=+xfypnn",
+        "-show-encoding",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\roundtrip.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "mc_operand_metadata",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv32",
+        "-mattr=+xfypnn",
+        "-show-inst",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\metadata.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "feature_disabled",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv32",
+        "-mattr=-xfypnn",
+        "-show-encoding",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\feature_disabled.s"
+      ],
+      "returncode": 1
+    },
+    {
+      "label": "rv64_rejected",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv64",
+        "-mattr=+xfypnn",
+        "-show-encoding",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\rv64_rejected.s"
+      ],
+      "returncode": 1
+    },
+    {
+      "label": "raw_enabled",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv32",
+        "-mattr=+xfypnn",
+        "--disassemble"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "raw_disabled",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv32",
+        "-mattr=-xfypnn",
+        "--disassemble"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "raw_rv64",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv64",
+        "-mattr=+xfypnn",
+        "--disassemble"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "reserved_encodings",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv32",
+        "-mattr=+xfypnn",
+        "--disassemble"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "invalid_operands",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv32",
+        "-mattr=+xfypnn",
+        "-show-encoding",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\invalid_operands.s"
+      ],
+      "returncode": 1
+    },
+    {
+      "label": "architecture_attribute",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv32",
+        "-mattr=-xfypnn",
+        "-show-encoding",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\architecture_attribute.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "option_scope",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-mc.exe",
+        "-triple=riscv32",
+        "-mattr=-xfypnn",
+        "-show-encoding",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\option_scope.s"
+      ],
+      "returncode": 1
+    },
+    {
+      "label": "frozen_l0_elf",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-objdump.exe",
+        "-d",
+        "--mattr=+xfypnn",
+        "--no-show-raw-insn",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\fixtures\\abi\\l0-test.elf"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "frozen_l0_disabled",
+      "command": [
+        "D:\\project_in_process\\llvm-l1\\build\\bin\\llvm-objdump.exe",
+        "-d",
+        "--mattr=-xfypnn",
+        "--no-show-raw-insn",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\fixtures\\abi\\l0-test.elf"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "llvm_lit",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\llvm-l1\\source\\llvm\\utils\\lit\\lit.py",
+        "-v",
+        "-Dllvm_tools_dir=D:\\project_in_process\\llvm-l1\\build\\bin",
+        "-Dtest_exec_root=D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261221T-ca-integration-full-01\\compiler\\l1-mc\\lit",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l1\\tests"
+      ],
+      "returncode": 0
+    }
+  ],
+  "patch_sha256": "6186f915f3afc3c5848d16217d18574619c6d7e1f2fe85845f8b41a7d75f0eaa",
+  "build_sha256": "9400f91c78832782fd71726d4650d0b541f7b3ac69a6ae5d59a7e87e7496fb29",
+  "forms": 74,
+  "new_forms": 72,
+  "legacy_forms": 2,
+  "matrix_cases": 3922,
+  "l0_elf_sha256": "5e4294609091e4edd8d6a072d0e3381d59805ed29f09f17897e2f46b638b7679",
+  "tools_sha256": {
+    "llvm-mc": "5940f166468a81efdf3c9e13d6f33ea86b354f2bc757cef7acbae4574d0fa25e",
+    "llvm-objdump": "f44c2306e40db12ba72a41f3bb869dc0aabb69d6e64bb896a48858571afff9ba",
+    "llvm-readobj": "14d8af3fe2d1191c0f248f0ce4755a5bb66cb565e8c09a9a8217dbe36576f290",
+    "FileCheck": "50e9d2344e0cffe10cc295e9b1a1c12605682136dc789181fe6e5e950f2ad224",
+    "not": "7466584e67fe9088e1b6a76920a9e52de48c3cacaca47729cb8d82c1f158532d"
+  },
+  "artifacts_sha256": {
+    "matrix.json": "ec4852ecf558c8b327e2e884a16358c46ea2c70480a930d88485154e43ccf0e5",
+    "matrix.o": "3f8f00741b3ea92c8cafbd1942e1d2c139fbffc3205707898e7310296bcca606",
+    "l0-insn.o": "20ea40abf44e42b29e014e306a942a099f21120bc872a55afc336c07801f2244",
+    "matrix.s": "9bd71732653adcc4767e8afd7d8a2d5d64b8e5d1639d4e0e20d41a26ef8fdb4b",
+    "roundtrip.s": "9bd71732653adcc4767e8afd7d8a2d5d64b8e5d1639d4e0e20d41a26ef8fdb4b"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "hardware_base": "7c75c86bce7bf73606dce3cd04f879b07517d89c",
+  "previous_hardware_base": "85f4df5a1740428f7df8a353874be9041c0e518e",
+  "state": "READY_FOR_TEAM_REVIEW",
+  "legacy_compiler_forms": 74,
+  "new_hardware_packing_forms": [
+    "narrow.n",
+    "narrow.c",
+    "zip.n",
+    "zip.c"
+  ],
+  "note": "Compiler and evaluation code are isolated under compiler_adaptation. Packed and byte input profiles have separate matched B0/E1/E2/E3 comparisons. Historical 85f4df5 results remain labeled historical.",
+  "native_llvm_forms": 74,
+  "packing_interface": "Four hardware forms through .insn; no native LLVM pack builtins claimed",
+  "complete_operator_run": "docs/results/compiler_tests/20261222-operator-four-groups-08",
+  "rtl_jobs": 64,
+  "reset_epochs": 128,
+  "automatic_kernel_mapping": false,
+  "hardware_files_modified": false
+}

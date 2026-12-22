@@ -1,0 +1,4 @@
+--generic_top "NN_ENABLE=1"
+--generic_top "EXPECTED_WORDS=1903"
+--generic_top "DIGEST_WORDS=247"
+--generic_top "MAX_CYCLES=10000000"

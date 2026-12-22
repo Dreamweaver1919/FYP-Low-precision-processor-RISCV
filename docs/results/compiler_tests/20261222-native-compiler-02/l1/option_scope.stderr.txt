@@ -1,0 +1,3 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-02\l1\option_scope.s:5:1: error: instruction requires the following: 'Xfypnn' (FYP DATE2020-local-v1 low-precision operations)
+xpulpnn.add.n a0, a1, a2
+^

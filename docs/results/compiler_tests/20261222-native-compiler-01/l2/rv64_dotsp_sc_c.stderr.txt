@@ -1,0 +1,4 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261222-native-compiler-01\l2\direct_dotsp_sc_c.c:1:41: error: '__builtin_riscv_xfypnn_dotsp_sc_c' needs target feature xfypnn,32bit
+    1 | unsigned test_dotsp_sc_c(void) { return __builtin_riscv_xfypnn_dotsp_sc_c(0,0); }
+      |                                         ^
+1 error generated.

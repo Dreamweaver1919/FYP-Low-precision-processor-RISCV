@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "linked bare-metal L1 versus L0 ROM parity",
+  "helper_text_hex": "7b85c5ec82800100",
+  "signature": [
+    65,
+    1346458451
+  ],
+  "l1_elf_sha256": "fa5159f669ffec6f53a8145c8c29578660a810639b8d6a552a3d0eb583b90bc9",
+  "imem_sha256": "753d897f92a16c7c885ea783c7e2193f9e36a4e3ea28ee320a12c6c139209ca1",
+  "dmem_sha256": "26d6c7ae00fefc89dffc9ff03d1d4b7f724cedf883b5c27b8112bc9d9ca29e91"
+}

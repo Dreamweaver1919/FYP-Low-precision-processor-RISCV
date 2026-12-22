@@ -1,0 +1,44 @@
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Tue Dec 22 19:42:19 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/operator/xsim_script.tcl
+# xsim {operator} -testplusarg PAGE=0 -testplusarg BACKEND=0 -testplusarg NONCE=123 -testplusarg MEMORY=0 -testplusarg WORDS=1190 -testplusarg WANT_PASS=1 -autoloadwcfg -tclbatch {run.tcl}
+Time resolution is 1 ps
+source run.tcl
+## run all
+WARNING: 0ns : none of the conditions were true for unique case from File:D:/project_in_process/final year project/FYP-compiler-adaptation-integration/vendor/cv32e40p/rtl/cv32e40p_load_store_unit.sv:419
+WARNING: 0ns : none of the conditions were true for unique case from File:D:/project_in_process/final year project/FYP-compiler-adaptation-integration/vendor/cv32e40p/rtl/cv32e40p_load_store_unit.sv:419
+PROGRESS wall=100000 pc=00000d9c measuring=1
+PROGRESS wall=200000 pc=00000fa8 measuring=1
+PROGRESS wall=300000 pc=00000f2a measuring=1
+PROGRESS wall=400000 pc=00001058 measuring=1
+PROGRESS wall=500000 pc=00001058 measuring=1
+PROGRESS wall=600000 pc=00000fa8 measuring=1
+PROGRESS wall=700000 pc=00000fb8 measuring=1
+PROGRESS wall=800000 pc=00000fa2 measuring=1
+PROGRESS wall=900000 pc=0000105a measuring=1
+PROGRESS wall=1000000 pc=00001174 measuring=1
+PROGRESS wall=1100000 pc=00000cbe measuring=1
+PROGRESS wall=1200000 pc=00000f26 measuring=1
+PROGRESS wall=1300000 pc=00000f64 measuring=1
+PROGRESS wall=1400000 pc=00000fa0 measuring=1
+PROGRESS wall=1500000 pc=00001058 measuring=1
+PROGRESS wall=1600000 pc=0000113e measuring=1
+PROGRESS wall=1700000 pc=00000f8c measuring=1
+PROGRESS wall=1800000 pc=00000fa2 measuring=1
+PROGRESS wall=1900000 pc=0000105a measuring=1
+PROGRESS wall=2000000 pc=0000105a measuring=1
+PROGRESS wall=2100000 pc=00000b52 measuring=0
+PASS chronological trace NN=0 case=0 backend=0 memory=0 expected_pass=1
+$finish called at time : 21146980 ns : File "D:/project_in_process/final year project/FYP-compiler-adaptation-integration/compiler_adaptation/operator_eval/rtl/tb_trace.sv" Line 75
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:07:21 . Memory (MB): peak = 185.059 ; gain = 0.043
+## quit
+INFO: Simulation Memory Usage: 33668 KB (Peak: 33668 KB)
+INFO: Simulation CPU Usage: 360999 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec 22 19:49:42 2026...

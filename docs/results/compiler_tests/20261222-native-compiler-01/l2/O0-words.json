@@ -1,0 +1,298 @@
+[
+  {
+    "form": "add.n",
+    "word": 2025129339
+  },
+  {
+    "form": "add.sc.n",
+    "word": 2025145723
+  },
+  {
+    "form": "add.c",
+    "word": 2025133435
+  },
+  {
+    "form": "add.sc.c",
+    "word": 2025149819
+  },
+  {
+    "form": "sub.n",
+    "word": 2092238203
+  },
+  {
+    "form": "sub.sc.n",
+    "word": 2092254587
+  },
+  {
+    "form": "sub.c",
+    "word": 2092242299
+  },
+  {
+    "form": "sub.sc.c",
+    "word": 2092258683
+  },
+  {
+    "form": "avg.n",
+    "word": 2226455931
+  },
+  {
+    "form": "avg.sc.n",
+    "word": 2226472315
+  },
+  {
+    "form": "avg.c",
+    "word": 2226460027
+  },
+  {
+    "form": "avg.sc.c",
+    "word": 2226476411
+  },
+  {
+    "form": "avgu.n",
+    "word": 2360673659
+  },
+  {
+    "form": "avgu.sc.n",
+    "word": 2360690043
+  },
+  {
+    "form": "avgu.c",
+    "word": 2360677755
+  },
+  {
+    "form": "avgu.sc.c",
+    "word": 2360694139
+  },
+  {
+    "form": "min.n",
+    "word": 2494891387
+  },
+  {
+    "form": "min.sc.n",
+    "word": 2494907771
+  },
+  {
+    "form": "min.c",
+    "word": 2494895483
+  },
+  {
+    "form": "min.sc.c",
+    "word": 2494911867
+  },
+  {
+    "form": "minu.n",
+    "word": 2629109115
+  },
+  {
+    "form": "minu.sc.n",
+    "word": 2629125499
+  },
+  {
+    "form": "minu.c",
+    "word": 2629113211
+  },
+  {
+    "form": "minu.sc.c",
+    "word": 2629129595
+  },
+  {
+    "form": "max.n",
+    "word": 2763326843
+  },
+  {
+    "form": "max.sc.n",
+    "word": 2763343227
+  },
+  {
+    "form": "max.c",
+    "word": 2763330939
+  },
+  {
+    "form": "max.sc.c",
+    "word": 2763347323
+  },
+  {
+    "form": "maxu.n",
+    "word": 2897544571
+  },
+  {
+    "form": "maxu.sc.n",
+    "word": 2897560955
+  },
+  {
+    "form": "maxu.c",
+    "word": 2897548667
+  },
+  {
+    "form": "maxu.sc.c",
+    "word": 2897565051
+  },
+  {
+    "form": "srl.n",
+    "word": 2964653435
+  },
+  {
+    "form": "srl.sc.n",
+    "word": 2964669819
+  },
+  {
+    "form": "srl.c",
+    "word": 2964657531
+  },
+  {
+    "form": "srl.sc.c",
+    "word": 2964673915
+  },
+  {
+    "form": "sra.n",
+    "word": 3031762299
+  },
+  {
+    "form": "sra.sc.n",
+    "word": 3031778683
+  },
+  {
+    "form": "sra.c",
+    "word": 3031766395
+  },
+  {
+    "form": "sra.sc.c",
+    "word": 3031782779
+  },
+  {
+    "form": "sll.n",
+    "word": 3165980027
+  },
+  {
+    "form": "sll.sc.n",
+    "word": 3165996411
+  },
+  {
+    "form": "sll.c",
+    "word": 3165984123
+  },
+  {
+    "form": "sll.sc.c",
+    "word": 3166000507
+  },
+  {
+    "form": "abs.n",
+    "word": 3288663419
+  },
+  {
+    "form": "abs.c",
+    "word": 3288667515
+  },
+  {
+    "form": "dotup.n",
+    "word": 3434415483
+  },
+  {
+    "form": "dotup.sc.n",
+    "word": 3434431867
+  },
+  {
+    "form": "dotup.c",
+    "word": 3434419579
+  },
+  {
+    "form": "dotup.sc.c",
+    "word": 3434435963
+  },
+  {
+    "form": "dotusp.n",
+    "word": 3568633211
+  },
+  {
+    "form": "dotusp.sc.n",
+    "word": 3568649595
+  },
+  {
+    "form": "dotusp.c",
+    "word": 3568637307
+  },
+  {
+    "form": "dotusp.sc.c",
+    "word": 3568653691
+  },
+  {
+    "form": "dotsp.n",
+    "word": 3702850939
+  },
+  {
+    "form": "dotsp.sc.n",
+    "word": 3702867323
+  },
+  {
+    "form": "dotsp.c",
+    "word": 3702855035
+  },
+  {
+    "form": "dotsp.sc.c",
+    "word": 3702871419
+  },
+  {
+    "form": "sdotup.n",
+    "word": 3838150011
+  },
+  {
+    "form": "sdotup.sc.n",
+    "word": 3838166395
+  },
+  {
+    "form": "sdotup.c",
+    "word": 3838154107
+  },
+  {
+    "form": "sdotup.sc.c",
+    "word": 3838170491
+  },
+  {
+    "form": "sdotusp.n",
+    "word": 3905258875
+  },
+  {
+    "form": "sdotusp.sc.n",
+    "word": 3905275259
+  },
+  {
+    "form": "sdotusp.c",
+    "word": 3905262971
+  },
+  {
+    "form": "sdotusp.sc.c",
+    "word": 3905279355
+  },
+  {
+    "form": "sdotsp.n",
+    "word": 3972367739
+  },
+  {
+    "form": "sdotsp.sc.n",
+    "word": 3972384123
+  },
+  {
+    "form": "sdotsp.c",
+    "word": 3972371835
+  },
+  {
+    "form": "sdotsp.sc.c",
+    "word": 3972388219
+  },
+  {
+    "form": "qnt.n",
+    "word": 4105504123
+  },
+  {
+    "form": "qnt.c",
+    "word": 4105508219
+  },
+  {
+    "form": "dotsp.b",
+    "word": 2427786619
+  },
+  {
+    "form": "sdotsp.b",
+    "word": 2831521147
+  }
+]

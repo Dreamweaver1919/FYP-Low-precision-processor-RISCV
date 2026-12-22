@@ -1,0 +1,18 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261221T-ca-integration-full-01\compiler\l1-mc\invalid_operands.s:4:15: error: invalid operand for instruction
+xpulpnn.add.n x32, x1, x2
+              ^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261221T-ca-integration-full-01\compiler\l1-mc\invalid_operands.s:6:1: error: too few operands for instruction
+xpulpnn.add.n x1, x2
+^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261221T-ca-integration-full-01\compiler\l1-mc\invalid_operands.s:8:23: error: invalid operand for instruction
+xpulpnn.abs.n x1, x2, x3
+                      ^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261221T-ca-integration-full-01\compiler\l1-mc\invalid_operands.s:10:30: error: invalid operand for instruction
+xpulpnn.sdotsp.n x1, x2, x3, x4
+                             ^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261221T-ca-integration-full-01\compiler\l1-mc\invalid_operands.s:12:23: error: invalid operand for instruction
+xpulpnn.qnt.c x1, x2, 64
+                      ^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\results\compiler_tests\20261221T-ca-integration-full-01\compiler\l1-mc\invalid_operands.s:14:15: error: invalid operand for instruction
+xpulpnn.add.n f0, x1, x2
+              ^

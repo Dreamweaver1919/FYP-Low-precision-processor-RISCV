@@ -1,0 +1,14 @@
+round,phase,stack_loads,stack_stores,jalr_events,return_events,cv_pack_events,out_of_line_row_entries
+1,A1,45,49,12,10,0,0
+1,B,14,15,2,2,0,0
+1,G1,97,23,2,2,0,0
+1,check,0,0,1,1,0,0
+2,A2,45,45,10,10,0,0
+2,G2,97,23,2,2,0,0
+2,check,0,0,1,1,0,0
+3,A3,45,45,10,10,0,0
+3,G3,97,23,2,2,0,0
+3,check,0,0,1,1,0,0
+4,A4,45,45,10,10,0,0
+4,G4,97,23,2,2,0,0
+4,check,4,0,0,2,0,0

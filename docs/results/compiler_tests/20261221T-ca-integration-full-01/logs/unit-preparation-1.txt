@@ -1,0 +1,15 @@
+test_all_byte_values_range_checked_in_full_and_partial_words (test_kernels.KernelTests.test_all_byte_values_range_checked_in_full_and_partial_words) ... ok
+test_expanded_protocol_and_rejection (test_kernels.KernelTests.test_expanded_protocol_and_rejection) ... ok
+test_fused_im2col_and_transpose_pack (test_kernels.KernelTests.test_fused_im2col_and_transpose_pack) ... ok
+test_tiled_gemm_and_zero_padding_match_integer_oracle (test_kernels.KernelTests.test_tiled_gemm_and_zero_padding_match_integer_oracle) ... ok
+test_unaligned_random_tails_and_no_overwrite (test_kernels.KernelTests.test_unaligned_random_tails_and_no_overwrite) ... ok
+test_conv_untimed_im2col_cannot_be_best_fair_baseline (test_matching.MatchingTests.test_conv_untimed_im2col_cannot_be_best_fair_baseline) ... ok
+test_different_elf_rejected (test_matching.MatchingTests.test_different_elf_rejected) ... ok
+test_full_counter_width_and_unsupported_measurement_rejection (test_matching.MatchingTests.test_full_counter_width_and_unsupported_measurement_rejection) ... ok
+test_no_cross_clock_or_memory_pair (test_matching.MatchingTests.test_no_cross_clock_or_memory_pair) ... ok
+test_original_fast_scalar_remains_eligible_for_gemm_and_dot (test_matching.MatchingTests.test_original_fast_scalar_remains_eligible_for_gemm_and_dot) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.535s
+
+OK

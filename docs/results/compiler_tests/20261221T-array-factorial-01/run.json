@@ -1,0 +1,5 @@
+{
+  "status": "SUPERSEDED",
+  "scope": "56 host-only GEMM prototype checks, no complete operator RTL",
+  "replacement": "20261222-operator-four-groups-08"
+}

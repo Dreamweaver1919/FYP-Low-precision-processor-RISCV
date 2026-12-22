@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\project_in_process\final year project\FYP-compiler-adaptation-integration\compiler_adaptation\compiler\l1\build_smoke.py", line 65, in <module>
+    a=p.parse_args();build(a.work.resolve(),a.out,a.prefix)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_in_process\final year project\FYP-compiler-adaptation-integration\compiler_adaptation\compiler\l1\build_smoke.py", line 20, in build
+    from build_l0 import tool,convert_verilog_image
+ModuleNotFoundError: No module named 'build_l0'

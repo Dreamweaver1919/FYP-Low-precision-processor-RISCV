@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "scope": "native portable C, not target execution",
+  "command": [
+    "D:/AMD/AMDDesignTools/2026.2/tps/mingw/10.0.0/win64.o/nt/bin/gcc.exe",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-DFYP_NN_FORCE_SCALAR",
+    "-DL2_HOST",
+    "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\include",
+    "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261222-portable-integration-01\\compiler\\l2-host",
+    "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\suite.c",
+    "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\kernels.c",
+    "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261222-portable-integration-01\\compiler\\l2-host\\wrappers.c",
+    "-o",
+    "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261222-portable-integration-01\\compiler\\l2-host\\suite.exe"
+  ],
+  "compiler_version": "gcc.exe (MinGW-W64 x86_64-msvcrt-posix-seh, built by Brecht Sanders) 9.5.0",
+  "instruction_vectors": 3070,
+  "groups": 81,
+  "signature_words": 1903,
+  "actual_sha256": "325f325d6d7c774f0c7095b9899d06b2b13c4f84f08e39ad2e16a030fbdebd40"
+}

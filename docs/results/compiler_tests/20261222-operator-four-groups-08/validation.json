@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "hardware_base": "7c75c86bce7bf73606dce3cd04f879b07517d89c",
+  "hardware_files_unchanged": true,
+  "rtl_jobs": 64,
+  "reset_epochs": 128,
+  "physical": "NOT_RUN",
+  "power": "NOT_RUN",
+  "complete_operator_invocations": 224,
+  "int32_output_checks": 59808,
+  "quantized_output_elements_checked": 59808,
+  "source_archive": "compiler-source.tar.gz",
+  "reference_document": "compilation-and-validation-zh.md",
+  "reference_sha256": "fad8d576903d424beb1ee4d02e0ffdeb2359caf2d032f0aefedf3fda1be192de",
+  "timing_scope": "complete synthetic operator, excludes input generation and correctness verification",
+  "compiler_scope": "74 native LLVM forms; additional four hardware pack forms through .insn; no automatic convolution or array mapping"
+}

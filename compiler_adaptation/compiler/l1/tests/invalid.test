@@ -1,0 +1,1 @@
+# RUN: not llvm-mc -triple=riscv32 -mattr=+xfypnn "%overlay/xfypnn-invalid.s" 2>&1 | FileCheck "%overlay/xfypnn-invalid.s"

@@ -1,0 +1,4 @@
+sv xil_defaultlib "D:/project_in_process/final year project/FYP-compiler-adaptation-integration/rtl/platform/fpga/fyp_systolic.sv"
+sv xil_defaultlib "D:/project_in_process/final year project/FYP-compiler-adaptation-integration/rtl/platform/fpga/fyp_systolic_pe.sv"
+sv xil_defaultlib "D:/project_in_process/final year project/FYP-compiler-adaptation-integration/verification/tb/tb_fyp_systolic.sv"
+verilog xil_defaultlib "D:/AMD/AMDDesignTools/2026.2/Vivado/data/verilog/src/glbl.v"

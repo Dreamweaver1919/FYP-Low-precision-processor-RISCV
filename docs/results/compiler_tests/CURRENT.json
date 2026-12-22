@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "run": "20261222-operator-four-groups-08",
+  "hardware_base": "7c75c86bce7bf73606dce3cd04f879b07517d89c",
+  "headline_baseline": "B0",
+  "physical": "NOT_RUN",
+  "sealed_manifest": "20261222-operator-four-groups-08/manifest.json"
+}

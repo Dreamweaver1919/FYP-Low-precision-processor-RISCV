@@ -1,0 +1,12 @@
+test_B_transpose_tails_and_guards (test_pack.Packing.test_B_transpose_tails_and_guards) ... ok
+test_all_four_lane_patterns_and_ignored_high_bits (test_pack.Packing.test_all_four_lane_patterns_and_ignored_high_bits) ... ok
+test_fused_convolution_preparation (test_pack.Packing.test_fused_convolution_preparation) ... ok
+test_row_tails_alignments_and_output_guards (test_pack.Packing.test_row_tails_alignments_and_output_guards) ... ok
+test_cv_pack_not_new_nn_opcode (test_pack.Plan.test_cv_pack_not_new_nn_opcode) ... ok
+test_faults_survive_final_round_and_repetition (test_pack.Plan.test_faults_survive_final_round_and_repetition) ... ok
+test_variants_and_no_cherry_picking (test_pack.Plan.test_variants_and_no_cherry_picking) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.464s
+
+OK

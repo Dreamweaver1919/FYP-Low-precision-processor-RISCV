@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "actual hardware RTL simulation",
+  "kind": "array",
+  "physical": "NOT_RUN",
+  "sources_sha256": {
+    "rtl/core/include/cv32e40p_pkg.sv": "ccc0618f2c4a7f3bb5b48c7327061f439e7367e4d53b97e759a6b04e40dfa737",
+    "rtl/platform/fpga/fyp_systolic.sv": "2a8407ad202936721f1d17e0c3ca1cbe13572133d8af0b05baee4d9ae1ee1baa",
+    "rtl/platform/fpga/fyp_systolic_pe.sv": "aab5f3d4728e265b84f6e39eb0f2cef5d2ca3b3cceee03ad4b1d95454f1d4882",
+    "vendor/cv32e40p/rtl/include/cv32e40p_apu_core_pkg.sv": "33d7c06b0fef3ae2c8814b040abe3cdaa23065cf12643de20e8275f44f97abe1",
+    "vendor/cv32e40p/rtl/include/cv32e40p_fpu_pkg.sv": "ae738f408ba2ade41bfcf0488c8f611a2c39b26915191890dac907b8a7a518e5",
+    "vendor/cv32e40p/rtl/include/cv32e40p_pkg.sv": "3fee39d262ef44bff6ee00b591fe08830e5e35cdd1b9e5eb9eb06da6f6525805",
+    "vendor/cv32e40p/rtl/vendor/pulp_platform_common_cells/include/common_cells/assertions.svh": "d44ed5ffbbfb69c65f5b398428c6b5b5a1103883b925040cbc7bece257d13b1a",
+    "vendor/cv32e40p/rtl/vendor/pulp_platform_common_cells/include/common_cells/registers.svh": "4958be84265b95bf22983f5698d657239f1d9e4eae635163a63186b6b2a6ba08",
+    "verification/tb/tb_fyp_systolic.sv": "4b3ead715fad7f6d8a360d38a420752409d2074dfd5e4c6fbe04db2488de652a"
+  }
+}

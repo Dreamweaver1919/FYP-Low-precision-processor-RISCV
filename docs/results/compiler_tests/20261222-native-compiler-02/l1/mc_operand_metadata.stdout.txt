@@ -1,0 +1,307 @@
+	xpulpnn.add.n	a0, a1, a2              # <MCInst #12967 FYP_NN_ADD_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.add.sc.n	a0, a1, a2              # <MCInst #12969 FYP_NN_ADD_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.add.c	a0, a1, a2              # <MCInst #12966 FYP_NN_ADD_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.add.sc.c	a0, a1, a2              # <MCInst #12968 FYP_NN_ADD_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sub.n	a0, a1, a2              # <MCInst #13035 FYP_NN_SUB_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sub.sc.n	a0, a1, a2              # <MCInst #13037 FYP_NN_SUB_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sub.c	a0, a1, a2              # <MCInst #13034 FYP_NN_SUB_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sub.sc.c	a0, a1, a2              # <MCInst #13036 FYP_NN_SUB_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.avg.n	a0, a1, a2              # <MCInst #12975 FYP_NN_AVG_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.avg.sc.n	a0, a1, a2              # <MCInst #12977 FYP_NN_AVG_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.avg.c	a0, a1, a2              # <MCInst #12974 FYP_NN_AVG_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.avg.sc.c	a0, a1, a2              # <MCInst #12976 FYP_NN_AVG_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.avgu.n	a0, a1, a2              # <MCInst #12971 FYP_NN_AVGU_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.avgu.sc.n	a0, a1, a2      # <MCInst #12973 FYP_NN_AVGU_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.avgu.c	a0, a1, a2              # <MCInst #12970 FYP_NN_AVGU_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.avgu.sc.c	a0, a1, a2      # <MCInst #12972 FYP_NN_AVGU_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.min.n	a0, a1, a2              # <MCInst #13004 FYP_NN_MIN_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.min.sc.n	a0, a1, a2              # <MCInst #13006 FYP_NN_MIN_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.min.c	a0, a1, a2              # <MCInst #13003 FYP_NN_MIN_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.min.sc.c	a0, a1, a2              # <MCInst #13005 FYP_NN_MIN_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.minu.n	a0, a1, a2              # <MCInst #13000 FYP_NN_MINU_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.minu.sc.n	a0, a1, a2      # <MCInst #13002 FYP_NN_MINU_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.minu.c	a0, a1, a2              # <MCInst #12999 FYP_NN_MINU_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.minu.sc.c	a0, a1, a2      # <MCInst #13001 FYP_NN_MINU_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.max.n	a0, a1, a2              # <MCInst #12996 FYP_NN_MAX_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.max.sc.n	a0, a1, a2              # <MCInst #12998 FYP_NN_MAX_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.max.c	a0, a1, a2              # <MCInst #12995 FYP_NN_MAX_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.max.sc.c	a0, a1, a2              # <MCInst #12997 FYP_NN_MAX_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.maxu.n	a0, a1, a2              # <MCInst #12992 FYP_NN_MAXU_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.maxu.sc.n	a0, a1, a2      # <MCInst #12994 FYP_NN_MAXU_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.maxu.c	a0, a1, a2              # <MCInst #12991 FYP_NN_MAXU_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.maxu.sc.c	a0, a1, a2      # <MCInst #12993 FYP_NN_MAXU_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.srl.n	a0, a1, a2              # <MCInst #13031 FYP_NN_SRL_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.srl.sc.n	a0, a1, a2              # <MCInst #13033 FYP_NN_SRL_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.srl.c	a0, a1, a2              # <MCInst #13030 FYP_NN_SRL_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.srl.sc.c	a0, a1, a2              # <MCInst #13032 FYP_NN_SRL_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sra.n	a0, a1, a2              # <MCInst #13027 FYP_NN_SRA_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sra.sc.n	a0, a1, a2              # <MCInst #13029 FYP_NN_SRA_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sra.c	a0, a1, a2              # <MCInst #13026 FYP_NN_SRA_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sra.sc.c	a0, a1, a2              # <MCInst #13028 FYP_NN_SRA_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sll.n	a0, a1, a2              # <MCInst #13023 FYP_NN_SLL_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sll.sc.n	a0, a1, a2              # <MCInst #13025 FYP_NN_SLL_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sll.c	a0, a1, a2              # <MCInst #13022 FYP_NN_SLL_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sll.sc.c	a0, a1, a2              # <MCInst #13024 FYP_NN_SLL_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.abs.n	a0, a1                  # <MCInst #12965 FYP_NN_ABS_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>>
+	xpulpnn.abs.c	a0, a1                  # <MCInst #12964 FYP_NN_ABS_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>>
+	xpulpnn.dotup.n	a0, a1, a2              # <MCInst #12984 FYP_NN_DOTUP_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotup.sc.n	a0, a1, a2      # <MCInst #12986 FYP_NN_DOTUP_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotup.c	a0, a1, a2              # <MCInst #12983 FYP_NN_DOTUP_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotup.sc.c	a0, a1, a2      # <MCInst #12985 FYP_NN_DOTUP_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotusp.n	a0, a1, a2              # <MCInst #12988 FYP_NN_DOTUSP_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotusp.sc.n	a0, a1, a2      # <MCInst #12990 FYP_NN_DOTUSP_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotusp.c	a0, a1, a2              # <MCInst #12987 FYP_NN_DOTUSP_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotusp.sc.c	a0, a1, a2      # <MCInst #12989 FYP_NN_DOTUSP_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotsp.n	a0, a1, a2              # <MCInst #12980 FYP_NN_DOTSP_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotsp.sc.n	a0, a1, a2      # <MCInst #12982 FYP_NN_DOTSP_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotsp.c	a0, a1, a2              # <MCInst #12979 FYP_NN_DOTSP_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotsp.sc.c	a0, a1, a2      # <MCInst #12981 FYP_NN_DOTSP_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotup.n	a0, a1, a2              # <MCInst #13015 FYP_NN_SDOTUP_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotup.sc.n	a0, a1, a2      # <MCInst #13017 FYP_NN_SDOTUP_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotup.c	a0, a1, a2              # <MCInst #13014 FYP_NN_SDOTUP_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotup.sc.c	a0, a1, a2      # <MCInst #13016 FYP_NN_SDOTUP_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotusp.n	a0, a1, a2      # <MCInst #13019 FYP_NN_SDOTUSP_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotusp.sc.n	a0, a1, a2      # <MCInst #13021 FYP_NN_SDOTUSP_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotusp.c	a0, a1, a2      # <MCInst #13018 FYP_NN_SDOTUSP_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotusp.sc.c	a0, a1, a2      # <MCInst #13020 FYP_NN_SDOTUSP_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotsp.n	a0, a1, a2              # <MCInst #13011 FYP_NN_SDOTSP_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotsp.sc.n	a0, a1, a2      # <MCInst #13013 FYP_NN_SDOTSP_SC_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotsp.c	a0, a1, a2              # <MCInst #13010 FYP_NN_SDOTSP_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotsp.sc.c	a0, a1, a2      # <MCInst #13012 FYP_NN_SDOTSP_SC_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.qnt.n	a0, a1, a2              # <MCInst #13008 FYP_NN_QNT_N
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.qnt.c	a0, a1, a2              # <MCInst #13007 FYP_NN_QNT_C
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.dotsp.b	a0, a1, a2              # <MCInst #12978 FYP_NN_DOTSP_B
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>
+	xpulpnn.sdotsp.b	a0, a1, a2              # <MCInst #13009 FYP_NN_SDOTSP_B
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:70>
+                                        #  <MCOperand Reg:71>
+                                        #  <MCOperand Reg:72>>

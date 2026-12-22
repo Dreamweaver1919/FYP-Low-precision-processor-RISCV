@@ -1,0 +1,337 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+ .data          0x00000000        0x0 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+ .bss           0x00000000        0x0 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+ .data          0x00000000        0x0 C:\Users\CEG\AppData\Local\Temp\cc8lB5hM.o
+ .bss           0x00000000        0x0 C:\Users\CEG\AppData\Local\Temp\cc8lB5hM.o
+ .text          0x00000000        0x0 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .llvm_addrsig  0x00000000       0xee D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .text          0x00000000        0x0 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+ .text.memcpy   0x00000000       0x18 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+ .llvm_addrsig  0x00000000        0x0 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+IMEM             0x00000000         0x00010000         xr
+DMEM             0x10000000         0x00010000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+LOAD C:\Users\CEG\AppData\Local\Temp\cc8lB5hM.o
+LOAD D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+LOAD D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+LOAD C:/Users/CEG/AppData/Local/xPacks/riscv-none-elf-gcc/xpack-riscv-none-elf-gcc-15.2.0-1/bin/../lib/gcc/riscv-none-elf/15.2.0/rv32imc/ilp32\libgcc.a
+
+.vectors        0x00000100       0x80
+ *(.vectors)
+ .vectors       0x00000100       0x80 C:\Users\CEG\AppData\Local\Temp\cc8lB5hM.o
+
+.init           0x00000200       0x62
+ *(.text.start)
+ .text.start    0x00000200       0x62 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+                0x00000200                _start
+
+.debug          0x00000400        0x4
+ *(.debug.entry)
+ .debug.entry   0x00000400        0x4 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+
+.debug_exception
+                0x00000480        0x4
+ *(.debug.exception)
+ .debug.exception
+                0x00000480        0x4 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+
+.text           0x00000800      0xbae
+ *(.text .text.*)
+ .text          0x00000800       0x30 C:\Users\CEG\AppData\Local\Temp\cc8lB5hM.o
+                0x00000800                debug_entry
+                0x00000804                trap_fail
+ .text.main     0x00000830      0x418 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+                0x00000830                main
+ .text.prepare_weights
+                0x00000c48      0x1e8 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .text.im2col   0x00000e30      0x3ac D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .text.multiply
+                0x000011dc       0xb4 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .text.quantize
+                0x00001290      0x10c D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .text.memset   0x0000139c       0x12 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+                0x0000139c                memset
+
+.rodata         0x000013c0     0xe4c0
+ *(.rodata .rodata.*)
+ .rodata.cases  0x000013c0      0x680 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c0w    0x00001a40      0x480 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c0t    0x00001ec0      0x400 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c0x0   0x000022c0      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c0acc0
+                0x000024c0     0x1000 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c0y0   0x000034c0      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c1w    0x000036c0      0x120 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ *fill*         0x000037e0       0x20 
+ .rodata.c1t    0x00003800      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c1x0   0x00003a00      0x100 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c1acc0
+                0x00003b00      0x480 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c1y0   0x00003f80       0x90 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2w    0x00004010       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ *fill*         0x00004030       0x10 
+ .rodata.c2t    0x00004040      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2x0   0x00004240       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2x1   0x00004280       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2x2   0x000042c0       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2x3   0x00004300       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2acc0
+                0x00004340      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2acc1
+                0x00004540      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2acc2
+                0x00004740      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2acc3
+                0x00004940      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2y0   0x00004b40       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2y1   0x00004b80       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2y2   0x00004bc0       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c2y3   0x00004c00       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c3w    0x00004c40       0x44 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ *fill*         0x00004c84       0x3c 
+ .rodata.c3t    0x00004cc0      0x180 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c3x0   0x00004e40       0x10 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c3acc0
+                0x00004e50       0xb4 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c3y0   0x00004f04       0x18 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c4w    0x00004f1c      0x240 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c4x0   0x0000515c      0x100 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c4acc0
+                0x0000525c     0x1000 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c4y0   0x0000625c      0x100 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c5w    0x0000635c       0x90 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c5x0   0x000063ec       0x80 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c5acc0
+                0x0000646c      0x480 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c5y0   0x000068ec       0x48 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6w    0x00006934       0x10 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6x0   0x00006944       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6x1   0x00006964       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6x2   0x00006984       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6x3   0x000069a4       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6acc0
+                0x000069c4      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6acc1
+                0x00006bc4      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6acc2
+                0x00006dc4      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6acc3
+                0x00006fc4      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6y0   0x000071c4       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6y1   0x000071e4       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6y2   0x00007204       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6y3   0x00007224       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c7w    0x00007244       0x24 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c7x0   0x00007268        0x8 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c7acc0
+                0x00007270       0xb4 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c7y0   0x00007324        0xc D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c8w    0x00007330      0x900 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ *fill*         0x00007c30       0x10 
+ .rodata.c8t    0x00007c40      0x400 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c8x0   0x00008040      0x400 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c8acc0
+                0x00008440     0x1000 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c8y0   0x00009440      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c9w    0x00009640      0x240 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c9t    0x00009880      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c9x0   0x00009a80      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c9acc0
+                0x00009c80      0x480 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c9y0   0x0000a100       0x90 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10w   0x0000a190       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ *fill*         0x0000a1d0       0x30 
+ .rodata.c10t   0x0000a200      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10x0  0x0000a400       0x80 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10x1  0x0000a480       0x80 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10x2  0x0000a500       0x80 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10x3  0x0000a580       0x80 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10acc0
+                0x0000a600      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10acc1
+                0x0000a800      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10acc2
+                0x0000aa00      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10acc3
+                0x0000ac00      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10y0  0x0000ae00       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10y1  0x0000ae40       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10y2  0x0000ae80       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c10y3  0x0000aec0       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c11w   0x0000af00       0x88 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ *fill*         0x0000af88       0x38 
+ .rodata.c11t   0x0000afc0      0x180 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c11x0  0x0000b140       0x1c D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c11acc0
+                0x0000b15c       0xb4 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c11y0  0x0000b210       0x18 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c12w   0x0000b228      0x900 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c12x0  0x0000bb28      0x400 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c12acc0
+                0x0000bf28     0x1000 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c12y0  0x0000cf28      0x100 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c13w   0x0000d028      0x240 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c13x0  0x0000d268      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c13acc0
+                0x0000d468      0x480 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c13y0  0x0000d8e8       0x48 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14w   0x0000d930       0x40 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14x0  0x0000d970       0x80 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14x1  0x0000d9f0       0x80 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14x2  0x0000da70       0x80 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14x3  0x0000daf0       0x80 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14acc0
+                0x0000db70      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14acc1
+                0x0000dd70      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14acc2
+                0x0000df70      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14acc3
+                0x0000e170      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14y0  0x0000e370       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14y1  0x0000e390       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14y2  0x0000e3b0       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14y3  0x0000e3d0       0x20 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c15w   0x0000e3f0       0x88 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c15x0  0x0000e478       0x1c D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c15acc0
+                0x0000e494       0xb4 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c15y0  0x0000e548        0xc D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ *fill*         0x0000e554       0x2c 
+ .rodata.c4t    0x0000e580      0x400 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c5t    0x0000e980      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c6t    0x0000eb80      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c7t    0x0000ed80      0x180 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c12t   0x0000ef00      0x400 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c13t   0x0000f300      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c14t   0x0000f500      0x200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .rodata.c15t   0x0000f700      0x180 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+
+.rela.dyn       0x0000f880        0x0
+ .rela.text.start
+                0x0000f880        0x0 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+ .rela.debug.entry
+                0x0000f880        0x0 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+ .rela.debug.exception
+                0x0000f880        0x0 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+ .rela.text     0x0000f880        0x0 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+ .rela.vectors  0x0000f880        0x0 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+
+.signature      0x10000000     0x4000
+                0x10000000                        signature_start = .
+ *(.signature)
+ .signature     0x10000000     0x4000 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+                0x10000000                signature
+                0x10004000                        signature_end = .
+
+.data
+ *(.data .data.*)
+ *(.sdata .sdata.*)
+
+.bss            0x10004000     0x310c
+                0x10004000                        __bss_start = .
+ *(.bss .bss.* COMMON)
+ .bss.full      0x10004000     0x1000 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .bss.b         0x10005000      0x900 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .bss.a         0x10005900     0x1200 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .bss..L_MergedGlobals
+                0x10006b00      0x60c D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+                0x10006b04                eval_signature_count
+ *(.sbss .sbss.*)
+                0x1000710c                        __bss_end = .
+                0x1000fff0                        __stack_top = 0x1000fff0
+                0x00000001                        ASSERT ((__bss_end <= 0x1000f000), data overlaps reserved stack)
+                0x00000001                        ASSERT ((SIZEOF (.init) <= 0x200), startup overlaps debug entry)
+                0x00000001                        ASSERT ((SIZEOF (.vectors) <= 0x100), vectors overlap startup)
+OUTPUT(D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\test.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x4d
+ .riscv.attributes
+                0x00000000       0x41 C:\Users\CEG\AppData\Local\Temp\ccuaAkHw.o
+ .riscv.attributes
+                0x00000041       0x41 C:\Users\CEG\AppData\Local\Temp\cc8lB5hM.o
+ .riscv.attributes
+                0x00000082       0x49 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .riscv.attributes
+                0x000000cb       0x49 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+
+.comment        0x00000000       0x1e
+ .comment       0x00000000       0x1e D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+                                 0x1f (size before relaxing)
+
+.note.GNU-stack
+                0x00000000        0x0
+ .note.GNU-stack
+                0x00000000        0x0 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .note.GNU-stack
+                0x00000000        0x0 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+
+.debug_loclists
+                0x00000000      0x814
+ .debug_loclists
+                0x00000000      0x7ca D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .debug_loclists
+                0x000007ca       0x4a D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+
+.debug_abbrev   0x00000000      0x2b1
+ .debug_abbrev  0x00000000      0x206 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .debug_abbrev  0x00000206       0xab D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+
+.debug_info     0x00000000     0x11ad
+ .debug_info    0x00000000     0x10c1 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .debug_info    0x000010c1       0xec D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+
+.debug_rnglists
+                0x00000000      0x14a
+ .debug_rnglists
+                0x00000000      0x133 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .debug_rnglists
+                0x00000133       0x17 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+
+.debug_str_offsets
+                0x00000000      0x3d8
+ .debug_str_offsets
+                0x00000000      0x38c D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .debug_str_offsets
+                0x0000038c       0x4c D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+
+.debug_str      0x00000000      0x676
+ .debug_str     0x00000000      0x676 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+                                0x613 (size before relaxing)
+ .debug_str     0x00000676        0x0 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+                                0x139 (size before relaxing)
+
+.debug_addr     0x00000000      0x2d4
+ .debug_addr    0x00000000      0x2c4 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .debug_addr    0x000002c4       0x10 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+
+.debug_frame    0x00000000      0x17c
+ .debug_frame   0x00000000      0x148 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .debug_frame   0x00000148       0x34 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+
+.debug_line     0x00000000      0xa5a
+ .debug_line    0x00000000      0x991 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+ .debug_line    0x00000991       0xc9 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+
+.debug_line_str
+                0x00000000      0x45f
+ .debug_line_str
+                0x00000000      0x45f D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\suite.o
+                                0x34e (size before relaxing)
+ .debug_line_str
+                0x0000045f        0x0 D:\project_in_process\nus_fyp\ca_runs\20261222-operator-four-groups-08\_work\firmware-1\runtime.o
+                                0x191 (size before relaxing)

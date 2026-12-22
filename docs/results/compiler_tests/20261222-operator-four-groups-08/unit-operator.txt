@@ -1,0 +1,10 @@
+test_accumulator_bounds_and_packed_output (test_operator.OperatorTests.test_accumulator_bounds_and_packed_output) ... ok
+test_full_accumulator_and_quantized_corruption_detected (test_operator.OperatorTests.test_full_accumulator_and_quantized_corruption_detected) ... ok
+test_groups_are_exact_factorial (test_operator.OperatorTests.test_groups_are_exact_factorial) ... ok
+test_profiles_have_identical_numerical_work (test_operator.OperatorTests.test_profiles_have_identical_numerical_work) ... ok
+test_threshold_ties_and_extremes (test_operator.OperatorTests.test_threshold_ties_and_extremes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.134s
+
+OK

@@ -1,0 +1,21 @@
+encoding_matrix: PASS
+l0_insn_parity: PASS
+object_roundtrip: PASS
+mc_operand_metadata: PASS
+feature_disabled: PASS
+rv64_rejected: PASS
+raw_enabled: PASS
+raw_disabled: PASS
+raw_rv64: PASS
+reserved_encodings: PASS
+invalid_operands: PASS
+architecture_attribute: PASS
+option_scope: PASS
+frozen_l0_elf: PASS
+llvm_lit: PASS
+{
+  "status": "PASS",
+  "forms": 74,
+  "matrix_cases": 3922,
+  "extension": "xfypnn"
+}

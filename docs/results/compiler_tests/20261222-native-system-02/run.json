@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "scope": "native LLVM firmware on actual current FPGA wrapper, array enabled",
+  "hardware_base": "7c75c86bce7bf73606dce3cd04f879b07517d89c",
+  "physical": "NOT_RUN",
+  "steps": [
+    {
+      "name": "l1-build",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l1\\build_smoke.py",
+        "--work",
+        "D:/project_in_process/llvm-l1",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261222-native-system-02\\l1-firmware",
+        "--prefix",
+        "C:/Users/CEG/AppData/Local/xPacks/riscv-none-elf-gcc/xpack-riscv-none-elf-gcc-15.2.0-1/bin/riscv-none-elf-"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "l2-build",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\build_target.py",
+        "--work",
+        "D:/project_in_process/llvm-l2",
+        "--out",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261222-native-system-02\\l2-firmware",
+        "--prefix",
+        "C:/Users/CEG/AppData/Local/xPacks/riscv-none-elf-gcc/xpack-riscv-none-elf-gcc-15.2.0-1/bin/riscv-none-elf-"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "l1-system",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\rtl_check.py",
+        "--kind",
+        "system",
+        "--image",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261222-native-system-02\\l1-firmware",
+        "--out",
+        "D:\\project_in_process\\nus_fyp\\ca_runs\\20261222-native-system-02\\_work\\l1",
+        "--report",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261222-native-system-02\\l1-system"
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "l2-system",
+      "command": [
+        "C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\rtl_check.py",
+        "--kind",
+        "system",
+        "--image",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261222-native-system-02\\l2-firmware",
+        "--out",
+        "D:\\project_in_process\\nus_fyp\\ca_runs\\20261222-native-system-02\\_work\\l2",
+        "--report",
+        "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\compiler_tests\\20261222-native-system-02\\l2-system"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

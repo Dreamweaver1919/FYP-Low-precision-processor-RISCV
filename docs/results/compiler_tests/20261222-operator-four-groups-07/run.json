@@ -1,0 +1,188 @@
+{
+  "status": "STOPPED",
+  "hardware_base": "7c75c86bce7bf73606dce3cd04f879b07517d89c",
+  "groups": [
+    {
+      "id": 0,
+      "name": "B0",
+      "isa": 0,
+      "array": 0,
+      "quantization": "software binary search",
+      "mac": "original INT8 SIMD"
+    },
+    {
+      "id": 1,
+      "name": "E1",
+      "isa": 1,
+      "array": 0,
+      "quantization": "CPU qnt",
+      "mac": "native INT4/INT2 SIMD"
+    },
+    {
+      "id": 2,
+      "name": "E2",
+      "isa": 0,
+      "array": 1,
+      "quantization": "software binary search",
+      "mac": "MMIO 4x4 systolic"
+    },
+    {
+      "id": 3,
+      "name": "E3",
+      "isa": 1,
+      "array": 1,
+      "quantization": "CPU qnt",
+      "mac": "MMIO 4x4 systolic"
+    }
+  ],
+  "physical": "NOT_RUN",
+  "power": "NOT_RUN",
+  "results": [
+    {
+      "group": 0,
+      "case": 3,
+      "path": "rtl/0-3",
+      "status": "PASS"
+    },
+    {
+      "group": 2,
+      "case": 3,
+      "path": "rtl/2-3",
+      "status": "PASS"
+    },
+    {
+      "group": 3,
+      "case": 3,
+      "path": "rtl/3-3",
+      "status": "PASS"
+    },
+    {
+      "group": 1,
+      "case": 3,
+      "path": "rtl/1-3",
+      "status": "PASS"
+    },
+    {
+      "group": 0,
+      "case": 7,
+      "path": "rtl/0-7",
+      "status": "PASS"
+    },
+    {
+      "group": 3,
+      "case": 7,
+      "path": "rtl/3-7",
+      "status": "PASS"
+    },
+    {
+      "group": 1,
+      "case": 7,
+      "path": "rtl/1-7",
+      "status": "PASS"
+    },
+    {
+      "group": 2,
+      "case": 7,
+      "path": "rtl/2-7",
+      "status": "PASS"
+    },
+    {
+      "group": 3,
+      "case": 2,
+      "path": "rtl/3-2",
+      "status": "PASS"
+    },
+    {
+      "group": 1,
+      "case": 2,
+      "path": "rtl/1-2",
+      "status": "PASS"
+    },
+    {
+      "group": 0,
+      "case": 2,
+      "path": "rtl/0-2",
+      "status": "PASS"
+    },
+    {
+      "group": 2,
+      "case": 2,
+      "path": "rtl/2-2",
+      "status": "PASS"
+    },
+    {
+      "group": 3,
+      "case": 6,
+      "path": "rtl/3-6",
+      "status": "PASS"
+    },
+    {
+      "group": 1,
+      "case": 6,
+      "path": "rtl/1-6",
+      "status": "PASS"
+    },
+    {
+      "group": 0,
+      "case": 6,
+      "path": "rtl/0-6",
+      "status": "PASS"
+    },
+    {
+      "group": 2,
+      "case": 6,
+      "path": "rtl/2-6",
+      "status": "PASS"
+    },
+    {
+      "group": 3,
+      "case": 1,
+      "path": "rtl/3-1",
+      "status": "PASS"
+    },
+    {
+      "group": 1,
+      "case": 1,
+      "path": "rtl/1-1",
+      "status": "PASS"
+    },
+    {
+      "group": 2,
+      "case": 1,
+      "path": "rtl/2-1",
+      "status": "PASS"
+    },
+    {
+      "group": 0,
+      "case": 1,
+      "path": "rtl/0-1",
+      "status": "PASS"
+    },
+    {
+      "group": 3,
+      "case": 5,
+      "path": "rtl/3-5",
+      "status": "PASS"
+    },
+    {
+      "group": 1,
+      "case": 5,
+      "path": "rtl/1-5",
+      "status": "PASS"
+    },
+    {
+      "group": 2,
+      "case": 5,
+      "path": "rtl/2-5",
+      "status": "PASS"
+    },
+    {
+      "group": 0,
+      "case": 5,
+      "path": "rtl/0-5",
+      "status": "PASS"
+    }
+  ],
+  "execution": "four independent configuration workers; all prior PASS jobs revalidated",
+  "error": "Exploratory generic unpack/repack path superseded by direct packed-input path and separate byte-input profile in run08"
+}

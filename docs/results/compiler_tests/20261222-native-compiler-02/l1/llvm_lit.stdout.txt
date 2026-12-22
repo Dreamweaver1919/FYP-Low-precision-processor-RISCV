@@ -1,0 +1,10 @@
+-- Testing: 4 tests, 4 workers --
+PASS: FYP-Xfypnn-MC :: invalid.test (1 of 4)
+PASS: FYP-Xfypnn-MC :: encoding.test (2 of 4)
+PASS: FYP-Xfypnn-MC :: disabled.test (3 of 4)
+PASS: FYP-Xfypnn-MC :: rv64.test (4 of 4)
+
+Testing Time: 1.01s
+
+Total Discovered Tests: 4
+  Passed: 4 (100.00%)

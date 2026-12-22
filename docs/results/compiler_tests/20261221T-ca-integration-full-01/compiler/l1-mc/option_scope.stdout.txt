@@ -1,0 +1,4 @@
+	.option	push
+	.option	arch, +xfypnn
+	xpulpnn.add.n	a0, a1, a2              # encoding: [0x7b,0x85,0xc5,0x78]
+	.option	pop

@@ -1,0 +1,13 @@
+test_board_identity_keeps_original_builds_distinct (test_packing.Packing.test_board_identity_keeps_original_builds_distinct) ... ok
+test_byte_rows_have_poisoned_tails_and_separate_alignment (test_packing.Packing.test_byte_rows_have_poisoned_tails_and_separate_alignment) ... ok
+test_compact_gemm_exports_counters_and_embeds_reference_words (test_packing.Packing.test_compact_gemm_exports_counters_and_embeds_reference_words) ... ok
+test_narrowing_lane_order_and_discarded_bits (test_packing.Packing.test_narrowing_lane_order_and_discarded_bits) ... ok
+test_odd_k_zero_padding_and_full_reference (test_packing.Packing.test_odd_k_zero_padding_and_full_reference) ... ok
+test_preparation_charged_once_for_weights (test_packing.Packing.test_preparation_charged_once_for_weights) ... ok
+test_projection_rejects_bad_counters_and_mismatches (test_packing.Packing.test_projection_rejects_bad_counters_and_mismatches) ... ok
+test_published_board_counters_and_cycle_table (test_packing.Packing.test_published_board_counters_and_cycle_table) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.235s
+
+OK

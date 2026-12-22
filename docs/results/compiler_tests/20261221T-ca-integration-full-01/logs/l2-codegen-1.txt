@@ -1,0 +1,12 @@
+pristine_archive_patch_application: PASS
+target_macro: PASS
+O0_all_forms: PASS
+O2_all_forms: PASS
+O3_all_forms: PASS
+disabled_74_rejected: PASS
+rv64_74_rejected: PASS
+arity_and_pointer_type_rejected: PASS
+portable_fallback_selection: PASS
+opt_verify_and_llc_74_forms: PASS
+register_pressure_machine_verifier: PASS
+lit_frontend_and_memory_tests: PASS
