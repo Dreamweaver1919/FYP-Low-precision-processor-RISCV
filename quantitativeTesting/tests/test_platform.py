@@ -1,5 +1,7 @@
 """Compiler/frontend contracts; target performance is validated by RTL separately."""
-import ctypes,json,os,subprocess,sys,tempfile,unittest
+import json,os,subprocess,sys,tempfile,unittest
+from datetime import datetime,timezone
+from unittest.mock import patch
 from pathlib import Path
 import numpy as np
 import onnx
@@ -8,9 +10,39 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'quantitativeTesting'))
 from compiler_adaptation.compiler.l2.quantization import ratio,requantize
 from compiler_adaptation.compiler.l2.network_codegen import lower,conv_columns
-from run import GROUPS,shape_for,reference,safe_model,external_weights
+from run import GROUPS,shape_for,reference,safe_model,external_weights,model_folders,new_run_directory,run_models
+from charts import plot_scaling
 
 class Contracts(unittest.TestCase):
+    def test_one_invocation_timestamp_and_unique_folder(self):
+        started=datetime(2026,12,26,12,34,56,tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);a=new_run_directory(root,started=started);b=new_run_directory(root,started=started)
+            self.assertEqual(a.name,'2026-12-26_12-34-56');self.assertEqual(b.name,'2026-12-26_12-34-56_02')
+        base=Path('/models');models=[(base/'first/network.onnx',{}),(base/'second/network.onnx',{})]
+        self.assertEqual(model_folders(models,base),['first__network','second__network'])
+
+    def test_single_size_is_bar_and_multiple_sizes_are_scaling(self):
+        def row(size,time):return dict(input_size=size,group='B0',latency_us=time)
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);single=plot_scaling(root,[row(2,10)],{},'Example model')
+            self.assertEqual(single['kind'],'bar');self.assertFalse((root/'network-scaling.png').exists())
+            self.assertTrue((root/'group-comparison.png').exists())
+            multiple=plot_scaling(root,[row(1,10),row(2,20),row(4,40),row(8,80)],{'sweep':{'label':'Input rows M'}},'Example model')
+            self.assertEqual(multiple['kind'],'line');self.assertEqual(multiple['x_values'],[1,2,4,8])
+
+    def test_all_models_are_children_of_one_invocation(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);models=root/'models';models.mkdir();result=root/'results'
+            for name in ('model_a','model_b'):
+                m=h.make_model(h.make_graph([h.make_node('Identity',['x'],['y'])],name,[h.make_tensor_value_info('x',T.INT8,[2])],[h.make_tensor_value_info('y',T.INT8,[2])]),opset_imports=[h.make_opsetid('',13)]);m.ir_version=10;onnx.save(m,models/(name+'.onnx'))
+                (models/(name+'.json')).write_text(json.dumps({'display_name':name,'model_description_zh':'中文模型说明'},ensure_ascii=False),encoding='utf-8')
+            with patch('run.RESULTS',result),patch('target.prepare',return_value={'status':'PASS','scope':'RTL'}),patch('charts.charts'):
+                run_models(models,mode='rtl',repeats=1)
+            runs=list(result.iterdir());self.assertEqual(len(runs),1)
+            self.assertTrue((runs[0]/'model_a/model.json').exists());self.assertTrue((runs[0]/'model_b/model.json').exists())
+            self.assertTrue((runs[0]/'README.md').exists())
+
     def test_rne_and_saturation(self):
         self.assertEqual([requantize(x,1,2,0,-128,127) for x in range(-5,6)],[-2,-2,-2,-1,0,0,0,1,2,2,2])
         self.assertEqual(requantize(2147483647,5,1,3,-128,127),127)

@@ -15,6 +15,32 @@ def csvsave(path,rows):
 def figure(fig,path):
     fig.tight_layout(pad=1.5,h_pad=2.5,rect=(0,.04,1,1));fig.savefig(path.with_suffix('.png'),dpi=170,bbox_inches='tight');fig.savefig(path.with_suffix('.svg'),bbox_inches='tight');plt.close(fig)
 
+def plot_scaling(root,rows,config,display_name):
+    """A scaling curve requires at least two actually measured input values."""
+    label=config.get('sweep',{}).get('label') or {'independent_input_rows':'Input rows M','image_side_length':'Image side length / pixels','input_tokens_prefill':'Input sequence length / tokens'}.get(config.get('sweep',{}).get('kind'),'Input size (see config.json)')
+    xs=sorted({r['input_size'] for r in rows if r['input_size'] is not None})
+    meta=dict(kind='none',x_label=label,x_values=xs)
+    if not rows:return meta
+    fig,ax=plt.subplots(figsize=(9,5.5))
+    if len(xs)>=2:
+        for group in ('B0','E1','E2','E3'):
+            points=sorted((r['input_size'],r['latency_us']) for r in rows if r['group']==group and r['input_size'] is not None)
+            if points:ax.plot(*zip(*points),marker='o',linewidth=2,label=group+' BASELINE' if group=='B0' else group)
+        ax.set_xticks(xs);ax.set_xlabel(label);ax.set_title(display_name+'\nMeasured full-network latency vs input size');ax.legend();ax.grid(alpha=.25)
+        path=root/'network-scaling';meta['kind']='line'
+    else:
+        names=[r['group']+' BASELINE' if r['group']=='B0' else r['group'] for r in rows]
+        values=[r['latency_us'] for r in rows]
+        ax.barh(names,values,color=['#467cb0' if r['group']=='B0' else '#2d9560' for r in rows]);ax.invert_yaxis()
+        for i,value in enumerate(values):ax.annotate(f'{value:.2f} us',(value,i),xytext=(5,0),textcoords='offset points',va='center')
+        ax.set_xlim(0,max(values)*1.2);ax.set_xlabel('Complete network latency / us');ax.set_title(display_name+'\nSingle input size: '+str(xs[0] if xs else 'fixed shape'))
+        path=root/'group-comparison';meta['kind']='bar'
+    if meta['kind']=='line':ax.set_ylabel('Complete network latency / us')
+    # Fixed margins keep long Y labels and four-digit ticks inside the canvas.
+    fig.subplots_adjust(left=.17,right=.97,bottom=.20,top=.82)
+    fig.savefig(path.with_suffix('.png'),dpi=170);fig.savefig(path.with_suffix('.svg'));plt.close(fig)
+    return meta
+
 def comparison(folder,results):
     names=list(results)
     if not names:return
@@ -75,17 +101,17 @@ def comparison(folder,results):
     fig.legend(handles=[Patch(color=COLORS[x],label=x.replace('_',' ')) for x in COLORS if x in used],loc='lower center',ncol=4,fontsize=9)
     figure(fig,folder/'node-phase-expanded')
 def charts(out):
-    for model in json.loads((out/'run.json').read_text())['models']:
+    for model in json.loads((out/'run.json').read_text(encoding='utf-8'))['models']:
         root=out/model['directory'];series={};rows=[]
-        for point in json.loads((root/'model.json').read_text()).get('points',[]):
+        for point in json.loads((root/'model.json').read_text(encoding='utf-8')).get('points',[]):
             folder=root/('default' if point['value'] is None else f'input-{point["value"]}')
             results={}
             for name in ('B0','E1','E2','E3'):
-                r=json.loads((folder/name/'result.json').read_text())
+                r=json.loads((folder/name/'result.json').read_text(encoding='utf-8'))
                 if r['status']!='PASS':continue
                 results[name]=r
                 csvsave(folder/name/'node_events.csv',[dict(node_id=i,**e) for i,e in enumerate(r['node_events'])]);csvsave(folder/name/'phase_totals.csv',r['phase_totals'])
-                baseline=json.loads((folder/'B0/result.json').read_text())
+                baseline=json.loads((folder/'B0/result.json').read_text(encoding='utf-8'))
                 speed=baseline['network_cycles']/r['network_cycles'] if baseline['status']=='PASS' else None
                 rows.append(dict(group=name,input_size=point['value'],scope=r['scope'],network_cycles=r['network_cycles'],clock_hz=r['clock_hz'],latency_us=r['network_cycles']/r['clock_hz']*1e6,speedup_vs_B0=speed,profile_cycles=r.get('profile_cycles'),profiling_overhead_cycles=r.get('profiling_overhead_cycles')))
                 series.setdefault(name,[]).append((point['value'],r['network_cycles']/r['clock_hz']*1e6))
@@ -95,10 +121,9 @@ def charts(out):
                 ax.set_yticks([]);ax.set_xlabel('Separate instrumented network timeline / us');ax.set_title(f'{root.name}: {name}, input={point["value"]}');fig.tight_layout()
                 fig.savefig(folder/name/'network-timeline.png',dpi=160);fig.savefig(folder/name/'network-timeline.svg');plt.close(fig)
             comparison(folder,results)
-        if rows:
-            with (root/'target_performance.csv').open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-            fig,ax=plt.subplots()
-            for name,points in series.items():
-                points=sorted((x,y) for x,y in points if x is not None)
-                if points:ax.plot(*zip(*points),marker='o',label=name+' baseline' if name=='B0' else name)
-            config=json.loads((root/'config.json').read_text());ax.set_xlabel(config.get('sweep',{}).get('label','Declared input scale'));ax.set_ylabel('Complete network latency / us');ax.legend();fig.tight_layout();fig.savefig(root/'network-scaling.png',dpi=160);fig.savefig(root/'network-scaling.svg');plt.close(fig)
+        csvsave(root/'target_performance.csv',rows)
+        config=json.loads((root/'config.json').read_text(encoding='utf-8'));state=json.loads((root/'model.json').read_text(encoding='utf-8'))
+        plot=plot_scaling(root,rows,config,state.get('display_name',root.name))
+        (root/'plot_metadata.json').write_text(json.dumps(plot,indent=2)+'\n')
+        from reports import write_model_readme
+        write_model_readme(root,rows,plot)

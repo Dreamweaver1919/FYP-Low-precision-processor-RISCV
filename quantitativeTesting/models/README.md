@@ -20,6 +20,7 @@ Example `network.json` for signed INT4 codes in an int8 input carrier:
 
 ```json
 {
+  "display_name": "INT4_MyNetwork",
   "allow_softfloat": false,
   "input_contract": "Already quantized inputs resident in SRAM",
   "seed": 119,
@@ -41,6 +42,12 @@ inference from weight statistics. Omit `input_npz` for deterministic synthetic
 smoke inputs, or set it to a relative `.npz` with exact graph input names/dtypes.
 Synthetic inputs do not evaluate model accuracy. No datasets or pretrained
 weights are included by this platform.
+
+`display_name` is used as the readable model directory inside a timestamped
+full-platform run. All models from one invocation stay in that same run; each
+model's CSV, scale curve, phase plots and raw evidence stay in its own directory.
+Use multiple valid sizes to measure scaling. Single-size cases produce bar
+comparisons, not a misleading one-point scaling chart.
 
 For a sequence model, specify actual token ID inputs and vocabulary size, plus
 dynamic mask/position axes where required. A sweep label alone does not convert

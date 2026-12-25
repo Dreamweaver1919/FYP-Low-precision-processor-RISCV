@@ -1,6 +1,0 @@
-event,count,scope
-data_read_requests,6144,sampled bus signals; waiting requests may repeat
-data_write_requests,4336,sampled bus signals; waiting requests may repeat
-data_grants,10480,sampled bus signals; waiting requests may repeat
-instruction_requests,35824,sampled bus signals; waiting requests may repeat
-instruction_grants,35824,sampled bus signals; waiting requests may repeat

@@ -1,0 +1,10 @@
+{
+  "kind": "line",
+  "x_label": "Independent input rows (not Transformer tokens)",
+  "x_values": [
+    1,
+    2,
+    4,
+    8
+  ]
+}

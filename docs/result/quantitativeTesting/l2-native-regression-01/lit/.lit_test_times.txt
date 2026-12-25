@@ -1,3 +1,0 @@
-4.634166e-01 codegen.ll
-5.014570e-01 feature.c
-5.102086e-01 intrinsics.c

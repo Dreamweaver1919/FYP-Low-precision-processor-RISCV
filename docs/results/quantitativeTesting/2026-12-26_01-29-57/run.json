@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "mode": "rtl",
+  "started_utc": "2026-12-25T17:29:57.977925+00:00",
+  "models": [
+    {
+      "directory": "INT4_QuantizedCNN_2Layers",
+      "display_name": "INT4_QuantizedCNN_2Layers",
+      "status": "PASS"
+    },
+    {
+      "directory": "INT2_QuantizedMLP_8-12-8-4",
+      "display_name": "INT2_QuantizedMLP_8-12-8-4",
+      "status": "PASS"
+    }
+  ],
+  "groups": [
+    {
+      "name": "B0",
+      "isa": false,
+      "array": false
+    },
+    {
+      "name": "E1",
+      "isa": true,
+      "array": false
+    },
+    {
+      "name": "E2",
+      "isa": false,
+      "array": true
+    },
+    {
+      "name": "E3",
+      "isa": true,
+      "array": true
+    }
+  ],
+  "physical": "NOT_RUN",
+  "run_id": "2026-12-26_01-29-57",
+  "label": null,
+  "started_local": "2026-12-26T01:29:57.977925+08:00",
+  "invocation": "one platform invocation includes all discovered models",
+  "compiler_adaptation": "existing compiler_adaptation/compiler/l2; no separate compiler fork",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "packages": {
+      "numpy": "2.5.5",
+      "onnx": "1.24.0",
+      "onnxruntime": "1.32.0",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "git_head": "0634d686a30b49b136db76e334ad1427749ef84c",
+  "finished_utc": "2026-12-25T17:45:29.588020+00:00",
+  "charts": "PASS",
+  "report_generated_utc": "2026-12-25T17:47:00.759139+00:00",
+  "report_recovery": "Explicit UTF-8 JSON reading fixed after all target jobs passed; original measurements unchanged"
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\project_in_process\final year project\FYP-compiler-adaptation-integration\quantitativeTesting\run.py", line 205, in run_models
+    state['status']='FAILED' if 'FAILED' in statuses else 'PASS' if mode=='rtl' and statuses and all(x=='PASS' for x in statuses) else 'PARTIAL' if 'PASS' in statuses else 'REFERENCE_ONLY'
+    ^^^^^^^^^^^
+  File "D:\project_in_process\final year project\FYP-compiler-adaptation-integration\quantitativeTesting\charts.py", line 122, in charts
+    config=json.loads((root/'config.json').read_text());state=json.loads((root/'model.json').read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CEG\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x84 in position 737: illegal multibyte sequence

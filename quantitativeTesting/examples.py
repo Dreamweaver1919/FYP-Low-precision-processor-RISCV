@@ -45,7 +45,7 @@ def make(out,include_softfloat=False):
     integer_nodes=[h.make_node('Identity',['x'],['a0'],name='integer_input')]+nodes[2:-1]+[h.make_node('Identity',[name],['output'],name='integer_output')]
     ig=h.make_graph(integer_nodes,'untrained_integer_only_quantized_mlp',[h.make_tensor_value_info('x',T.INT8,['M',8])],[h.make_tensor_value_info('output',T.INT8,['M',4])],weights)
     im=h.make_model(ig,opset_imports=[h.make_opsetid('',13)]);im.ir_version=10;onnx.save(im,out/'quantized_mlp.onnx')
-    config.update(purpose='UNTRAINED_INTEGER_ONLY_INT2_FIXTURE',allow_softfloat=False,input_contract='Already quantized signed INT2 codes in int8 carrier in SRAM; integer requantization included',inputs={'x':{'shape':[1,8],'bits':2}})
+    config.update(display_name='INT2_QuantizedMLP_8-12-8-4',purpose='UNTRAINED_INTEGER_ONLY_INT2_FIXTURE',allow_softfloat=False,input_contract='Already quantized signed INT2 codes in int8 carrier in SRAM; integer requantization included',inputs={'x':{'shape':[1,8],'bits':2}})
     (out/'quantized_mlp.json').write_text(json.dumps(config,indent=2))
     # Two-layer spatial CNN exercises runtime im2col, INT32 bias, requantization
     # and output-layout transfers. Dynamic image axes are not token counts.
@@ -61,7 +61,7 @@ def make(out,include_softfloat=False):
     nodes.append(h.make_node('Identity',[name],['output'],name='integer_output'))
     g=h.make_graph(nodes,'untrained_spatial_int4_cnn',[h.make_tensor_value_info('image',T.INT8,[1,1,'H','W'])],[h.make_tensor_value_info('output',T.INT8,[1,2,'H','W'])],weights)
     m=h.make_model(g,opset_imports=[h.make_opsetid('',13)]);m.ir_version=10;onnx.save(m,out/'quantized_cnn.onnx')
-    (out/'quantized_cnn.json').write_text(json.dumps(dict(purpose='UNTRAINED_INTEGER_ONLY_INT4_CNN_FIXTURE',allow_softfloat=False,input_contract='Already quantized signed INT4 codes in int8 carrier in SRAM; integer bias and requantization included',inputs={'image':{'shape':[1,1,3,3],'bits':4}},node_bits={f'conv{i}':4 for i in range(2)},sweep={'kind':'image_side_length','label':'Image side length / pixels','axes':{'image':[2,3]},'values':[3,4,5]}),indent=2))
+    (out/'quantized_cnn.json').write_text(json.dumps(dict(display_name='INT4_QuantizedCNN_2Layers',purpose='UNTRAINED_INTEGER_ONLY_INT4_CNN_FIXTURE',allow_softfloat=False,input_contract='Already quantized signed INT4 codes in int8 carrier in SRAM; integer bias and requantization included',inputs={'image':{'shape':[1,1,3,3],'bits':4}},node_bits={f'conv{i}':4 for i in range(2)},sweep={'kind':'image_side_length','label':'Image side length / pixels','axes':{'image':[2,3]},'values':[3,4,6,8]}),indent=2))
     # Full small causal self-attention + feed-forward + vocabulary projection graph.
     # Q/DQ weight tensors carry legal signed INT4 codes; this is a smoke fixture only.
     nodes=[];initial=[]

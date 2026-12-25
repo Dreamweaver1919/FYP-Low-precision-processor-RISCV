@@ -1,0 +1,10 @@
+{
+  "kind": "line",
+  "x_label": "Image side length / pixels",
+  "x_values": [
+    3,
+    4,
+    6,
+    8
+  ]
+}

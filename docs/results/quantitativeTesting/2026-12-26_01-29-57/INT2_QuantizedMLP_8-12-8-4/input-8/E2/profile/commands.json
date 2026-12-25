@@ -1,0 +1,113 @@
+[
+  {
+    "label": "compile-ir",
+    "argv": [
+      "D:\\project_in_process\\llvm-l2\\build\\bin\\clang.exe",
+      "--target=riscv32-unknown-elf",
+      "-march=rv32imc_zicsr",
+      "-mabi=ilp32",
+      "-O2",
+      "-g",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-mno-relax",
+      "-msmall-data-limit=0",
+      "-fno-stack-protector",
+      "-DGROUP=2",
+      "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\include",
+      "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\verification\\sw\\common",
+      "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\fpga_eval\\sw",
+      "-DPROFILE=1",
+      "-S",
+      "-emit-llvm",
+      "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\quantitativeTesting\\2026-12-26_01-29-57\\INT2_QuantizedMLP_8-12-8-4\\input-8\\E2\\profile\\network.c",
+      "-o",
+      "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\quantitativeTesting\\2026-12-26_01-29-57\\INT2_QuantizedMLP_8-12-8-4\\input-8\\E2\\profile\\network.ll"
+    ]
+  },
+  {
+    "label": "compile-network",
+    "argv": [
+      "D:\\project_in_process\\llvm-l2\\build\\bin\\clang.exe",
+      "--target=riscv32-unknown-elf",
+      "-march=rv32imc_zicsr",
+      "-mabi=ilp32",
+      "-O2",
+      "-g",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-mno-relax",
+      "-msmall-data-limit=0",
+      "-fno-stack-protector",
+      "-DGROUP=2",
+      "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\include",
+      "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\verification\\sw\\common",
+      "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\fpga_eval\\sw",
+      "-DPROFILE=1",
+      "-c",
+      "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\quantitativeTesting\\2026-12-26_01-29-57\\INT2_QuantizedMLP_8-12-8-4\\input-8\\E2\\profile\\network.c",
+      "-o",
+      "D:\\project_in_process\\nus_fyp\\network_runs\\a73956d39202\\_work\\network.o"
+    ]
+  },
+  {
+    "label": "compile-runtime",
+    "argv": [
+      "D:\\project_in_process\\llvm-l2\\build\\bin\\clang.exe",
+      "--target=riscv32-unknown-elf",
+      "-march=rv32imc_zicsr",
+      "-mabi=ilp32",
+      "-O2",
+      "-g",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-mno-relax",
+      "-msmall-data-limit=0",
+      "-fno-stack-protector",
+      "-DGROUP=2",
+      "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\include",
+      "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\verification\\sw\\common",
+      "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\fpga_eval\\sw",
+      "-DPROFILE=1",
+      "-c",
+      "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\runtime.c",
+      "-o",
+      "D:\\project_in_process\\nus_fyp\\network_runs\\a73956d39202\\_work\\runtime.o"
+    ]
+  },
+  {
+    "label": "link",
+    "argv": [
+      "C:/Users/CEG/AppData/Local/xPacks/riscv-none-elf-gcc/xpack-riscv-none-elf-gcc-15.2.0-1/bin/riscv-none-elf-gcc",
+      "-march=rv32imc_zicsr",
+      "-mabi=ilp32",
+      "-nostdlib",
+      "-nostartfiles",
+      "-mno-relax",
+      "-T",
+      "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\fpga_eval\\sw\\link.ld",
+      "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\fpga_eval\\sw\\crt0.S",
+      "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\verification\\sw\\common\\vectors.S",
+      "D:\\project_in_process\\nus_fyp\\network_runs\\a73956d39202\\_work\\network.o",
+      "D:\\project_in_process\\nus_fyp\\network_runs\\a73956d39202\\_work\\runtime.o",
+      "-lgcc",
+      "-o",
+      "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\quantitativeTesting\\2026-12-26_01-29-57\\INT2_QuantizedMLP_8-12-8-4\\input-8\\E2\\profile\\network.elf"
+    ]
+  },
+  {
+    "label": "disassembly",
+    "argv": [
+      "D:\\project_in_process\\llvm-l2\\build\\bin\\llvm-objdump.exe",
+      "-d",
+      "--mattr=+xfypnn",
+      "D:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\docs\\results\\quantitativeTesting\\2026-12-26_01-29-57\\INT2_QuantizedMLP_8-12-8-4\\input-8\\E2\\profile\\network.elf"
+    ]
+  },
+  {
+    "label": "simulate",
+    "argv": [
+      "D:\\project_in_process\\nus_fyp\\network_runs\\a73956d39202\\_work\\simulate.cmd"
+    ]
+  }
+]

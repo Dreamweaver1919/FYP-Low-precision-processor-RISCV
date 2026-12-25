@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "group": "E3",
+  "scope": "RTL",
+  "clock_hz": 100000000,
+  "network_cycles": 90174,
+  "instructions": 73483,
+  "node_events": [],
+  "phase_totals": [],
+  "firmware_sha256": "ee96c4a9e93ab2a871b0383cddcb4abbefa3b90e5c66fd3ffe06d06030ffeb77",
+  "hardware_revision": "0634d686a30b49b136db76e334ad1427749ef84c",
+  "validated_all_intermediates": true,
+  "reset_replay": true,
+  "csr_reconciled": true,
+  "instrumented": false,
+  "quantization": "software affine quantization / exact rational RNE; hardware QNT not substituted",
+  "note": "node timeline includes internal prepare/transfer work; phase totals are cumulative brackets, not continuous timeline segments",
+  "profile_cycles": 95187,
+  "profiling_overhead_cycles": 5013,
+  "profile_scope": "separate instrumented binary; stage times do not sum to uninstrumented latency"
+}

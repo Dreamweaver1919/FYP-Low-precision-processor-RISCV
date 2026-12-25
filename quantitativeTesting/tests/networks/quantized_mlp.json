@@ -26,7 +26,11 @@
     },
     "values": [
       1,
-      4
+      2,
+      4,
+      8
     ]
-  }
+  },
+  "display_name": "INT2_QuantizedMLP_8-12-8-4",
+  "model_description_zh": "三层 INT2 量化全连接示例网络，结构 8→12→8→4；未训练，仅用于平台验证。"
 }

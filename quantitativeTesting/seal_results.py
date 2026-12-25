@@ -14,7 +14,7 @@ def seal(root,verify=False):
         if json.loads(status.read_text(encoding='utf-8'))['status']=='RUNNING':raise ValueError('run is still active')
         manifest=directory/'manifest.json'
         if manifest.exists():
-            records=json.loads(manifest.read_text())
+            records=json.loads(manifest.read_text(encoding='utf-8'))
             for name,digest in records.items():
                 p=directory/name
                 if not p.resolve().is_relative_to(directory.resolve()) or sha(p)!=digest:raise ValueError('artifact identity mismatch: '+str(p))

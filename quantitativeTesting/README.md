@@ -62,7 +62,7 @@ python -m venv quantitativeTesting/.venv
 # Read every model graph/weight package and report target capability.
 ./quantitativeTesting/.venv/Scripts/python.exe quantitativeTesting/run.py --models quantitativeTesting/models --mode inspect
 
-# Actual C -> existing adapted Clang/LLVM -> four RTL configurations.
+# One full platform invocation: all models, all configured sizes, four RTL groups.
 ./quantitativeTesting/.venv/Scripts/python.exe quantitativeTesting/run.py --models quantitativeTesting/tests/networks --mode rtl
 
 # Frontend/numerical contracts; existing L2 portable regression remains separate.
@@ -75,10 +75,21 @@ Vivado/XSim. `FYP_L2_WORK`, `RISCV_GCC_PREFIX`, `VIVADO_BIN` use the existing
 compiler platform conventions. Windows short-path junctions point only at the
 current run directory. Linux/host execution is not represented as XSim or FPGA.
 
-Never reuse a completed run ID. Output is
-`docs/result/quantitativeTesting/<run>/<model>/<input-point>/<B0|E1|E2|E3>/`.
-The singular `result` directory is intentional for this user-requested platform;
-existing single-operator results remain under `docs/results/compiler_tests/`.
+Every platform invocation automatically creates exactly one campaign folder,
+named by its actual local start time. Output is
+`docs/results/quantitativeTesting/YYYY-MM-DD_HH-mm-ss/<model-name>/<input-point>/<B0|E1|E2|E3>/`.
+All discovered models share that campaign folder. Read its README to see the
+model names, input sizes and pass counts, then open each model's README/CSV/plots.
+No opaque hash suffix is added to model names. `display_name` in a model config
+can supply a readable architecture/precision name; duplicate filenames fall back
+to their package paths. Same-second invocations receive a numeric suffix.
+`--label` (legacy alias `--run-id`) is only a metadata note, not a folder name.
+
+The default mode is actual RTL testing. `--mode inspect` is an explicit developer
+capability check and writes to `quantitativeTesting/.cache/inspections/`, outside
+the full-network result tree. Unit tests use temporary directories. Existing
+compiler regressions remain under `docs/results/compiler_tests/`. Do not place
+loader/smoke/audit/compiler-check folders in the full-network result root.
 
 ## Models and dynamic inputs
 
@@ -93,6 +104,14 @@ See [models/README.md](models/README.md) for a package example. Fixed graph axes
 cannot be changed by a sweep. CNNs may sweep valid image dimensions; token counts
 apply only to sequence models whose graph supports them. The primary common
 metric is complete-network inference, never universal "prefill".
+
+Scaling plots need at least two actually measured input values. One input size
+produces a categorical four-group bar chart instead. Tick positions are the
+tested sizes, and `plot_metadata.json` records them. Sweep values must change
+actual input shapes; changing labels without changing the workload is rejected.
+The tracked multi-scale fixtures use MLP rows 1/2/4/8 and CNN image side lengths
+3/4/6/8. These are independent input rows and image dimensions, respectively,
+not token counts. All four groups execute at every size.
 
 ## Compiler coverage and numerical contract
 

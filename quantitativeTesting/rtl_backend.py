@@ -19,7 +19,7 @@ from compiler_adaptation.compiler.l2.network_codegen import lower,PHASES
 from trace_stats import summarize,export
 
 def invoke(args,out,label,timeout=3600):
-    record=out/'commands.json';commands=json.loads(record.read_text()) if record.exists() else []
+    record=out/'commands.json';commands=json.loads(record.read_text(encoding='utf-8')) if record.exists() else []
     commands.append(dict(label=label,argv=list(map(str,args))))
     save(record,commands)
     return common_invoke(args,out,label,timeout)
@@ -58,7 +58,7 @@ def execute_variant(model,feed,config,out,group,execute,profile):
     shutil.copy2(work/'disassembly.txt',out/'disassembly.txt')
     save(out/'compiler.json',dict(compiler_sha256=sha(LLVM/'build/bin/clang.exe'),flags=flags,l2_header='compiler_adaptation/compiler/l2/include/fyp_nn.h',network_lowering='compiler_adaptation/compiler/l2/network_codegen.py',native_nn_feature=bool(g&1)))
     elf=elf_module().ELF(out/'network.elf')
-    ir=(out/'network.ll').read_text();native=ir.count('call i32 @llvm.riscv.xfypnn.')
+    ir=(out/'network.ll').read_text(encoding='utf-8');native=ir.count('call i32 @llvm.riscv.xfypnn.')
     if g==1 and any(n['engine']=='nn_simd' for n in nodes) and not native:raise RuntimeError('network did not exercise existing native L2 builtins')
     if not g&1 and '@llvm.riscv.xfypnn.' in ir:raise RuntimeError('baseline unexpectedly contains new ISA intrinsics')
     softfloat=[n for n in elf.symbols if n in ('__mulsf3','__divsf3','__addsf3','__subsf3','__floatsisf','__floatunsisf','__fixsfsi','__fixunssfsi')]
@@ -69,15 +69,24 @@ def execute_variant(model,feed,config,out,group,execute,profile):
     for name,image in zip(('imem.hex','dmem.hex'),elf.images()):write(work/name,''.join(f'{v:08x}\n' for v in image))
     for name,vals in [('expected.hex',gold),('mask.hex',mask)]:write(work/name,''.join(f'{v:08x}\n' for v in vals+[0]*(4096-len(vals))))
     rtl,incs=capture.selected(g)
-    save(out/'sources.json',sources(rtl+[p for d in incs for p in d.rglob('*') if p.is_file()]+[ROOT/'compiler_adaptation/compiler/l2/network_codegen.py',ROOT/'compiler_adaptation/compiler/l2/quantization.py',*list((ROOT/'compiler_adaptation/compiler/l2/include').glob('*.h')),Path(__file__)]))
+    rtl_sources=sources(rtl+[p for d in incs for p in d.rglob('*') if p.is_file()])
+    save(out/'sources.json',{**rtl_sources,**sources([ROOT/'compiler_adaptation/compiler/l2/network_codegen.py',ROOT/'compiler_adaptation/compiler/l2/quantization.py',*list((ROOT/'compiler_adaptation/compiler/l2/include').glob('*.h')),Path(__file__)])})
     glbl=VIVADO.parent/'data/verilog/src/glbl.v'
     write(work/'sources.prj',''.join(f'sv xil_defaultlib "{p.as_posix()}"\n' for p in rtl)+f'verilog xil_defaultlib "{glbl.as_posix()}"\n')
     cmd=[VIVADO/'xvlog.bat','--sv','--prj','sources.prj']
     for inc in incs:cmd+=['-i',inc]
     if g&1:cmd+=['-d','FYP_OVERLAY']
-    invoke(cmd,work,'compile-rtl',600)
     write(work/'generics.args',f'--generic_top "NN={g&1}"\n--generic_top "ARRAY_ENABLE={g>>1}"\n')
-    invoke([VIVADO/'xelab.bat','xil_defaultlib.tb_trace','xil_defaultlib.glbl','-L','unisims_ver','--file','generics.args','--mt','2','--snapshot','network'],work,'elaborate',600)
+    campaign=hashlib.sha256(str(out.parents[3].resolve()).encode()).hexdigest()[:12]
+    cache=ROOT/'quantitativeTesting/.cache/rtl'/campaign/str(g)
+    if cache.exists():
+        if json.loads((cache/'sources.json').read_text(encoding='utf-8'))!=rtl_sources:raise RuntimeError('campaign RTL cache source identity changed')
+        shutil.copytree(cache/'xsim.dir',work/'xsim.dir')
+        for label in ('compile-rtl','elaborate'):write(work/(label+'.txt'),'Reused identical RTL snapshot within this platform invocation.\n')
+    else:
+        invoke(cmd,work,'compile-rtl',600)
+        invoke([VIVADO/'xelab.bat','xil_defaultlib.tb_trace','xil_defaultlib.glbl','-L','unisims_ver','--file','generics.args','--mt','2','--snapshot','network'],work,'elaborate',600)
+        cache.mkdir(parents=True);shutil.copytree(work/'xsim.dir',cache/'xsim.dir');save(cache/'sources.json',rtl_sources)
     write(work/'run.tcl','run all\nquit\n')
     cmd=[VIVADO/'xsim.bat','network','--tclbatch','run.tcl','--testplusarg','PAGE=0','--testplusarg',f'BACKEND={g}','--testplusarg','NONCE=123','--testplusarg',f'WORDS={len(gold)}','--testplusarg','WANT_PASS=1']
     write(work/'simulate.cmd','@echo off\ncall '+' '.join('"'+str(v)+'"' for v in cmd)+'\nexit /b %errorlevel%\n')
@@ -86,7 +95,7 @@ def execute_variant(model,feed,config,out,group,execute,profile):
     if 'PASS chronological trace' not in log or 'Fatal:' in log:raise RuntimeError('full-network RTL validation failed')
     values=[]
     for epoch,name in enumerate(('actual.hex','replay.hex')):
-        v=[int(x,16) for x in (work/name).read_text().split()];want=gold.copy();want[2]=123+epoch
+        v=[int(x,16) for x in (work/name).read_text(encoding='utf-8').split()];want=gold.copy();want[2]=123+epoch
         if len(v)!=len(want) or any((a&m)!=(b&m) for a,b,m in zip(v,want,mask)):raise RuntimeError('independent graph/intermediate validation failed')
         values.append(v)
     at=prefix;phases=[]

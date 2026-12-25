@@ -1,0 +1,5 @@
+event,cycles,scope
+load_stall_event,1841,overlapping HPM flags; do not sum
+jr_stall_event,8,overlapping HPM flags; do not sum
+imiss_event,0,overlapping HPM flags; do not sum
+pipe_stall_event,0,overlapping HPM flags; do not sum

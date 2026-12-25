@@ -28,7 +28,11 @@
     },
     "values": [
       3,
-      4
+      4,
+      6,
+      8
     ]
-  }
+  },
+  "display_name": "INT4_QuantizedCNN_2Layers",
+  "model_description_zh": "两层 3×3 卷积的 INT4 量化示例网络，通道 1→2→2；未训练，仅用于平台验证。"
 }

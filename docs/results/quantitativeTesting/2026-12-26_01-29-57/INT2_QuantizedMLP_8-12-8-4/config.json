@@ -1,0 +1,36 @@
+{
+  "purpose": "UNTRAINED_INTEGER_ONLY_INT2_FIXTURE",
+  "allow_softfloat": false,
+  "input_contract": "Already quantized signed INT2 codes in int8 carrier in SRAM; integer requantization included",
+  "inputs": {
+    "x": {
+      "shape": [
+        1,
+        8
+      ],
+      "bits": 2
+    }
+  },
+  "node_bits": {
+    "qdense0": 2,
+    "qdense1": 2,
+    "qdense2": 2
+  },
+  "sweep": {
+    "kind": "independent_input_rows",
+    "label": "Independent input rows (not Transformer tokens)",
+    "axes": {
+      "x": [
+        0
+      ]
+    },
+    "values": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "display_name": "INT2_QuantizedMLP_8-12-8-4",
+  "model_description_zh": "三层 INT2 量化全连接示例网络，结构 8→12→8→4；未训练，仅用于平台验证。"
+}

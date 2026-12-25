@@ -1,5 +1,0 @@
-{
-  "status": "UNSUPPORTED",
-  "reason": "RISC-V graph lowering not implemented for Gather, MatMul, Mul, Softmax, Transpose",
-  "scope": "NO_TARGET_PERFORMANCE_RESULT"
-}
