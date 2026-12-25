@@ -1,5 +1,7 @@
 # Compiler adaptation and complete-operator validation
 
+完整网络测试继续扩展本工程的 `compiler_adaptation/compiler/l2/`，没有另建编译器分支实现。网络图降低、数值量化契约和 C 辅助接口在原 L2；独立的 `quantitativeTesting/` 仅负责模型目录扫描、参考计算、编译/RTL 调度和绘图。使用说明见 [完整网络测试平台](quantitativeTesting/README.md)，结果按用户指定放在 `docs/result/quantitativeTesting/`。主测试以已经量化的整数输入开始；当前硬件没有 FPU，运行时 FP32 量化只作为明确开启的软件浮点附加口径，不能称为硬件量化加速。
+
 本分支将编译器适配及其测试平台放在 `compiler_adaptation/`，保留原硬件工程目录、README 和验证代码。硬件基线为 `codex/simd-systolic-design` 的 `7c75c86bce7bf73606dce3cd04f879b07517d89c`。本分支供队友审查合并，不直接合并硬件开发分支。
 
 ## 目录与责任边界

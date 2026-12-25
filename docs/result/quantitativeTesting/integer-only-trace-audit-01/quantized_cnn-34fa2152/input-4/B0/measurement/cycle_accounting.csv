@@ -1,0 +1,9 @@
+category,cycles,share_percent,scope
+no_issue,5443,14.10249766815214,issue-slot occupancy; not instruction latency
+load,4674,12.110063218986424,issue-slot occupancy; not instruction latency
+store,4735,12.268110685045082,issue-slot occupancy; not instruction latency
+integer_logic_address_control,19999,51.81625038864131,issue-slot occupancy; not instruction latency
+branch_jump_call,3456,8.954295781946316,issue-slot occupancy; not instruction latency
+multiply_divide,32,0.08291014612913256,issue-slot occupancy; not instruction latency
+custom_simd,256,0.6632811690330604,issue-slot occupancy; not instruction latency
+csr_system,1,0.0025909420665353924,issue-slot occupancy; not instruction latency

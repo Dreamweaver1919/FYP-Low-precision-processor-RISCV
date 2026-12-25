@@ -1,0 +1,290 @@
+[
+  {
+    "node": "n0000_integer_image_input",
+    "category": "prepare",
+    "start_cycle": 9,
+    "aggregate_cycles": 31
+  },
+  {
+    "node": "n0000_integer_image_input",
+    "category": "input_quantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0000_integer_image_input",
+    "category": "compute",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0000_integer_image_input",
+    "category": "transfer",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0000_integer_image_input",
+    "category": "synchronization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0000_integer_image_input",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0000_integer_image_input",
+    "category": "requantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0000_integer_image_input",
+    "category": "high_precision",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0001_conv0",
+    "category": "prepare",
+    "start_cycle": 63,
+    "aggregate_cycles": 4293
+  },
+  {
+    "node": "n0001_conv0",
+    "category": "input_quantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0001_conv0",
+    "category": "compute",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0001_conv0",
+    "category": "transfer",
+    "start_cycle": 2320,
+    "aggregate_cycles": 600
+  },
+  {
+    "node": "n0001_conv0",
+    "category": "synchronization",
+    "start_cycle": 2484,
+    "aggregate_cycles": 145
+  },
+  {
+    "node": "n0001_conv0",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0001_conv0",
+    "category": "requantization",
+    "start_cycle": 5456,
+    "aggregate_cycles": 618
+  },
+  {
+    "node": "n0001_conv0",
+    "category": "high_precision",
+    "start_cycle": 5380,
+    "aggregate_cycles": 64
+  },
+  {
+    "node": "n0002_int4_saturate0",
+    "category": "prepare",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_int4_saturate0",
+    "category": "input_quantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_int4_saturate0",
+    "category": "compute",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_int4_saturate0",
+    "category": "transfer",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_int4_saturate0",
+    "category": "synchronization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_int4_saturate0",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_int4_saturate0",
+    "category": "requantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_int4_saturate0",
+    "category": "high_precision",
+    "start_cycle": 6157,
+    "aggregate_cycles": 236
+  },
+  {
+    "node": "n0003_conv1",
+    "category": "prepare",
+    "start_cycle": 6417,
+    "aggregate_cycles": 7320
+  },
+  {
+    "node": "n0003_conv1",
+    "category": "input_quantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0003_conv1",
+    "category": "compute",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0003_conv1",
+    "category": "transfer",
+    "start_cycle": 10142,
+    "aggregate_cycles": 718
+  },
+  {
+    "node": "n0003_conv1",
+    "category": "synchronization",
+    "start_cycle": 10353,
+    "aggregate_cycles": 172
+  },
+  {
+    "node": "n0003_conv1",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0003_conv1",
+    "category": "requantization",
+    "start_cycle": 14982,
+    "aggregate_cycles": 616
+  },
+  {
+    "node": "n0003_conv1",
+    "category": "high_precision",
+    "start_cycle": 14906,
+    "aggregate_cycles": 64
+  },
+  {
+    "node": "n0004_int4_saturate1",
+    "category": "prepare",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_int4_saturate1",
+    "category": "input_quantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_int4_saturate1",
+    "category": "compute",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_int4_saturate1",
+    "category": "transfer",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_int4_saturate1",
+    "category": "synchronization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_int4_saturate1",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_int4_saturate1",
+    "category": "requantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_int4_saturate1",
+    "category": "high_precision",
+    "start_cycle": 15682,
+    "aggregate_cycles": 235
+  },
+  {
+    "node": "n0005_integer_output",
+    "category": "prepare",
+    "start_cycle": 15941,
+    "aggregate_cycles": 46
+  },
+  {
+    "node": "n0005_integer_output",
+    "category": "input_quantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0005_integer_output",
+    "category": "compute",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0005_integer_output",
+    "category": "transfer",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0005_integer_output",
+    "category": "synchronization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0005_integer_output",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0005_integer_output",
+    "category": "requantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0005_integer_output",
+    "category": "high_precision",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  }
+]

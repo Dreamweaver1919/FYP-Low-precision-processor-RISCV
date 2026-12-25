@@ -1,0 +1,6 @@
+event,count,scope
+data_read_requests,6183,sampled bus signals; waiting requests may repeat
+data_write_requests,4561,sampled bus signals; waiting requests may repeat
+data_grants,10744,sampled bus signals; waiting requests may repeat
+instruction_requests,35381,sampled bus signals; waiting requests may repeat
+instruction_grants,35381,sampled bus signals; waiting requests may repeat

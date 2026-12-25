@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "name": "n0000_dense0",
+      "op": "MatMulInteger",
+      "engine": "legacy_dot8"
+    },
+    {
+      "name": "n0001_Clip",
+      "op": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)"
+    },
+    {
+      "name": "n0002_Cast",
+      "op": "Cast",
+      "engine": "CPU graph operator"
+    },
+    {
+      "name": "n0003_dense1",
+      "op": "MatMulInteger",
+      "engine": "legacy_dot8"
+    },
+    {
+      "name": "n0004_Clip",
+      "op": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)"
+    },
+    {
+      "name": "n0005_Cast",
+      "op": "Cast",
+      "engine": "CPU graph operator"
+    },
+    {
+      "name": "n0006_dense2",
+      "op": "MatMulInteger",
+      "engine": "legacy_dot8"
+    }
+  ],
+  "signature_words": 211,
+  "quantization": "software affine quantization and exact rational RNE where graph requests it; Clip only saturates",
+  "scope": "existing L2 graph lowering",
+  "profile": true,
+  "phases": [
+    "prepare",
+    "input_quantization",
+    "compute",
+    "transfer",
+    "synchronization",
+    "cpu_fallback",
+    "requantization",
+    "high_precision"
+  ]
+}

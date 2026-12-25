@@ -1,0 +1,68 @@
+{
+  "model": "quantized_mlp.onnx",
+  "model_sha256": "279314da256f7331f59146307eba60c69eee5cdaaaa97bbdb053d07d9d45c96d",
+  "status": "REFERENCE_ONLY",
+  "points": [
+    {
+      "value": 1,
+      "input_shapes": {
+        "x": [
+          1,
+          8
+        ]
+      },
+      "groups": [
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN"
+      ]
+    },
+    {
+      "value": 2,
+      "input_shapes": {
+        "x": [
+          2,
+          8
+        ]
+      },
+      "groups": [
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN"
+      ]
+    },
+    {
+      "value": 4,
+      "input_shapes": {
+        "x": [
+          4,
+          8
+        ]
+      },
+      "groups": [
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN"
+      ]
+    },
+    {
+      "value": 8,
+      "input_shapes": {
+        "x": [
+          8,
+          8
+        ]
+      },
+      "groups": [
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN"
+      ]
+    }
+  ],
+  "load_ns": 317400
+}

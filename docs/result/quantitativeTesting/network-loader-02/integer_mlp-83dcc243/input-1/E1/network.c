@@ -1,0 +1,96 @@
+#include <stdint.h>
+static const int32_t t0[96]={-1,0,0,-1,0,-2,1,1,1,-1,-2,0,0,0,-1,0,-1,-1,0,0,0,-2,0,1,0,-2,0,0,0,1,0,-2,1,0,1,-1,-2,1,0,1,-1,-2,-2,-2,-2,0,-2,-2,0,0,1,1,1,0,-2,0,-1,-1,0,-2,-1,-2,-1,-2,-1,0,-1,0,0,0,-1,0,0,-1,0,1,0,-1,-2,1,-1,0,0,-2,0,-2,0,-2,0,1,1,-1,1,0,0,1};
+static const int32_t t1[1]={-2};
+static const int32_t t2[1]={1};
+static const int32_t t3[96]={-1,-2,1,0,-2,0,0,-2,-2,-1,0,-1,1,-2,1,0,0,0,0,0,-1,0,0,0,-2,0,0,-1,-2,1,0,-1,1,-2,1,-1,-1,-2,0,-2,0,0,0,-2,1,-1,-2,-2,-1,1,0,-2,-2,-1,-2,-2,1,-1,1,0,0,-2,-2,1,1,-1,1,1,1,1,0,0,-2,-2,0,-1,-2,1,-2,-2,-2,-2,-2,-2,0,-1,-2,0,-2,-2,1,-2,-2,-1,1,-2};
+static const int32_t t4[1]={-2};
+static const int32_t t5[1]={1};
+static const int32_t t6[32]={1,0,-2,1,1,1,0,1,-2,1,0,-2,-1,1,-2,0,0,-1,1,1,-2,-2,-1,0,-1,-2,-1,0,-1,1,1,-1};
+static const int32_t t7[8]={-1,0,0,-1,0,-2,1,1};
+static int32_t t8[4];
+static int32_t t9[12];
+static int32_t t10[12];
+static int32_t t11[12];
+static int32_t t12[8];
+static int32_t t13[8];
+static int32_t t14[8];
+#define NODES 7
+#define WORDS 183
+
+#include <stdint.h>
+#include "measure.h"
+#include "xpulpnn.h"
+#include "fyp_pack.h"
+volatile uint32_t signature[4096] __attribute__((section(".signature"),aligned(4)));
+uint32_t eval_signature_count,node;
+static uint32_t phase_start[NODES][6],phase_cycles[NODES][6],node_start[NODES],node_end[NODES];
+static unsigned tick(void){unsigned v;CSR_READ(0xb00,v);return v;}
+static void logphase(unsigned p,unsigned t){if(!phase_cycles[node][p])phase_start[node][p]=t;phase_cycles[node][p]+=tick()-t;}
+static unsigned packed(const int32_t *a,unsigned stride,unsigned k,unsigned count,unsigned bits){
+ uint32_t b[4]={0};for(unsigned t=0;t<count;t++)b[t/4]|=((uint32_t)a[(k+t)*stride]&255)<<(8*(t%4));
+#if GROUP & 1
+ if(bits==4)return fyp_narrow4(b[0],b[1]);if(bits==2)return fyp_narrow2(fyp_narrow4(b[0],b[1]),fyp_narrow4(b[2],b[3]));
+#endif
+ if(bits==8)return b[0];unsigned out=0;for(unsigned t=0;t<32/bits;t++)out|=((b[t/4]>>(8*(t%4)))&((1u<<bits)-1))<<(t*bits);return out;
+}
+static uint32_t dot(unsigned x,unsigned y,unsigned acc,unsigned bits){
+#if GROUP & 1
+ if(bits==4)return xpulpnn_sdotsp_n(acc,x,y);if(bits==2)return xpulpnn_sdotsp_c(acc,x,y);
+#endif
+ __asm__ volatile(".insn r 0x7b,1,84,%0,%1,%2":"+r"(acc):"r"(x),"r"(y));return acc;
+}
+static void matmul(const int32_t *a,const int32_t *b,int32_t *out,unsigned m,unsigned n,unsigned k,unsigned bits){
+ unsigned tm=tick();for(unsigned i=0;i<m*n;i++)out[i]=0;logphase(0,tm);
+#if GROUP >= 2
+ if(bits!=8){volatile uint32_t *r=(void*)0x30000000,*aa=(void*)0x30001000,*bb=(void*)0x30004000,*cc=(void*)0x30008000;
+ for(unsigned i=0;i<m;i+=4)for(unsigned j=0;j<n;j+=4)for(unsigned ks=0;ks<k;ks+=144){
+ unsigned nr=m-i<4?m-i:4,nc=n-j<4?n-j:4,nk=k-ks<144?k-ks:144,lanes=32/bits,words=(nk+lanes-1)/lanes;
+ uint32_t pa[4*32],pb[4*32];tm=tick();
+ for(unsigned x=0;x<nr;x++)for(unsigned t=0;t<words;t++){unsigned c=nk-t*lanes;if(c>lanes)c=lanes;pa[x*32+t]=packed(a+(i+x)*k,1,ks+t*lanes,c,bits);}
+ for(unsigned x=0;x<nc;x++)for(unsigned t=0;t<words;t++){unsigned c=nk-t*lanes;if(c>lanes)c=lanes;pb[x*32+t]=packed(b+j+x,n,ks+t*lanes,c,bits);}
+ logphase(0,tm);tm=tick();for(unsigned x=0;x<nr;x++)for(unsigned t=0;t<words;t++)aa[x*32+t]=pa[x*32+t];for(unsigned x=0;x<nc;x++)for(unsigned t=0;t<words;t++)bb[x*32+t]=pb[x*32+t];logphase(3,tm);
+ tm=tick();r[2]=bits==2?2:0;r[3]=nr;r[4]=nc;r[5]=nk;r[0]=1;unsigned timeout=1000000;while(!(r[1]&6)&&--timeout){}if(!timeout||r[1]!=2)return;logphase(4,tm);
+ tm=tick();for(unsigned x=0;x<nr;x++)for(unsigned y=0;y<nc;y++)out[(i+x)*n+j+y]=(uint32_t)out[(i+x)*n+j+y]+cc[x*128+y];logphase(3,tm);
+ }return;}
+#endif
+ unsigned w=8;
+#if GROUP & 1
+ w=bits;
+#endif
+ unsigned lanes=32/w;for(unsigned i=0;i<m;i++)for(unsigned j=0;j<n;j++){uint32_t acc=0;
+ for(unsigned t=0;t<k;t+=lanes){unsigned count=k-t<lanes?k-t:lanes;tm=tick();unsigned x=packed(a+i*k,1,t,count,w),y=packed(b+j,n,t,count,w);logphase(0,tm);tm=tick();acc=dot(x,y,acc,w);logphase(2,tm);}
+ out[i*n+j]=acc;}
+}
+static void clip(const int32_t *a,int32_t *b,unsigned size,int32_t low,int32_t high){unsigned tm=tick();for(unsigned i=0;i<size;i++)b[i]=a[i]<low?low:a[i]>high?high:a[i];logphase(1,tm);}
+
+int main(void){signature[0]=0x4e455457;signature[2]=REG(0x30);signature[4]=GROUP;signature[8]=WORDS;eval_signature_count=WORDS;measure_begin(0);
+node=0;node_start[0]=tick();
+matmul(t7,t0,t9,1,12,8,2);
+node_end[0]=tick();
+node=1;node_start[1]=tick();
+clip(t9,t10,12,-2,1);
+node_end[1]=tick();
+node=2;node_start[2]=tick();
+{unsigned t=tick();for(unsigned j=0;j<12;j++){t11[j]=(int8_t)t10[j];}logphase(0,t);}
+node_end[2]=tick();
+node=3;node_start[3]=tick();
+matmul(t11,t3,t12,1,8,12,2);
+node_end[3]=tick();
+node=4;node_start[4]=tick();
+clip(t12,t13,8,-2,1);
+node_end[4]=tick();
+node=5;node_start[5]=tick();
+{unsigned t=tick();for(unsigned j=0;j<8;j++){t14[j]=(int8_t)t13[j];}logphase(0,t);}
+node_end[5]=tick();
+node=6;node_start[6]=tick();
+matmul(t14,t6,t8,1,4,8,2);
+node_end[6]=tick();
+eval_counts c=measure_end();
+for(unsigned j=0;j<12;j++)signature[16+j]=(uint32_t)t9[j];
+for(unsigned j=0;j<12;j++)signature[28+j]=(uint32_t)t10[j];
+for(unsigned j=0;j<12;j++)signature[40+j]=(uint32_t)t11[j];
+for(unsigned j=0;j<8;j++)signature[52+j]=(uint32_t)t12[j];
+for(unsigned j=0;j<8;j++)signature[60+j]=(uint32_t)t13[j];
+for(unsigned j=0;j<8;j++)signature[68+j]=(uint32_t)t14[j];
+for(unsigned j=0;j<4;j++)signature[76+j]=(uint32_t)t8[j];
+unsigned at=80;for(unsigned j=0;j<NODES;j++)for(unsigned p=0;p<6;p++){signature[at++]=phase_start[j][p];signature[at++]=phase_cycles[j][p];}for(unsigned j=0;j<NODES;j++){signature[at++]=node_start[j];signature[at++]=node_end[j];}signature[at++]=c.cycles;signature[at++]=c.cycles>>32;signature[at++]=c.instructions;signature[at++]=c.instructions>>32;signature[at++]=0x50415353;return 1;}

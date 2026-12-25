@@ -1,0 +1,4 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\result\quantitativeTesting\l2-native-regression-01\direct_dotusp_sc_n.c:1:42: error: '__builtin_riscv_xfypnn_dotusp_sc_n' needs target feature xfypnn,32bit
+    1 | unsigned test_dotusp_sc_n(void) { return __builtin_riscv_xfypnn_dotusp_sc_n(0,0); }
+      |                                          ^
+1 error generated.

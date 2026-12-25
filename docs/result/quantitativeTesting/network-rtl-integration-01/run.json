@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "mode": "rtl",
+  "started_utc": "2026-12-25T16:25:53.723671+00:00",
+  "models": [
+    {
+      "directory": "network-84697dfe",
+      "status": "PASS"
+    }
+  ],
+  "groups": [
+    {
+      "name": "B0",
+      "isa": false,
+      "array": false
+    },
+    {
+      "name": "E1",
+      "isa": true,
+      "array": false
+    },
+    {
+      "name": "E2",
+      "isa": false,
+      "array": true
+    },
+    {
+      "name": "E3",
+      "isa": true,
+      "array": true
+    }
+  ],
+  "physical": "NOT_RUN",
+  "finished_utc": "2026-12-25T16:27:25.468097+00:00"
+}

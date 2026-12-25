@@ -1,0 +1,20 @@
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 26 00:42:26 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/network/xsim_script.tcl
+# xsim {network} -testplusarg PAGE=0 -testplusarg BACKEND=1 -testplusarg NONCE=123 -testplusarg WORDS=367 -testplusarg WANT_PASS=1 -autoloadwcfg -tclbatch {run.tcl}
+Time resolution is 1 ps
+source run.tcl
+## run all
+WARNING: 0ns : none of the conditions were true for unique case from File:D:/project_in_process/final year project/FYP-compiler-adaptation-integration/rtl/core/cv32e40p_load_store_unit.sv:485
+WARNING: 0ns : none of the conditions were true for unique case from File:D:/project_in_process/final year project/FYP-compiler-adaptation-integration/rtl/core/cv32e40p_load_store_unit.sv:485
+PASS chronological trace NN=1 case=0 backend=1 memory=0 expected_pass=1
+$finish called at time : 574390 ns : File "D:/project_in_process/final year project/FYP-compiler-adaptation-integration/compiler_adaptation/operator_eval/rtl/tb_trace.sv" Line 75
+## quit
+INFO: [Common 17-206] Exiting xsim at Sat Dec 26 00:42:32 2026...

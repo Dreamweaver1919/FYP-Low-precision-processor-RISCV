@@ -1,0 +1,254 @@
+[
+  {
+    "node": "n0000_dense0",
+    "category": "prepare",
+    "start_cycle": 37,
+    "aggregate_cycles": 6834
+  },
+  {
+    "node": "n0000_dense0",
+    "category": "quantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0000_dense0",
+    "category": "compute",
+    "start_cycle": 400,
+    "aggregate_cycles": 817
+  },
+  {
+    "node": "n0000_dense0",
+    "category": "transfer",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0000_dense0",
+    "category": "synchronization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0000_dense0",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0001_Clip",
+    "category": "prepare",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0001_Clip",
+    "category": "quantization",
+    "start_cycle": 9967,
+    "aggregate_cycles": 323
+  },
+  {
+    "node": "n0001_Clip",
+    "category": "compute",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0001_Clip",
+    "category": "transfer",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0001_Clip",
+    "category": "synchronization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0001_Clip",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_Cast",
+    "category": "prepare",
+    "start_cycle": 10316,
+    "aggregate_cycles": 181
+  },
+  {
+    "node": "n0002_Cast",
+    "category": "quantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_Cast",
+    "category": "compute",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_Cast",
+    "category": "transfer",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_Cast",
+    "category": "synchronization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0002_Cast",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0003_dense1",
+    "category": "prepare",
+    "start_cycle": 10550,
+    "aggregate_cycles": 6786
+  },
+  {
+    "node": "n0003_dense1",
+    "category": "quantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0003_dense1",
+    "category": "compute",
+    "start_cycle": 10865,
+    "aggregate_cycles": 817
+  },
+  {
+    "node": "n0003_dense1",
+    "category": "transfer",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0003_dense1",
+    "category": "synchronization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0003_dense1",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_Clip",
+    "category": "prepare",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_Clip",
+    "category": "quantization",
+    "start_cycle": 20314,
+    "aggregate_cycles": 137
+  },
+  {
+    "node": "n0004_Clip",
+    "category": "compute",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_Clip",
+    "category": "transfer",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_Clip",
+    "category": "synchronization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0004_Clip",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0005_Cast",
+    "category": "prepare",
+    "start_cycle": 20477,
+    "aggregate_cycles": 44
+  },
+  {
+    "node": "n0005_Cast",
+    "category": "quantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0005_Cast",
+    "category": "compute",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0005_Cast",
+    "category": "transfer",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0005_Cast",
+    "category": "synchronization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0005_Cast",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0006_dense2",
+    "category": "prepare",
+    "start_cycle": 20574,
+    "aggregate_cycles": 2290
+  },
+  {
+    "node": "n0006_dense2",
+    "category": "quantization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0006_dense2",
+    "category": "compute",
+    "start_cycle": 20841,
+    "aggregate_cycles": 273
+  },
+  {
+    "node": "n0006_dense2",
+    "category": "transfer",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0006_dense2",
+    "category": "synchronization",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  },
+  {
+    "node": "n0006_dense2",
+    "category": "cpu_fallback",
+    "start_cycle": 0,
+    "aggregate_cycles": 0
+  }
+]

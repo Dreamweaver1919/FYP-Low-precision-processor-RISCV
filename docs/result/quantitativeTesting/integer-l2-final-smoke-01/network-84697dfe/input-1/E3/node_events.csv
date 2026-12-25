@@ -1,0 +1,9 @@
+node_id,name,operator,engine,category,start_cycle,duration_cycles
+0,n0000_integer_input,Identity,CPU graph operator,prepare,4,46
+1,n0001_qdense0,QLinearMatMul,systolic,compute,56,3429
+2,n0002_int2_saturate0,Clip,CPU int32 saturation (no rescaling),high_precision,3492,131
+3,n0003_qdense1,QLinearMatMul,systolic,compute,3630,2861
+4,n0004_int2_saturate1,Clip,CPU int32 saturation (no rescaling),high_precision,6498,95
+5,n0005_qdense2,QLinearMatMul,systolic,compute,6600,1165
+6,n0006_int2_saturate2,Clip,CPU int32 saturation (no rescaling),high_precision,7772,63
+7,n0007_integer_output,Identity,CPU graph operator,prepare,7842,35

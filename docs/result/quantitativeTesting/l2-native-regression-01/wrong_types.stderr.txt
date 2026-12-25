@@ -1,0 +1,7 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\result\quantitativeTesting\l2-native-regression-01\wrong.c:1:68: error: too few arguments to function call, expected 3, have 2
+    1 | unsigned f(unsigned a) { return __builtin_riscv_xfypnn_sdotsp_n(a,a); }
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~    ^
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\result\quantitativeTesting\l2-native-regression-01\wrong.c:2:64: error: incompatible integer to pointer conversion passing 'unsigned int' to parameter of type 'const int *' [-Wint-conversion]
+    2 | unsigned g(unsigned a) { return __builtin_riscv_xfypnn_qnt_n(a,a); }
+      |                                                                ^
+2 errors generated.

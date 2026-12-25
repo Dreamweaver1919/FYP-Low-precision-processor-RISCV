@@ -1,0 +1,52 @@
+{
+  "status": "NOT_RUN",
+  "scope": "LOWERING_READY",
+  "nodes": [
+    {
+      "name": "n0000_input_quantize",
+      "op": "QuantizeLinear",
+      "engine": "CPU software affine quantization (RNE)"
+    },
+    {
+      "name": "n0001_input_int2_saturate",
+      "op": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)"
+    },
+    {
+      "name": "n0002_qdense0",
+      "op": "QLinearMatMul",
+      "engine": "nn_simd"
+    },
+    {
+      "name": "n0003_int2_saturate0",
+      "op": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)"
+    },
+    {
+      "name": "n0004_qdense1",
+      "op": "QLinearMatMul",
+      "engine": "nn_simd"
+    },
+    {
+      "name": "n0005_int2_saturate1",
+      "op": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)"
+    },
+    {
+      "name": "n0006_qdense2",
+      "op": "QLinearMatMul",
+      "engine": "nn_simd"
+    },
+    {
+      "name": "n0007_int2_saturate2",
+      "op": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)"
+    },
+    {
+      "name": "n0008_output_dequantize",
+      "op": "DequantizeLinear",
+      "engine": "CPU software dequantization"
+    }
+  ],
+  "reason": "Use --mode rtl for measured target execution"
+}

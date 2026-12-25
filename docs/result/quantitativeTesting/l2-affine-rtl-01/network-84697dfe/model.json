@@ -1,0 +1,23 @@
+{
+  "model": "network.onnx",
+  "model_sha256": "279314da256f7331f59146307eba60c69eee5cdaaaa97bbdb053d07d9d45c96d",
+  "status": "PASS",
+  "points": [
+    {
+      "value": 2,
+      "input_shapes": {
+        "x": [
+          2,
+          8
+        ]
+      },
+      "groups": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    }
+  ],
+  "load_ns": 13087400
+}

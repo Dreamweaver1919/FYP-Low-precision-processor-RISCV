@@ -1,0 +1,4 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\result\quantitativeTesting\l2-native-regression-01\direct_avgu_c.c:1:37: error: '__builtin_riscv_xfypnn_avgu_c' needs target feature xfypnn,32bit
+    1 | unsigned test_avgu_c(void) { return __builtin_riscv_xfypnn_avgu_c(0,0); }
+      |                                     ^
+1 error generated.

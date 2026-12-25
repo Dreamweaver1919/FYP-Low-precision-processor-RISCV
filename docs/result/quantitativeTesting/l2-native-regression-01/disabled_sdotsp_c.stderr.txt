@@ -1,0 +1,4 @@
+D:\project_in_process\final year project\FYP-compiler-adaptation-integration\docs\result\quantitativeTesting\l2-native-regression-01\direct_sdotsp_c.c:1:39: error: '__builtin_riscv_xfypnn_sdotsp_c' needs target feature xfypnn,32bit
+    1 | unsigned test_sdotsp_c(void) { return __builtin_riscv_xfypnn_sdotsp_c(0,0,0); }
+      |                                       ^
+1 error generated.

@@ -1,0 +1,68 @@
+{
+  "model": "smoke/integer_mlp.onnx",
+  "model_sha256": "293ca30e79b4e7f5aab6e015e652b6fbc2565e43cc86c51b1ea1d90efe835cdf",
+  "status": "REFERENCE_ONLY",
+  "points": [
+    {
+      "value": 1,
+      "input_shapes": {
+        "x": [
+          1,
+          8
+        ]
+      },
+      "groups": [
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN"
+      ]
+    },
+    {
+      "value": 2,
+      "input_shapes": {
+        "x": [
+          2,
+          8
+        ]
+      },
+      "groups": [
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN"
+      ]
+    },
+    {
+      "value": 4,
+      "input_shapes": {
+        "x": [
+          4,
+          8
+        ]
+      },
+      "groups": [
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN"
+      ]
+    },
+    {
+      "value": 8,
+      "input_shapes": {
+        "x": [
+          8,
+          8
+        ]
+      },
+      "groups": [
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN",
+        "NOT_RUN"
+      ]
+    }
+  ],
+  "load_ns": 430000
+}

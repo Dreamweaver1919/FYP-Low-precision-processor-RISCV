@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "name": "n0000_integer_input",
+      "op": "Identity",
+      "engine": "CPU graph operator"
+    },
+    {
+      "name": "n0001_qdense0",
+      "op": "QLinearMatMul",
+      "engine": "nn_simd"
+    },
+    {
+      "name": "n0002_int2_saturate0",
+      "op": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)"
+    },
+    {
+      "name": "n0003_qdense1",
+      "op": "QLinearMatMul",
+      "engine": "nn_simd"
+    },
+    {
+      "name": "n0004_int2_saturate1",
+      "op": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)"
+    },
+    {
+      "name": "n0005_qdense2",
+      "op": "QLinearMatMul",
+      "engine": "nn_simd"
+    },
+    {
+      "name": "n0006_int2_saturate2",
+      "op": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)"
+    },
+    {
+      "name": "n0007_integer_output",
+      "op": "Identity",
+      "engine": "CPU graph operator"
+    }
+  ],
+  "signature_words": 501,
+  "quantization": "software affine quantization and exact rational RNE where graph requests it; Clip only saturates",
+  "scope": "existing L2 graph lowering",
+  "profile": false,
+  "phases": [
+    "prepare",
+    "input_quantization",
+    "compute",
+    "transfer",
+    "synchronization",
+    "cpu_fallback",
+    "requantization",
+    "high_precision"
+  ]
+}

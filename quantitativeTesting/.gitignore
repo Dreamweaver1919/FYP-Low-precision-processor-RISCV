@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.mpl-cache/
+models/*
+!models/README.md

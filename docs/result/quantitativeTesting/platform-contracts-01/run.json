@@ -1,0 +1,7 @@
+{
+  "physical": "NOT_RUN",
+  "frontend_tests": 9,
+  "scope": "PORTABLE_AND_NATIVE_C_NUMERICAL_CONTRACTS",
+  "existing_l2_tests": 6,
+  "status": "PASS"
+}

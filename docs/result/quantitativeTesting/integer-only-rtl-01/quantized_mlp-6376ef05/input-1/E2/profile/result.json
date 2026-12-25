@@ -1,0 +1,468 @@
+{
+  "status": "PASS",
+  "group": "E2",
+  "scope": "RTL",
+  "clock_hz": 100000000,
+  "network_cycles": 14520,
+  "instructions": 11798,
+  "node_events": [
+    {
+      "name": "n0000_integer_input",
+      "operator": "Identity",
+      "engine": "CPU graph operator",
+      "category": "prepare",
+      "start_cycle": 4,
+      "duration_cycles": 46
+    },
+    {
+      "name": "n0001_qdense0",
+      "operator": "QLinearMatMul",
+      "engine": "systolic",
+      "category": "compute",
+      "start_cycle": 56,
+      "duration_cycles": 6751
+    },
+    {
+      "name": "n0002_int2_saturate0",
+      "operator": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)",
+      "category": "high_precision",
+      "start_cycle": 6814,
+      "duration_cycles": 131
+    },
+    {
+      "name": "n0003_qdense1",
+      "operator": "QLinearMatMul",
+      "engine": "systolic",
+      "category": "compute",
+      "start_cycle": 6952,
+      "duration_cycles": 5068
+    },
+    {
+      "name": "n0004_int2_saturate1",
+      "operator": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)",
+      "category": "high_precision",
+      "start_cycle": 12027,
+      "duration_cycles": 95
+    },
+    {
+      "name": "n0005_qdense2",
+      "operator": "QLinearMatMul",
+      "engine": "systolic",
+      "category": "compute",
+      "start_cycle": 12129,
+      "duration_cycles": 2272
+    },
+    {
+      "name": "n0006_int2_saturate2",
+      "operator": "Clip",
+      "engine": "CPU int32 saturation (no rescaling)",
+      "category": "high_precision",
+      "start_cycle": 14408,
+      "duration_cycles": 63
+    },
+    {
+      "name": "n0007_integer_output",
+      "operator": "Identity",
+      "engine": "CPU graph operator",
+      "category": "prepare",
+      "start_cycle": 14478,
+      "duration_cycles": 35
+    }
+  ],
+  "phase_totals": [
+    {
+      "node": "n0000_integer_input",
+      "category": "prepare",
+      "start_cycle": 9,
+      "aggregate_cycles": 29
+    },
+    {
+      "node": "n0000_integer_input",
+      "category": "input_quantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0000_integer_input",
+      "category": "compute",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0000_integer_input",
+      "category": "transfer",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0000_integer_input",
+      "category": "synchronization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0000_integer_input",
+      "category": "cpu_fallback",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0000_integer_input",
+      "category": "requantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0000_integer_input",
+      "category": "high_precision",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0001_qdense0",
+      "category": "prepare",
+      "start_cycle": 88,
+      "aggregate_cycles": 5503
+    },
+    {
+      "node": "n0001_qdense0",
+      "category": "input_quantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0001_qdense0",
+      "category": "compute",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0001_qdense0",
+      "category": "transfer",
+      "start_cycle": 2025,
+      "aggregate_cycles": 307
+    },
+    {
+      "node": "n0001_qdense0",
+      "category": "synchronization",
+      "start_cycle": 2084,
+      "aggregate_cycles": 151
+    },
+    {
+      "node": "n0001_qdense0",
+      "category": "cpu_fallback",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0001_qdense0",
+      "category": "requantization",
+      "start_cycle": 6280,
+      "aggregate_cycles": 515
+    },
+    {
+      "node": "n0001_qdense0",
+      "category": "high_precision",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0002_int2_saturate0",
+      "category": "prepare",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0002_int2_saturate0",
+      "category": "input_quantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0002_int2_saturate0",
+      "category": "compute",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0002_int2_saturate0",
+      "category": "transfer",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0002_int2_saturate0",
+      "category": "synchronization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0002_int2_saturate0",
+      "category": "cpu_fallback",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0002_int2_saturate0",
+      "category": "requantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0002_int2_saturate0",
+      "category": "high_precision",
+      "start_cycle": 6819,
+      "aggregate_cycles": 114
+    },
+    {
+      "node": "n0003_qdense1",
+      "category": "prepare",
+      "start_cycle": 6983,
+      "aggregate_cycles": 4266
+    },
+    {
+      "node": "n0003_qdense1",
+      "category": "input_quantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0003_qdense1",
+      "category": "compute",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0003_qdense1",
+      "category": "transfer",
+      "start_cycle": 9192,
+      "aggregate_cycles": 204
+    },
+    {
+      "node": "n0003_qdense1",
+      "category": "synchronization",
+      "start_cycle": 9251,
+      "aggregate_cycles": 100
+    },
+    {
+      "node": "n0003_qdense1",
+      "category": "cpu_fallback",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0003_qdense1",
+      "category": "requantization",
+      "start_cycle": 11720,
+      "aggregate_cycles": 288
+    },
+    {
+      "node": "n0003_qdense1",
+      "category": "high_precision",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0004_int2_saturate1",
+      "category": "prepare",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0004_int2_saturate1",
+      "category": "input_quantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0004_int2_saturate1",
+      "category": "compute",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0004_int2_saturate1",
+      "category": "transfer",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0004_int2_saturate1",
+      "category": "synchronization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0004_int2_saturate1",
+      "category": "cpu_fallback",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0004_int2_saturate1",
+      "category": "requantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0004_int2_saturate1",
+      "category": "high_precision",
+      "start_cycle": 12032,
+      "aggregate_cycles": 78
+    },
+    {
+      "node": "n0005_qdense2",
+      "category": "prepare",
+      "start_cycle": 12160,
+      "aggregate_cycles": 1845
+    },
+    {
+      "node": "n0005_qdense2",
+      "category": "input_quantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0005_qdense2",
+      "category": "compute",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0005_qdense2",
+      "category": "transfer",
+      "start_cycle": 14049,
+      "aggregate_cycles": 101
+    },
+    {
+      "node": "n0005_qdense2",
+      "category": "synchronization",
+      "start_cycle": 14108,
+      "aggregate_cycles": 49
+    },
+    {
+      "node": "n0005_qdense2",
+      "category": "cpu_fallback",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0005_qdense2",
+      "category": "requantization",
+      "start_cycle": 14259,
+      "aggregate_cycles": 130
+    },
+    {
+      "node": "n0005_qdense2",
+      "category": "high_precision",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0006_int2_saturate2",
+      "category": "prepare",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0006_int2_saturate2",
+      "category": "input_quantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0006_int2_saturate2",
+      "category": "compute",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0006_int2_saturate2",
+      "category": "transfer",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0006_int2_saturate2",
+      "category": "synchronization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0006_int2_saturate2",
+      "category": "cpu_fallback",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0006_int2_saturate2",
+      "category": "requantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0006_int2_saturate2",
+      "category": "high_precision",
+      "start_cycle": 14413,
+      "aggregate_cycles": 46
+    },
+    {
+      "node": "n0007_integer_output",
+      "category": "prepare",
+      "start_cycle": 14483,
+      "aggregate_cycles": 18
+    },
+    {
+      "node": "n0007_integer_output",
+      "category": "input_quantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0007_integer_output",
+      "category": "compute",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0007_integer_output",
+      "category": "transfer",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0007_integer_output",
+      "category": "synchronization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0007_integer_output",
+      "category": "cpu_fallback",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0007_integer_output",
+      "category": "requantization",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    },
+    {
+      "node": "n0007_integer_output",
+      "category": "high_precision",
+      "start_cycle": 0,
+      "aggregate_cycles": 0
+    }
+  ],
+  "firmware_sha256": "5f1064143b59cd818e3ccc4f305de1147328712694806aa212d0ff45ee99f28b",
+  "hardware_revision": "88fb7b6ba4eec43f7bee8de709c6977a238766b6",
+  "validated_all_intermediates": true,
+  "reset_replay": true,
+  "csr_reconciled": true,
+  "instrumented": true,
+  "quantization": "software affine quantization / exact rational RNE; hardware QNT not substituted",
+  "note": "node timeline includes internal prepare/transfer work; phase totals are cumulative brackets, not continuous timeline segments"
+}

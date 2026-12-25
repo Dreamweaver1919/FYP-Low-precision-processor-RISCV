@@ -1,0 +1,10 @@
+node_id,name,operator,engine,category,start_cycle,duration_cycles
+0,n0000_input_quantize,QuantizeLinear,CPU software affine quantization (RNE),input_quantization,4,6961
+1,n0001_input_int2_saturate,Clip,CPU int32 saturation (no rescaling),high_precision,6972,167
+2,n0002_qdense0,QLinearMatMul,legacy_dot8,compute,7146,10567
+3,n0003_int2_saturate0,Clip,CPU int32 saturation (no rescaling),high_precision,17720,357
+4,n0004_qdense1,QLinearMatMul,legacy_dot8,compute,18084,9967
+5,n0005_int2_saturate1,Clip,CPU int32 saturation (no rescaling),high_precision,28058,154
+6,n0006_qdense2,QLinearMatMul,legacy_dot8,compute,28219,3560
+7,n0007_int2_saturate2,Clip,CPU int32 saturation (no rescaling),high_precision,31786,89
+8,n0008_output_dequantize,DequantizeLinear,CPU software dequantization,requantization,31882,1209

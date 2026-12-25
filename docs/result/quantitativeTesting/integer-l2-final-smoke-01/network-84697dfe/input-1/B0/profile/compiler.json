@@ -1,0 +1,23 @@
+{
+  "compiler_sha256": "96f50b0a48e3ce6e6774ac622ab07ca198827f35a466183911f6cacfeb965436",
+  "flags": [
+    "--target=riscv32-unknown-elf",
+    "-march=rv32imc_zicsr",
+    "-mabi=ilp32",
+    "-O2",
+    "-g",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-mno-relax",
+    "-msmall-data-limit=0",
+    "-fno-stack-protector",
+    "-DGROUP=0",
+    "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\compiler\\l2\\include",
+    "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\verification\\sw\\common",
+    "-ID:\\project_in_process\\final year project\\FYP-compiler-adaptation-integration\\compiler_adaptation\\fpga_eval\\sw",
+    "-DPROFILE=1"
+  ],
+  "l2_header": "compiler_adaptation/compiler/l2/include/fyp_nn.h",
+  "network_lowering": "compiler_adaptation/compiler/l2/network_codegen.py",
+  "native_nn_feature": false
+}

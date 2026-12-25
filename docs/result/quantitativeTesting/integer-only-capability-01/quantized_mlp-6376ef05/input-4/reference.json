@@ -1,0 +1,15 @@
+{
+  "scope": "HOST_ONNX_RUNTIME_REFERENCE",
+  "latency_ns": [
+    73600,
+    67800,
+    65200
+  ],
+  "median_ns": 67800.0,
+  "warmup_excluded": 1,
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "input_scope": "synthetic_smoke",
+  "accuracy": "NOT_EVALUATED"
+}

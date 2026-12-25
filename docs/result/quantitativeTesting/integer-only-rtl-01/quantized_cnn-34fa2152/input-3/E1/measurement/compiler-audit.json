@@ -1,0 +1,8 @@
+{
+  "native_intrinsic_calls": 2,
+  "softfloat_opt_in": false,
+  "linked_softfloat_helpers": [],
+  "fp_machine_instructions": 0,
+  "input_contract": "Already quantized signed INT4 codes in int8 carrier in SRAM; integer bias and requantization included",
+  "weights": "unpacked logical codes resident; runtime packing and MMIO upload included; model file loading excluded"
+}
